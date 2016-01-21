@@ -37,6 +37,7 @@ LOCAL_REQUIRED_MODULES := peripheralman.rc
 LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := $(peripheralman_CommonCFlags)
 LOCAL_STATIC_LIBRARIES := \
+  libfake_peripheral_provider \
   libperipheralman_internal \
   libperipheralman_binder \
 
