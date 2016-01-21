@@ -20,8 +20,11 @@ libperipheralman_CommonCFlags := -Wall -Werror -Wno-unused-parameter
 libperipheralman_CommonCFlags += -Wno-sign-promo  # for libchrome
 libperipheralman_CommonCIncludes := $(LOCAL_PATH)/../include
 libperipheralman_CommonSharedLibraries := \
+  libbinder \
+  libbinderwrapper \
   libbrillo \
   libchrome \
+  libutils \
 
 # libperipheralman shared library
 # ========================================================
@@ -33,6 +36,7 @@ LOCAL_CFLAGS := $(libperipheralman_CommonCFlags)
 LOCAL_C_INCLUDES := $(libperipheralman_CommonCIncludes)
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/../include
 LOCAL_SHARED_LIBRARIES := $(libperipheralman_CommonSharedLibraries)
+LOCAL_STATIC_LIBRARIES := libperipheralman_binder
 LOCAL_SRC_FILES := \
   peripheral_manager_client.cc \
 

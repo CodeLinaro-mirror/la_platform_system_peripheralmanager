@@ -14,12 +14,17 @@
  * limitations under the License.
  */
 
-#ifndef SYSTEM_PERIPHERALMANAGER_INCLUDE_PERIPHERAL_MANAGER_H_
-#define SYSTEM_PERIPHERALMANAGER_INCLUDE_PERIPHERAL_MANAGER_H_
+#ifndef SYSTEM_PERIPHERALMANAGER_PERIPHERAL_MANAGER_CLIENT_H_
+#define SYSTEM_PERIPHERALMANAGER_PERIPHERAL_MANAGER_CLIENT_H_
 
 #include <base/macros.h>
+#include <utils/StrongPointer.h>
 
 namespace android {
+
+namespace os {
+class IPeripheralManager;
+}
 
 // Used to communicate with the peripheral manager.
 class PeripheralManagerClient {
@@ -31,10 +36,15 @@ class PeripheralManagerClient {
   // any other methods.
   bool Init();
 
+  // Dummy method to test IPC
+  int AddInts(int a, int b);
+
  private:
+  sp<os::IPeripheralManager> pmanager_;
+
   DISALLOW_COPY_AND_ASSIGN(PeripheralManagerClient);
 };
 
 }  // namespace android
 
-#endif  // SYSTEM_PERIPHERALMANAGER_INCLUDE_PERIPHERAL_MANAGER_H_
+#endif  //  SYSTEM_PERIPHERALMANAGER_PERIPHERAL_MANAGER_CLIENT_H_

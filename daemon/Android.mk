@@ -23,8 +23,10 @@ peripheralman_CommonCIncludes := \
   external/gtest/include \
 
 peripheralman_CommonSharedLibraries := \
-  libbrillo \
+  libbinder \
+  libbinderwrapper \
   libchrome \
+  libutils \
 
 # peripheralman executable
 # ========================================================
@@ -34,9 +36,14 @@ LOCAL_MODULE := peripheralman
 LOCAL_REQUIRED_MODULES := peripheralman.rc
 LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := $(peripheralman_CommonCFlags)
-LOCAL_STATIC_LIBRARIES := libperipheralman_internal
+LOCAL_STATIC_LIBRARIES := \
+  libperipheralman_internal \
+  libperipheralman_binder \
+
 LOCAL_SHARED_LIBRARIES := \
   $(peripheralman_CommonSharedLibraries) \
+  libbrillo \
+  libbrillo-binder \
 
 LOCAL_SRC_FILES := main.cc
 
@@ -66,12 +73,14 @@ LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := $(peripheralman_CommonCFlags)
 LOCAL_C_INCLUDES := $(peripheralman_CommonCIncludes)
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/../include
+LOCAL_STATIC_LIBRARIES := \
+  libperipheralman_binder \
+
 LOCAL_SHARED_LIBRARIES := \
   $(peripheralman_CommonSharedLibraries) \
-  libbrillo \
 
 LOCAL_SRC_FILES := \
-#  peripheral_manager.cc \
+  peripheral_manager.cc \
 
 
 include $(BUILD_STATIC_LIBRARY)

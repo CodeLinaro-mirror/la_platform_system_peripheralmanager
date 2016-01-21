@@ -16,16 +16,33 @@
 
 #include <peripheralmanager/peripheral_manager_client.h>
 
+#include <android/os/IPeripheralManager.h>
+#include <base/logging.h>
+#include <binder/IBinder.h>
+#include <binderwrapper/binder_wrapper.h>
+
 namespace android {
-namespace {
-}  // namespace
 
 PeripheralManagerClient::PeripheralManagerClient() {}
 
 PeripheralManagerClient::~PeripheralManagerClient() {}
 
 bool PeripheralManagerClient::Init() {
+  const char kServiceName[] = "android.os.IPeripheralManager";
+  sp<IBinder> pmanager_binder = BinderWrapper::Get()->GetService(kServiceName);
+  if (!pmanager_binder.get()) {
+    LOG(ERROR) << "Didn't get " << kServiceName << " service";
+    return false;
+  }
+  pmanager_ = interface_cast<os::IPeripheralManager>(pmanager_binder);
   return true;
+}
+
+int PeripheralManagerClient::AddInts(int a, int b) {
+  DCHECK(pmanager_.get());
+  int result = 0;
+  pmanager_->AddInts(a, b, &result);
+  return result;
 }
 
 }  // namespace android

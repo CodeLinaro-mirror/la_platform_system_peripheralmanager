@@ -18,8 +18,12 @@
 
 #include <base/logging.h>
 #include <base/macros.h>
+#include <binderwrapper/binder_wrapper.h>
+#include <brillo/binder_watcher.h>
 #include <brillo/daemons/daemon.h>
 #include <brillo/flag_helper.h>
+
+#include "peripheral_manager.h"
 
 namespace {
 
@@ -35,11 +39,18 @@ class PeripheralManagerDaemon : public brillo::Daemon {
     if (result != EX_OK)
       return result;
 
-    // TODO(leecam): Startup PeripheralManager Here
+    android::BinderWrapper::Create();
+    if (!binder_watcher_.Init())
+      return EX_OSERR;
+    if (!peripheral_manager_.Init())
+      return EX_OSERR;
 
     LOG(INFO) << "Initialization complete";
     return EX_OK;
   }
+
+  brillo::BinderWatcher binder_watcher_;
+  android::PeripheralManager peripheral_manager_;
 
   DISALLOW_COPY_AND_ASSIGN(PeripheralManagerDaemon);
 };
