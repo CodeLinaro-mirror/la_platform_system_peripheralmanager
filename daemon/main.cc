@@ -24,28 +24,21 @@
 #include <brillo/flag_helper.h>
 
 #include "peripheral_manager.h"
-#include "peripheralprovider/provider_builder.h"
-#include "peripheralprovider/provider_interface.h"
 
 namespace {
 
 class PeripheralManagerDaemon : public brillo::Daemon {
  public:
-  PeripheralManagerDaemon(peripheralprovider::ProviderInterface* provider)
-      : provider_(provider){};
+  PeripheralManagerDaemon() {};
 
   ~PeripheralManagerDaemon() override = default;
 
  private:
-  std::unique_ptr<peripheralprovider::ProviderInterface> provider_;
   // brillo::Daemon:
   int OnInit() override {
     int result = brillo::Daemon::OnInit();
     if (result != EX_OK)
       return result;
-    if (!provider_->Init()) {
-      return EX_OSERR;
-    }
 
     android::BinderWrapper::Create();
     if (!binder_watcher_.Init())
@@ -68,5 +61,5 @@ class PeripheralManagerDaemon : public brillo::Daemon {
 int main(int argc, char *argv[]) {
   brillo::FlagHelper::Init(argc, argv, "Peripheral management daemon");
   logging::InitLogging(logging::LoggingSettings());
-  return PeripheralManagerDaemon(peripheralprovider::CreateProvider()).Run();
+  return PeripheralManagerDaemon().Run();
 }
