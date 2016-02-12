@@ -18,14 +18,67 @@
 
 #include <base/logging.h>
 #include <binderwrapper/binder_wrapper.h>
+#include <hardware/hardware.h>
+#include <hardware/peripheral_io.h>
+
+#include "gpio_driver_sysfs.h"
+#include "gpio_manager.h"
+#include "pin_mux_manager.h"
 
 namespace android {
+namespace {
+
+// Gpio callbacks
+static int RegisterGpioSysfs(const char* name, uint32_t index) {
+  return GpioManager::GetGpioManager()->RegisterGpioSysfs(name, index);
+}
+
+static int SetGpioPinMux(const char* name, const char* source) {
+  return GpioManager::GetGpioManager()->SetPinMux(name, source);
+}
+
+// Pin Mux callbacks.
+static int RegisterPin(const char* name,
+                       int gpio,
+                       pin_mux_callbacks callbacks) {
+  return PinMuxManager::GetPinMuxManager()->RegisterPin(name, gpio, callbacks);
+}
+
+static int RegisterPinGroup(const char* name, char** pins, size_t nr_pins) {
+  std::set<std::string> pins_set;
+  for (size_t i = 0; i < nr_pins; i++)
+    pins_set.emplace(pins[i]);
+  return PinMuxManager::GetPinMuxManager()->RegisterPinGroup(name, pins_set);
+}
+
+static int RegisterSource(const char* name, char** groups, size_t nr_groups) {
+  std::set<std::string> groups_set;
+  for (size_t i = 0; i < nr_groups; i++)
+    groups_set.emplace(groups[i]);
+  return PinMuxManager::GetPinMuxManager()->RegisterSource(name, groups_set);
+}
+
+static int RegisterSimpleSource(const char* name, char** pins, size_t nr_pins) {
+  std::set<std::string> pins_set;
+  for (size_t i = 0; i < nr_pins; i++)
+    pins_set.emplace(pins[i]);
+  return PinMuxManager::GetPinMuxManager()->RegisterSimpleSource(name,
+                                                                 pins_set);
+}
+
+}  // namespace
 
 PeripheralManager::PeripheralManager() {}
 
 PeripheralManager::~PeripheralManager() = default;
 
 bool PeripheralManager::Init() {
+  if(!RegisterDrivers())
+    return false;
+
+  if (!InitHal())
+    return false;
+
   String8 interface_desc(getInterfaceDescriptor());
   return BinderWrapper::Get()->RegisterService(interface_desc.string(), this);
 }
@@ -45,6 +98,38 @@ Status PeripheralManager::GetClient(const sp<IBinder>& lifeline,
 void PeripheralManager::binderDied(const wp<IBinder>& who) {
   mapping_.erase(who.unsafe_get());
   VLOG(1) << "client disconnecting " << mapping_.size();
+}
+
+bool PeripheralManager::RegisterDrivers() {
+  // Register GPIO Sysfs driver.
+  return GpioManager::GetGpioManager()->RegisterDriver(
+      std::unique_ptr<GpioDriverInfoBase>(
+          new GpioDriverInfo<GpioDriverSysfs, void*>(nullptr)));
+}
+
+bool PeripheralManager::InitHal() {
+  const hw_module_t* module = nullptr;
+  if (hw_get_module(PERIPHERAL_IO_HARDWARE_MODULE_ID, &module) != 0) {
+    LOG(INFO) << "Failed to load HAL" << module;
+    return false;
+  }
+
+  const peripheral_io_module_t* peripheral_module =
+      reinterpret_cast<const peripheral_io_module_t*>(module);
+
+  struct peripheral_registration_cb_t callbacks = {
+      .register_gpio_sysfs = RegisterGpioSysfs,
+      .set_gpio_pin_mux = SetGpioPinMux,
+
+      .register_pin = RegisterPin,
+      .register_pin_group = RegisterPinGroup,
+      .register_source = RegisterSource,
+      .register_simple_source = RegisterSimpleSource,
+  };
+
+  peripheral_module->register_devices(peripheral_module, &callbacks);
+
+  return true;
 }
 
 }  // namespace android

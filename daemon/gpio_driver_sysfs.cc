@@ -22,6 +22,8 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#include <base/logging.h>
+
 namespace android {
 namespace {
 
@@ -57,12 +59,15 @@ GpioDriverSysfs::~GpioDriverSysfs() {
 }
 
 bool GpioDriverSysfs::Init(uint32_t index) {
-  if (!ExportGpio(index))
+  if (!ExportGpio(index)) {
+    LOG(WARNING) << "GpioDriverSysfs: Failed to export " << index;
     return false;
+  }
   std::string path = kSysfsGpioPathPrefix + std::to_string(index);
 
-  int fd = open(path.c_str(), O_RDWR);
+  int fd = open(path.c_str(), O_RDONLY);
   if (fd < 0) {
+    PLOG(WARNING) << "Failed to open " << path;
     return false;
   }
 
@@ -138,14 +143,25 @@ bool GpioDriverSysfs::ReadFromFile(const std::string& file,
 }
 
 bool GpioDriverSysfs::ExportGpio(uint32_t index) {
-  int fd = open(kSysfsGpioExportPath, O_RDWR);
-  if (fd < 0)
+  // Check if the pin is already exported.
+  // It will fail otherwise.
+  std::string path = kSysfsGpioPathPrefix + std::to_string(index);
+  struct stat stat_buf;
+  if (!stat(path.c_str(), &stat_buf))
+    return true;
+
+  int fd = open(kSysfsGpioExportPath, O_WRONLY);
+  if (fd < 0) {
+    PLOG(WARNING) << "Failed to open " << kSysfsGpioExportPath;
     return false;
+  }
   std::string value = std::to_string(index);
   ssize_t bytes = write(fd, value.c_str(), value.size());
   close(fd);
-  if (bytes < 0)
+  if (bytes < 0) {
+    PLOG(WARNING) << "Failed to write " << bytes;
     return false;
+  }
   if ((size_t)bytes != value.size())
     return false;
   return true;

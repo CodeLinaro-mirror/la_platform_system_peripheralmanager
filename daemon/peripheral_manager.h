@@ -45,8 +45,11 @@ class PeripheralManager : public BnPeripheralManager,
   virtual void binderDied(const wp<IBinder>& who) override;
 
  private:
+  bool InitHal();
+  bool RegisterDrivers();
+  
   std::map<IBinder*, sp<PeripheralManagerClient>> mapping_;
-
+  
   DISALLOW_COPY_AND_ASSIGN(PeripheralManager);
 };
 

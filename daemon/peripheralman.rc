@@ -1,0 +1,4 @@
+service peripheralman /system/bin/peripheralman 
+    class main
+    user root
+    group system

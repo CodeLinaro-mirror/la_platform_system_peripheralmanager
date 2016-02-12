@@ -42,7 +42,12 @@ class GpioPin {
   // TODO(leecam): pins should have a generic device
   // reference, not a sysfs one.
   GpioPin(GpioPinSysfs* pin) : pin_(pin) {}
-  ~GpioPin() { pin_->driver_.reset(); }
+  ~GpioPin() {
+    if (!pin_->mux.empty()) {
+      PinMuxManager::GetPinMuxManager()->ReleaseGpio(pin_->mux);
+    }
+    pin_->driver_.reset();
+  }
 
   bool SetValue(bool val) { return pin_->driver_->SetValue(val); }
 
@@ -53,7 +58,10 @@ class GpioPin {
       bool dir = true;
       if (direction == kDirectionIn)
         dir = false;
-      PinMuxManager::GetPinMuxManager()->SetGpioDirection(pin_->mux, dir);
+      if (!PinMuxManager::GetPinMuxManager()->SetGpioDirection(pin_->mux,
+                                                               dir)) {
+        return false;
+      }
     }
     return pin_->driver_->SetDirection(direction);
   }

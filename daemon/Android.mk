@@ -27,6 +27,7 @@ peripheralman_CommonSharedLibraries := \
   libbinderwrapper \
   libchrome \
   libutils \
+  libhardware \
 
 # peripheralman executable
 # ========================================================
@@ -39,6 +40,7 @@ LOCAL_CFLAGS := $(peripheralman_CommonCFlags)
 LOCAL_STATIC_LIBRARIES := \
   libperipheralman_internal \
   libperipheralman_binder \
+  peripheral_manager_hal_headers \
 
 LOCAL_SHARED_LIBRARIES := \
   $(peripheralman_CommonSharedLibraries) \
@@ -46,23 +48,8 @@ LOCAL_SHARED_LIBRARIES := \
   libbrillo-binder \
 
 LOCAL_SRC_FILES := main.cc
-
+LOCAL_INIT_RC := peripheralman.rc
 include $(BUILD_EXECUTABLE)
-
-# peripheralman.rc script
-# ========================================================
-
-ifdef INITRC_TEMPLATE
-include $(CLEAR_VARS)
-LOCAL_MODULE := peripheralman.rc
-LOCAL_MODULE_CLASS := ETC
-LOCAL_MODULE_PATH := $(PRODUCT_OUT)/$(TARGET_COPY_OUT_INITRCD)
-
-include $(BUILD_SYSTEM)/base_rules.mk
-
-$(LOCAL_BUILT_MODULE): $(INITRC_TEMPLATE)
-	$(call generate-initrc-file,peripheralman,,)
-endif
 
 # libperipheralman_internal static lib
 # ========================================================
@@ -75,6 +62,7 @@ LOCAL_C_INCLUDES := $(peripheralman_CommonCIncludes)
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/../include
 LOCAL_STATIC_LIBRARIES := \
   libperipheralman_binder \
+  peripheral_manager_hal_headers \
 
 LOCAL_SHARED_LIBRARIES := \
   $(peripheralman_CommonSharedLibraries) \
@@ -99,6 +87,9 @@ LOCAL_C_INCLUDES := $(peripheralman_CommonCIncludes)
 LOCAL_SHARED_LIBRARIES := \
   libchrome \
 
+LOCAL_STATIC_LIBRARIES := \
+  peripheral_manager_hal_headers \
+
 LOCAL_SRC_FILES := \
   gpio_driver_sysfs.cc \
   gpio_manager.cc \
@@ -114,7 +105,9 @@ LOCAL_MODULE := peripheralman_unittests
 LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := $(peripheralman_CommonCFlags)
 LOCAL_C_INCLUDES := $(peripheralman_CommonCIncludes)
-LOCAL_STATIC_LIBRARIES := libperipheralman_internal
+LOCAL_STATIC_LIBRARIES := libperipheralman_internal \
+  peripheral_manager_hal_headers \
+
 LOCAL_SHARED_LIBRARIES := \
   libchrome \
 

@@ -33,19 +33,38 @@ int main(int argc, char* argv[]) {
   logging::InitLogging(logging::LoggingSettings());
   android::BinderWrapper::Create();
 
+  // Get a client to the PeripheralManager.
   BPeripheralManagerClient* client = BPeripheralManagerClient_new();
 
-  BGpio* mygpio;
-
-  if (BPeripheralManagerClient_openGpio(client, "IO9", &mygpio) !=
-      PERIPHERAL_IO_OK) {
-    LOG(INFO) << "error";
+  if (!client) {
+    LOG(ERROR) << "Failed to connect to client";
     return 1;
   }
 
-  BGpio_setDirection(mygpio, DIRECTION_OUT_INITIALLY_HIGH);
+  // Open GPIO pin IO13.
+  BGpio* my_gpio;
+  if (BPeripheralManagerClient_openGpio(client, "IO13", &my_gpio) !=
+      PERIPHERAL_IO_OK) {
+    LOG(ERROR) << "Failed to open Gpio";
+    return 1;
+  }
 
-  BGpio_delete(mygpio);
+  // Set the direction to out.
+  if (BGpio_setDirection(my_gpio, DIRECTION_OUT_INITIALLY_HIGH) !=
+      PERIPHERAL_IO_OK) {
+    LOG(ERROR) << "Failed to set gpio pin direction";
+    return 1;
+  }
+
+  // Toggle the output.
+  BGpio_setValue(my_gpio, 0);
+  sleep(1);
+  BGpio_setValue(my_gpio, 1);
+
+  // Release the gpio pin
+  BGpio_delete(my_gpio);
+
+  // Close the connection to PeripheralManager.
   BPeripheralManagerClient_delete(client);
 
   LOG(INFO) << "Exiting";

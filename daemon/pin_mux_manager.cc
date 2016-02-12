@@ -36,7 +36,7 @@ PinMuxManager* PinMuxManager::GetPinMuxManager() {
 
 bool PinMuxManager::RegisterPin(std::string name,
                                 bool gpio,
-                                PinMuxCallbacks callbacks) {
+                                pin_mux_callbacks callbacks) {
   if (pins_.count(name))
     return false;
   pins_[name] = {false, gpio, callbacks};
@@ -125,13 +125,19 @@ bool PinMuxManager::SetSimpleSource(std::string name) {
 }
 
 bool PinMuxManager::SetGpio(std::string name) {
-  if (!pins_.count(name))
+  if (!pins_.count(name)) {
+    LOG(WARNING) << "PinMuxManager: Pin not found " << name;
     return false;
-  if (pins_[name].in_use)
+  }
+  if (pins_[name].in_use) {
+    LOG(WARNING) << "PinMuxManager: Pin in use " << name;
     return false;
-  if (pins_[name].callbacks.mux_cb)
-    return pins_[name].callbacks.mux_cb(name.c_str(), nullptr);
-
+  }
+  if (pins_[name].callbacks.mux_cb) {
+    if (!pins_[name].callbacks.mux_cb(name.c_str(), nullptr))
+      return false;
+  }
+  pins_[name].in_use = true;
   return true;
 }
 
@@ -142,12 +148,16 @@ void PinMuxManager::ReleaseGpio(std::string name) {
 }
 
 bool PinMuxManager::SetGpioDirection(std::string name, bool output) {
-  if (!pins_.count(name))
+  if (!pins_.count(name)) {
+    LOG(WARNING) << "SetGpioDirection pin not found " << name;
     return false;
+  }
   // Check if not in use - this should maybe be a DCHECK as
   // it shoudn't be able to happen.
-  if (!pins_[name].in_use)
+  if (!pins_[name].in_use) {
+    LOG(WARNING) << "SetGpioDirection not in use " << name;
     return false;
+  }
   if (pins_[name].callbacks.direction_cb)
     return pins_[name].callbacks.direction_cb(name.c_str(), output);
 

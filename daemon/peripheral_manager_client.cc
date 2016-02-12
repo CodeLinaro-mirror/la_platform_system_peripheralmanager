@@ -16,6 +16,7 @@
 
 #include "peripheral_manager_client.h"
 
+#include <base/logging.h>
 #include <peripheralmanager/errors.h>
 
 namespace android {
@@ -25,8 +26,10 @@ PeripheralManagerClient::~PeripheralManagerClient() {}
 
 Status PeripheralManagerClient::OpenGpio(const std::string& name) {
   auto gpio = GpioManager::GetGpioManager()->OpenGpioPin(name);
-  if (!gpio)
+  if (!gpio) {
+    LOG(WARNING) << "Failed to open GPIO " << name;
     return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+  }
 
   gpios_.emplace(name, std::move(gpio));
   return Status::ok();

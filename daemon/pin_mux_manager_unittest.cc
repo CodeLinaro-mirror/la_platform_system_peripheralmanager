@@ -29,7 +29,7 @@ class PinMuxManagerTest : public ::testing::Test {
 
  protected:
   PinMuxManager manager;
-  PinMuxCallbacks callbacks = {nullptr, nullptr};
+  pin_mux_callbacks callbacks = {nullptr, nullptr};
 };
 
 TEST_F(PinMuxManagerTest, RegisterPin) {

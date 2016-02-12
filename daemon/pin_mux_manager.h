@@ -27,21 +27,14 @@
 
 #include <base/macros.h>
 
+#include <hardware/peripheral_io.h>
+
 namespace android {
-
-// TODO(leecam): Move these to the hal header
-typedef bool (*PinMuxCallback)(const char* pin, const char* source);
-typedef bool (*PinMuxDirectonCallback)(const char* pin, int dir);
-
-struct PinMuxCallbacks {
-  PinMuxCallback mux_cb;
-  PinMuxDirectonCallback direction_cb;
-};
 
 struct Pin {
   bool in_use;
   bool gpio;
-  PinMuxCallbacks callbacks;
+  pin_mux_callbacks callbacks;
 };
 
 class PinMuxManager {
@@ -55,7 +48,7 @@ class PinMuxManager {
   // The following Register* functions as used to configure
   // the pin mux configuation. These are called by the during
   // BSP setup, using the HAL.
-  bool RegisterPin(std::string name, bool gpio, PinMuxCallbacks callbacks);
+  bool RegisterPin(std::string name, bool gpio, pin_mux_callbacks callbacks);
   bool RegisterPinGroup(std::string name, std::set<std::string> pins);
   bool RegisterSource(std::string name, std::set<std::string> groups);
   // Helper that registers a source with a default group of the same name.

@@ -16,6 +16,8 @@
 
 #include "gpio_manager.h"
 
+#include <base/logging.h>
+
 namespace android {
 
 std::unique_ptr<GpioManager> g_gpio_manager;
@@ -63,11 +65,14 @@ bool GpioManager::RegisterDriver(
 std::unique_ptr<GpioPin> GpioManager::OpenGpioPin(const std::string& name) {
   // Get the Pin  from the BSP.
   auto pin_it = sysfs_pins_.find(name);
-  if (pin_it == sysfs_pins_.end())
+  if (pin_it == sysfs_pins_.end()) {
+    LOG(WARNING) << "GpioManager: Pin not found. " << name;
     return nullptr;
+  }
 
   // Check its not alread in use
   if (pin_it->second.driver_) {
+    LOG(WARNING) << "GpioManager: Pin in use. " << name;
     return nullptr;
   }
 
@@ -76,8 +81,10 @@ std::unique_ptr<GpioPin> GpioManager::OpenGpioPin(const std::string& name) {
   auto driver_info_it = driver_infos_.find("GPIOSYSFS");
 
   // Fail if there is no driver.
-  if (driver_info_it == driver_infos_.end())
+  if (driver_info_it == driver_infos_.end()) {
+    LOG(WARNING) << "GpioManager: Failed to find driver " << name;
     return nullptr;
+  }
 
   std::unique_ptr<GpioDriverInterface> driver(driver_info_it->second->Probe());
 
@@ -86,8 +93,10 @@ std::unique_ptr<GpioPin> GpioManager::OpenGpioPin(const std::string& name) {
     PinMuxManager::GetPinMuxManager()->SetGpio(pin_it->second.mux);
   }
 
-  if (!driver->Init(pin_it->second.index))
+  if (!driver->Init(pin_it->second.index)) {
+    LOG(WARNING) << "GpioManager: Failed to init driver " << name;
     return nullptr;
+  }
 
   pin_it->second.driver_ = std::move(driver);
 
