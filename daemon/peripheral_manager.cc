@@ -30,8 +30,9 @@ bool PeripheralManager::Init() {
   return BinderWrapper::Get()->RegisterService(interface_desc.string(), this);
 }
 
-Status PeripheralManager::AddInts(int32_t a, int32_t b, int32_t* _aidl_return) {
-  *_aidl_return = a + b;
+Status PeripheralManager::GetClient(
+    const sp<IBinder>& lifeline,
+    sp<os::IPeripheralManagerClient>* _aidl_return) {
   return Status::ok();
 }
 

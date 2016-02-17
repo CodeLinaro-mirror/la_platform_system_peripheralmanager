@@ -20,6 +20,9 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := libperipheralman_binder
 
 LOCAL_SRC_FILES := \
-  android/os/IPeripheralManager.aidl\
+  android/os/IPeripheralManagerClient.aidl \
+  android/os/IPeripheralManager.aidl \
+
+LOCAL_AIDL_INCLUDES := $(LOCAL_PATH)
 
 include $(BUILD_STATIC_LIBRARY)

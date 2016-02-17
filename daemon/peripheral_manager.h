@@ -34,7 +34,8 @@ class PeripheralManager : public BnPeripheralManager {
   bool Init();
 
   // IPeripheralManager Interface
-  Status AddInts(int32_t a, int32_t b, int32_t* _aidl_return);
+  Status GetClient(const sp<IBinder>& lifeline,
+                   sp<os::IPeripheralManagerClient>* _aidl_return);
 
  private:
   DISALLOW_COPY_AND_ASSIGN(PeripheralManager);

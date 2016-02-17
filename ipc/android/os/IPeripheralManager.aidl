@@ -14,9 +14,10 @@
  * limitations under the License.
  */
 
-
 package android.os;
 
+import android.os.IPeripheralManagerClient;
+
 interface IPeripheralManager {
-  int AddInts(int a, int b);
+  IPeripheralManagerClient GetClient(IBinder lifeline);
 }
