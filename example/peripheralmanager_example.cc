@@ -32,7 +32,7 @@ int main(int argc, char* argv[]) {
   brillo::FlagHelper::Init(argc, argv, "Example PeripheralManager client.");
   logging::InitLogging(logging::LoggingSettings());
   android::BinderWrapper::Create();
-/*
+
   BPeripheralManagerClient* client = BPeripheralManagerClient_new();
 
   BGpio* mygpio;
@@ -47,7 +47,6 @@ int main(int argc, char* argv[]) {
 
   BGpio_delete(mygpio);
   BPeripheralManagerClient_delete(client);
-  */
 
   LOG(INFO) << "Exiting";
   return 0;
