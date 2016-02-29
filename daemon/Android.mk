@@ -81,6 +81,39 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_SRC_FILES := \
   peripheral_manager.cc \
-
+  pin_mux_manager.cc \
 
 include $(BUILD_STATIC_LIBRARY)
+
+# peripheralman internals library for host tests
+# ========================================================
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := libperipheralman_internal
+LOCAL_CPP_EXTENSION := .cc
+LOCAL_CFLAGS := $(peripheralman_CommonCFlags)
+LOCAL_C_INCLUDES := $(peripheralman_CommonCIncludes)
+LOCAL_SHARED_LIBRARIES := \
+  libchrome \
+
+LOCAL_SRC_FILES := \
+  pin_mux_manager.cc \
+
+include $(BUILD_HOST_STATIC_LIBRARY)
+
+# peripheralman host unit tests
+# ========================================================
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := peripheralman_unittests
+LOCAL_CPP_EXTENSION := .cc
+LOCAL_CFLAGS := $(peripheralman_CommonCFlags)
+LOCAL_C_INCLUDES := $(peripheralman_CommonCIncludes)
+LOCAL_STATIC_LIBRARIES := libperipheralman_internal
+LOCAL_SHARED_LIBRARIES := \
+  libchrome \
+
+LOCAL_SRC_FILES := \
+  pin_mux_manager_unittest.cc \
+
+include $(BUILD_HOST_NATIVE_TEST)
