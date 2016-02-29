@@ -83,6 +83,7 @@ LOCAL_SRC_FILES := \
   gpio_driver_sysfs.cc \
   gpio_manager.cc \
   peripheral_manager.cc \
+  peripheral_manager_client.cc \
   pin_mux_manager.cc \
 
 include $(BUILD_STATIC_LIBRARY)

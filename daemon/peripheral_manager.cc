@@ -30,10 +30,21 @@ bool PeripheralManager::Init() {
   return BinderWrapper::Get()->RegisterService(interface_desc.string(), this);
 }
 
-Status PeripheralManager::GetClient(
-    const sp<IBinder>& lifeline,
-    sp<os::IPeripheralManagerClient>* _aidl_return) {
+Status PeripheralManager::GetClient(const sp<IBinder>& lifeline,
+                                    sp<os::IPeripheralManagerClient>* client) {
+  sp<PeripheralManagerClient> c = new PeripheralManagerClient;
+  *client = c;
+
+  lifeline->linkToDeath(this);
+  mapping_.emplace(lifeline.get(), c);
+  VLOG(1) << "client connecting " << mapping_.size();
+
   return Status::ok();
+}
+
+void PeripheralManager::binderDied(const wp<IBinder>& who) {
+  mapping_.erase(who.unsafe_get());
+  VLOG(1) << "client disconnecting " << mapping_.size();
 }
 
 }  // namespace android

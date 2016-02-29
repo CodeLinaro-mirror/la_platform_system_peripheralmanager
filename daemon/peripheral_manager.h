@@ -17,16 +17,21 @@
 #ifndef SYSTEM_PERIPHERALMANAGER_DAEMON_PERIPHERAL_MANAGER_H_
 #define SYSTEM_PERIPHERALMANAGER_DAEMON_PERIPHERAL_MANAGER_H_
 
+#include <map>
+
 #include <base/macros.h>
 
 #include <android/os/BnPeripheralManager.h>
+
+#include "peripheral_manager_client.h"
 
 using android::binder::Status;
 using android::os::BnPeripheralManager;
 
 namespace android {
 
-class PeripheralManager : public BnPeripheralManager {
+class PeripheralManager : public BnPeripheralManager,
+                          public BnPeripheralManager::DeathRecipient {
  public:
   PeripheralManager();
   ~PeripheralManager();
@@ -37,7 +42,11 @@ class PeripheralManager : public BnPeripheralManager {
   Status GetClient(const sp<IBinder>& lifeline,
                    sp<os::IPeripheralManagerClient>* _aidl_return);
 
+  virtual void binderDied(const wp<IBinder>& who) override;
+
  private:
+  std::map<IBinder*, sp<PeripheralManagerClient>> mapping_;
+
   DISALLOW_COPY_AND_ASSIGN(PeripheralManager);
 };
 
