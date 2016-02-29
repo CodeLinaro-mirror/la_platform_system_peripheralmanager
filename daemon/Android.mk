@@ -80,6 +80,7 @@ LOCAL_SHARED_LIBRARIES := \
   $(peripheralman_CommonSharedLibraries) \
 
 LOCAL_SRC_FILES := \
+  gpio_driver_sysfs.cc \
   peripheral_manager.cc \
   pin_mux_manager.cc \
 
@@ -97,6 +98,7 @@ LOCAL_SHARED_LIBRARIES := \
   libchrome \
 
 LOCAL_SRC_FILES := \
+  gpio_driver_sysfs.cc \
   pin_mux_manager.cc \
 
 include $(BUILD_HOST_STATIC_LIBRARY)
