@@ -50,7 +50,7 @@ class PinMuxManager {
   ~PinMuxManager();
 
   // Get the singleton.
-  static PinMuxManager* GetPinMuxManger();
+  static PinMuxManager* GetPinMuxManager();
 
   // The following Register* functions as used to configure
   // the pin mux configuation. These are called by the during

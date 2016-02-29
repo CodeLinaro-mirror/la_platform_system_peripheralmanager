@@ -81,6 +81,7 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_SRC_FILES := \
   gpio_driver_sysfs.cc \
+  gpio_manager.cc \
   peripheral_manager.cc \
   pin_mux_manager.cc \
 
@@ -99,6 +100,7 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_SRC_FILES := \
   gpio_driver_sysfs.cc \
+  gpio_manager.cc \
   pin_mux_manager.cc \
 
 include $(BUILD_HOST_STATIC_LIBRARY)
@@ -116,6 +118,7 @@ LOCAL_SHARED_LIBRARIES := \
   libchrome \
 
 LOCAL_SRC_FILES := \
+  gpio_manager_unittest.cc \
   pin_mux_manager_unittest.cc \
 
 include $(BUILD_HOST_NATIVE_TEST)

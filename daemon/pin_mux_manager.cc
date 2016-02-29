@@ -27,7 +27,7 @@ PinMuxManager::PinMuxManager() {}
 PinMuxManager::~PinMuxManager() {}
 
 // static
-PinMuxManager* PinMuxManager::GetPinMuxManger() {
+PinMuxManager* PinMuxManager::GetPinMuxManager() {
   if (!g_pin_mux_manager) {
     g_pin_mux_manager.reset(new PinMuxManager());
   }
