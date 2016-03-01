@@ -53,7 +53,7 @@ class GpioPin {
 
   bool GetValue(bool* val) { return pin_->driver_->GetValue(val); }
 
-  bool SetDirection(Direction direction) {
+  bool SetDirection(GpioDirection direction) {
     if (!pin_->mux.empty()) {
       bool dir = true;
       if (direction == kDirectionIn)

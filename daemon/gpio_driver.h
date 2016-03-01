@@ -23,15 +23,9 @@
 #include <string>
 
 #include <base/macros.h>
+#include <peripheralmanager/constants.h>
 
 namespace android {
-
-// TODO(leecam): Get this from the hal header when it lands.
-enum Direction {
-  kDirectionIn,
-  kDirectionOutInitiallyHigh,
-  kDirectionOutInitiallyLow,
-};
 
 // This interface must be implemented by all
 // Gpio drivers.
@@ -45,7 +39,7 @@ class GpioDriverInterface {
 
   virtual bool SetValue(bool val) = 0;
   virtual bool GetValue(bool* val) = 0;
-  virtual bool SetDirection(Direction direction) = 0;
+  virtual bool SetDirection(GpioDirection direction) = 0;
 };
 
 // The following is driver boilerplate.

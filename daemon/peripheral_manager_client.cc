@@ -54,7 +54,7 @@ Status PeripheralManagerClient::SetGpioDirection(const std::string& name,
   if (!gpios_.count(name))
     return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
 
-  gpios_.find(name)->second->SetDirection(android::Direction(direction));
+  gpios_.find(name)->second->SetDirection(GpioDirection(direction));
   return Status::ok();
 }
 

@@ -18,26 +18,75 @@
 
 #include <binder/Status.h>
 
+#include "peripheralmanager/constants.h"
 #include "peripheralmanager/errors.h"
+#include "peripheralmanager/gpio.h"
 
 using android::binder::Status;
 using android::os::IPeripheralManagerClient;
+using android::GpioActiveType;
+using android::GpioDirection;
+using android::GpioEdgeType;
+
+bool ActiveTypeFromInt(int type, GpioActiveType* out) {
+  if (type == ACTIVE_LOW) {
+    *out = android::kActiveLow;
+    return true;
+  } else if (type == ACTIVE_HIGH) {
+    *out = android::kActiveHigh;
+    return true;
+  }
+  return false;
+}
+
+bool DirectionFromInt(int direction, android::GpioDirection* out) {
+  switch (direction) {
+    case DIRECTION_IN:
+      *out = android::kDirectionIn;
+      return true;
+    case DIRECTION_OUT_INITIALLY_HIGH:
+      *out = android::kDirectionOutInitiallyHigh;
+      return true;
+    case DIRECTION_OUT_INITIALLY_LOW:
+      *out = android::kDirectionOutInitiallyLow;
+      return true;
+  }
+  return false;
+}
+
+bool EdgeTypeFromInt(int type, android::GpioEdgeType* out) {
+  switch (type) {
+    case NONE_EDGE:
+      *out = android::kEdgeNone;
+      return true;
+    case RISING_EDGE:
+      *out = android::kEdgeRising;
+      return true;
+    case FALLING_EDGE:
+      *out = android::kEdgeFalling;
+      return true;
+    case BOTH_EDGE:
+      *out = android::kEdgeBoth;
+      return true;
+  }
+  return false;
+}
 
 GpioImpl::GpioImpl(const std::string name,
                    android::sp<IPeripheralManagerClient> client)
     : name_(name), client_(client) {}
 
-int GpioImpl::SetDirection(int direction) {
+int GpioImpl::SetDirection(GpioDirection direction) {
   Status ret = client_->SetGpioDirection(name_, direction);
   return ret.serviceSpecificErrorCode();
 }
 
-int GpioImpl::SetEdgeTriggerType(int type) {
+int GpioImpl::SetEdgeTriggerType(GpioEdgeType type) {
   Status ret = client_->SetGpioEdge(name_, type);
   return ret.serviceSpecificErrorCode();
 }
 
-int GpioImpl::SetActiveType(int type) {
+int GpioImpl::SetActiveType(GpioActiveType type) {
   Status ret = client_->SetGpioActiveType(name_, type);
   return ret.serviceSpecificErrorCode();
 }

@@ -19,6 +19,7 @@ LOCAL_PATH := $(call my-dir)
 peripheralman_CommonCFlags := -Wall -Werror -Wno-unused-parameter
 peripheralman_CommonCFlags += -Wno-sign-promo  # for libchrome
 peripheralman_CommonCIncludes := \
+  $(LOCAL_PATH)/../common \
   $(LOCAL_PATH)/../include \
   external/gtest/include \
 
@@ -37,6 +38,8 @@ LOCAL_MODULE := peripheralman
 LOCAL_REQUIRED_MODULES := peripheralman.rc
 LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := $(peripheralman_CommonCFlags)
+LOCAL_C_INCLUDES := $(peripheralman_CommonCIncludes)
+
 LOCAL_STATIC_LIBRARIES := \
   libperipheralman_internal \
   libperipheralman_binder \

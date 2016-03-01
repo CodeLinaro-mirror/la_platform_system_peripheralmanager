@@ -93,7 +93,7 @@ bool GpioDriverSysfs::GetValue(bool* val) {
   return true;
 }
 
-bool GpioDriverSysfs::SetDirection(Direction direction) {
+bool GpioDriverSysfs::SetDirection(GpioDirection direction) {
   switch (direction) {
     case kDirectionIn:
       return WriteToFile(kDirection, kDirIn);

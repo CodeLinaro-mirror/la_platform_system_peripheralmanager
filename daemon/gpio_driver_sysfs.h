@@ -37,7 +37,7 @@ class GpioDriverSysfs : public GpioDriverInterface {
   // Gpio Driver interface.
   bool SetValue(bool val) override;
   bool GetValue(bool* val) override;
-  bool SetDirection(Direction direction) override;
+  bool SetDirection(GpioDirection direction) override;
 
  private:
   bool Enable();

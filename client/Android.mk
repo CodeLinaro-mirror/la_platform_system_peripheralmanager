@@ -18,7 +18,10 @@ LOCAL_PATH := $(call my-dir)
 
 libperipheralman_CommonCFlags := -Wall -Werror -Wno-unused-parameter
 libperipheralman_CommonCFlags += -Wno-sign-promo  # for libchrome
-libperipheralman_CommonCIncludes := $(LOCAL_PATH)/../include
+libperipheralman_CommonCIncludes := \
+  $(LOCAL_PATH)/../common \
+  $(LOCAL_PATH)/../include \
+
 libperipheralman_CommonSharedLibraries := \
   libbinder \
   libbinderwrapper \

@@ -21,17 +21,22 @@
 
 #include <android/os/IPeripheralManagerClient.h>
 #include <utils/StrongPointer.h>
+#include "peripheralmanager/constants.h"
+
+bool ActiveTypeFromInt(int type, android::GpioActiveType* out);
+bool DirectionFromInt(int direction, android::GpioDirection* out);
+bool EdgeTypeFromInt(int type, android::GpioEdgeType* out);
 
 class GpioImpl {
  public:
   GpioImpl(const std::string name,
            android::sp<android::os::IPeripheralManagerClient> client);
 
-  int SetDirection(int direction);
+  int SetDirection(android::GpioDirection direction);
 
-  int SetEdgeTriggerType(int type);
+  int SetEdgeTriggerType(android::GpioEdgeType type);
 
-  int SetActiveType(int type);
+  int SetActiveType(android::GpioActiveType type);
 
   int SetValue(int value);
 
