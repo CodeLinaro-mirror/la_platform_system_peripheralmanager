@@ -38,7 +38,6 @@ LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/../include
 LOCAL_SHARED_LIBRARIES := $(libperipheralman_CommonSharedLibraries)
 LOCAL_STATIC_LIBRARIES := libperipheralman_binder
 LOCAL_SRC_FILES := \
-  peripheral_manager_client.cc \
 
 include $(BUILD_SHARED_LIBRARY)
 

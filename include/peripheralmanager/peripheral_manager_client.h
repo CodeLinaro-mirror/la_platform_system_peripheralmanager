@@ -17,34 +17,67 @@
 #ifndef SYSTEM_PERIPHERALMANAGER_PERIPHERAL_MANAGER_CLIENT_H_
 #define SYSTEM_PERIPHERALMANAGER_PERIPHERAL_MANAGER_CLIENT_H_
 
-#include <base/macros.h>
-#include <utils/StrongPointer.h>
+#include <sys/cdefs.h>
 
-namespace android {
+#include "peripheralmanager/errors.h"
+#include "peripheralmanager/gpio.h"
 
-namespace os {
-class IPeripheralManager;
-}
+__BEGIN_DECLS
 
-// Used to communicate with the peripheral manager.
-class PeripheralManagerClient {
- public:
-  PeripheralManagerClient();
-  ~PeripheralManagerClient();
+typedef struct BPeripheralManagerClient BPeripheralManagerClient;
 
-  // Initializes the object, returning true on success. Must be called before
-  // any other methods.
-  bool Init();
+// Returns the list of GPIOs.
+//
+// This does not take ownership into account.
+// The list must be freed by the caller.
+//
+// Arguments:
+//    client: Pointer to the BPeripheralManagerClient struct.
+//    num_gpio: Output pointer to the number of element in the list.
+//
+// Returns:
+//    The list of gpios.
+char** BPeripheralManagerClient_listGpio(const BPeripheralManagerClient* client,
+                                         int* num_gpio);
 
-  // Dummy method to test IPC
-  int AddInts(int a, int b);
+// Returns the list of available GPIOs.
+//
+// The list must be freed by the caller.
+//
+// Arguments:
+//    client: Pointer to the BPeripheralManagerClient struct.
+//    num_buses: Output pointer to the number of element in the list.
+//
+// Returns:
+//    The list of buses.
+char** BPeripheralManagerClient_listAvailableGpio(
+    const BPeripheralManagerClient* client, int* num_gpio);
 
- private:
-  sp<os::IPeripheralManager> pmanager_;
+// Opens a GPIO and takes ownership of it.
+//
+// Arguments:
+//    client: Pointer to the BPeripheralManagerClient struct.
+//    name: Name of the GPIO.
+//    gpio: Output pointer to the BGpio struct. Empty on error.
+//
+// Returns:
+//    Error code (one of peripheral_error_t).
+int BPeripheralManagerClient_openGpio(const BPeripheralManagerClient* client,
+                                      const char* name,
+                                      BGpio** gpio);
 
-  DISALLOW_COPY_AND_ASSIGN(PeripheralManagerClient);
-};
+// Creates a new client.
+//
+// Returns:
+//    A pointer to the created client. nullptr on errors.
+BPeripheralManagerClient* BPeripheralManagerClient_new();
 
-}  // namespace android
+// Destroys the peripheral manager client.
+//
+// Arguments:
+//    client: Pointer to the BPeripheralManagerClient struct.
+void BPeripheralManagerClient_delete(BPeripheralManagerClient* client);
+
+__END_DECLS
 
 #endif  //  SYSTEM_PERIPHERALMANAGER_PERIPHERAL_MANAGER_CLIENT_H_

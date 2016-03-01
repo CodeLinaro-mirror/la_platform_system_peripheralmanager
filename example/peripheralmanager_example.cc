@@ -25,17 +25,30 @@
 #include <base/time/time.h>
 #include <binderwrapper/binder_wrapper.h>
 #include <brillo/flag_helper.h>
+
 #include <peripheralmanager/peripheral_manager_client.h>
 
 int main(int argc, char* argv[]) {
   brillo::FlagHelper::Init(argc, argv, "Example PeripheralManager client.");
   logging::InitLogging(logging::LoggingSettings());
   android::BinderWrapper::Create();
+/*
+  BPeripheralManagerClient* client = BPeripheralManagerClient_new();
 
-  android::PeripheralManagerClient client;
-  CHECK(client.Init());
+  BGpio* mygpio;
 
-  LOG(INFO) << "AddInts " << client.AddInts(10, 20);
+  if (BPeripheralManagerClient_openGpio(client, "IO9", &mygpio) !=
+      PERIPHERAL_IO_OK) {
+    LOG(INFO) << "error";
+    return 1;
+  }
+
+  BGpio_setDirection(mygpio, DIRECTION_OUT_INITIALLY_HIGH);
+
+  BGpio_delete(mygpio);
+  BPeripheralManagerClient_delete(client);
+  */
+
   LOG(INFO) << "Exiting";
   return 0;
 }
