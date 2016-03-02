@@ -37,7 +37,10 @@ class GpioDriverSysfs : public GpioDriverInterface {
   // Gpio Driver interface.
   bool SetValue(bool val) override;
   bool GetValue(bool* val) override;
+  bool SetActiveType(GpioActiveType type) override;
   bool SetDirection(GpioDirection direction) override;
+  bool SetEdgeType(GpioEdgeType type) override;
+  bool GetPollingFd(ScopedFd* fd) override;
 
  private:
   bool Enable();

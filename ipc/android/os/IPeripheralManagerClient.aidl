@@ -31,5 +31,5 @@ interface IPeripheralManagerClient {
 
   boolean GetGpioValue(@utf8InCpp String name);
 
-  FileDescriptor GetGpioFileDescriptor(@utf8InCpp String name);
+  FileDescriptor GetGpioPollingFd(@utf8InCpp String name);
 }

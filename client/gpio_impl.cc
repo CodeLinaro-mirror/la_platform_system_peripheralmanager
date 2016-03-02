@@ -104,3 +104,10 @@ int GpioImpl::GetValue(int* value) {
   }
   return ret.serviceSpecificErrorCode();
 }
+
+int GpioImpl::GetPollingFd(int* fd) {
+  ScopedFd scoped_fd;
+  Status ret = client_->GetGpioPollingFd(name_, &scoped_fd);
+  *fd = scoped_fd.release();
+  return ret.serviceSpecificErrorCode();
+}

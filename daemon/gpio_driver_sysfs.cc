@@ -39,6 +39,18 @@ const char kDirection[] = "direction";
 // Value filename.
 const char kValue[] = "value";
 
+// Active low filename.
+const char kActiveLowFile[] = "active_low";
+
+// Edge filename.
+const char kEdge[] = "edge";
+
+// Edge values.
+const char kEdgeNoneValue[] = "none";
+const char kEdgeRisingValue[] = "rising";
+const char kEdgeFallingValue[] = "falling";
+const char kEdgeBothValue[] = "both";
+
 // Direction values
 const char kDirHigh[] = "high";
 const char kDirLow[] = "low";
@@ -103,6 +115,38 @@ bool GpioDriverSysfs::SetDirection(GpioDirection direction) {
       return WriteToFile(kDirection, kDirLow);
   }
   return false;
+}
+
+bool GpioDriverSysfs::SetActiveType(GpioActiveType type) {
+  if (type == kActiveLow) {
+    return WriteToFile(kActiveLowFile, kValueLow);
+  } else if (type == kActiveHigh) {
+    return WriteToFile(kActiveLowFile, kValueHigh);
+  }
+  return false;
+}
+
+bool GpioDriverSysfs::SetEdgeType(GpioEdgeType type) {
+  switch (type) {
+    case kEdgeNone:
+      return WriteToFile(kEdge, kEdgeNoneValue);
+    case kEdgeRising:
+      return WriteToFile(kEdge, kEdgeRisingValue);
+    case kEdgeFalling:
+      return WriteToFile(kEdge, kEdgeFallingValue);
+    case kEdgeBoth:
+      return WriteToFile(kEdge, kEdgeBothValue);
+  }
+  return false;
+}
+
+bool GpioDriverSysfs::GetPollingFd(ScopedFd* fd) {
+  int f = openat(fd_, kValue, O_RDWR);
+  if (f < 0)
+    return false;
+
+  fd->reset(f);
+  return true;
 }
 
 bool GpioDriverSysfs::Enable() {

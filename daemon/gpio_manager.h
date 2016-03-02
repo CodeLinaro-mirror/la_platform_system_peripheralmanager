@@ -66,6 +66,18 @@ class GpioPin {
     return pin_->driver_->SetDirection(direction);
   }
 
+  bool SetActiveType(GpioActiveType type) {
+    return pin_->driver_->SetActiveType(type);
+  }
+
+  bool SetEdgeType(GpioEdgeType type) {
+    return pin_->driver_->SetEdgeType(type);
+  }
+
+  bool GetPollingFd(ScopedFd* fd) {
+    return pin_->driver_->GetPollingFd(fd);
+  }
+
  private:
   GpioPinSysfs* pin_;
 };

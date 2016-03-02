@@ -109,7 +109,7 @@ int BGpio_getValue(const BGpio* gpio, int* value);
 //
 // Returns:
 //    Error code (one of peripheral_error_t).
-int BGpio_getPollFd(const BGpio* gpio, int* fd);
+int BGpio_getPollingFd(const BGpio* gpio, int* fd);
 
 // Destroys a BGpio struct.
 //

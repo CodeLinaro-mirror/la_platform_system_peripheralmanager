@@ -42,6 +42,8 @@ class GpioImpl {
 
   int GetValue(int* value);
 
+  int GetPollingFd(int* fd);
+
  private:
   std::string name_;
   android::sp<android::os::IPeripheralManagerClient> client_;

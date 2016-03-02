@@ -41,11 +41,19 @@ Status PeripheralManagerClient::ReleaseGpio(const std::string& name) {
 }
 
 Status PeripheralManagerClient::SetGpioEdge(const std::string& name, int type) {
+  if (!gpios_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  gpios_.find(name)->second->SetEdgeType(GpioEdgeType(type));
   return Status::ok();
 }
 
 Status PeripheralManagerClient::SetGpioActiveType(const std::string& name,
                                                   int type) {
+  if (!gpios_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  gpios_.find(name)->second->SetActiveType(GpioActiveType(type));
   return Status::ok();
 }
 
@@ -76,9 +84,15 @@ Status PeripheralManagerClient::GetGpioValue(const std::string& name,
   return Status::ok();
 }
 
-Status PeripheralManagerClient::GetGpioFileDescriptor(const std::string& name,
-                                                      ScopedFd* fd) {
-  return Status::ok();
+Status PeripheralManagerClient::GetGpioPollingFd(const std::string& name,
+                                                 ScopedFd* fd) {
+  if (!gpios_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  if (gpios_.find(name)->second->GetPollingFd(fd))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
 }
 
 }  // namespace android

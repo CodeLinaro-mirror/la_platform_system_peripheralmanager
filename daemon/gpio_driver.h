@@ -23,6 +23,7 @@
 #include <string>
 
 #include <base/macros.h>
+#include <nativehelper/ScopedFd.h>
 #include <peripheralmanager/constants.h>
 
 namespace android {
@@ -39,7 +40,10 @@ class GpioDriverInterface {
 
   virtual bool SetValue(bool val) = 0;
   virtual bool GetValue(bool* val) = 0;
+  virtual bool SetActiveType(GpioActiveType type) = 0;
   virtual bool SetDirection(GpioDirection direction) = 0;
+  virtual bool SetEdgeType(GpioEdgeType type) = 0;
+  virtual bool GetPollingFd(ScopedFd* fd) = 0;
 };
 
 // The following is driver boilerplate.

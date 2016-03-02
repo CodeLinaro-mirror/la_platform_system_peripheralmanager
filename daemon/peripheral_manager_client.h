@@ -53,8 +53,8 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
 
   virtual Status GetGpioValue(const std::string& name, bool* value) override;
 
-  virtual Status GetGpioFileDescriptor(const std::string& name,
-                                       ScopedFd* fd) override;
+  virtual Status GetGpioPollingFd(const std::string& name,
+                                  ScopedFd* fd) override;
 
  private:
   std::map<std::string, std::unique_ptr<GpioPin>> gpios_;

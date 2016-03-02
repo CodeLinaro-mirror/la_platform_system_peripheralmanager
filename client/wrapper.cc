@@ -87,6 +87,10 @@ int BGpio_getValue(const BGpio* gpio, int* value) {
   return gpio->impl->GetValue(value);
 }
 
+int BGpio_getPollingFd(const BGpio* gpio, int* fd) {
+  return gpio->impl->GetPollingFd(fd);
+}
+
 void BGpio_delete(BGpio* gpio) {
   delete gpio->impl;
   delete gpio;
