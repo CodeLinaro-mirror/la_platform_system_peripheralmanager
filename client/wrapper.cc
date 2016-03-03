@@ -58,7 +58,7 @@ int BPeripheralManagerClient_openGpio(const BPeripheralManagerClient* client,
 int BGpio_setDirection(const BGpio* gpio, int direction) {
   android::GpioDirection dir;
   if (!DirectionFromInt(direction, &dir))
-    return PERIPHERAL_IO_UNKNOWN;
+    return PERIPHERAL_IO_UNKNOWN_ERROR;
 
   return gpio->impl->SetDirection(dir);
 }
@@ -66,7 +66,7 @@ int BGpio_setDirection(const BGpio* gpio, int direction) {
 int BGpio_setEdgeTriggerType(const BGpio* gpio, int type) {
   android::GpioEdgeType t;
   if (!EdgeTypeFromInt(type, &t))
-    return PERIPHERAL_IO_UNKNOWN;
+    return PERIPHERAL_IO_UNKNOWN_ERROR;
 
   return gpio->impl->SetEdgeTriggerType(t);
 }
@@ -74,7 +74,7 @@ int BGpio_setEdgeTriggerType(const BGpio* gpio, int type) {
 int BGpio_setActiveType(const BGpio* gpio, int type) {
   android::GpioActiveType t;
   if (!ActiveTypeFromInt(type, &t))
-    return PERIPHERAL_IO_UNKNOWN;
+    return PERIPHERAL_IO_UNKNOWN_ERROR;
 
   return gpio->impl->SetActiveType(t);
 }
