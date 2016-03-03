@@ -111,7 +111,7 @@ bool PeripheralManager::InitHal() {
   const hw_module_t* module = nullptr;
   if (hw_get_module(PERIPHERAL_IO_HARDWARE_MODULE_ID, &module) != 0) {
     LOG(ERROR) << "Failed to load HAL" << module;
-    return false;
+    return true;
   }
 
   const peripheral_io_module_t* peripheral_module =
