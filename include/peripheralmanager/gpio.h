@@ -22,100 +22,80 @@
 
 __BEGIN_DECLS
 
-// Edge trigger types.
+/// @defgroup Gpio Gpio Interface
+/// @brief Functions to control gpio pins.
+///
+/// These functions can be used to control gpio.
+/// @{
+
+/// Edge trigger types.
 enum {
-  NONE_EDGE,
-  RISING_EDGE,
-  FALLING_EDGE,
-  BOTH_EDGE,
+  NONE_EDGE,  /**<  None */
+  RISING_EDGE,  /**<  Rising edge */
+  FALLING_EDGE,  /**<  Falling edge */
+  BOTH_EDGE,  /**<  Both edges */
 };
 
-// GPIO direction types.
+/// GPIO direction types.
 enum {
-  DIRECTION_IN,
-  DIRECTION_OUT_INITIALLY_HIGH,
-  DIRECTION_OUT_INITIALLY_LOW,
+  DIRECTION_IN,  /**<  Input mode */
+  DIRECTION_OUT_INITIALLY_HIGH,  /**<  Output mode, initially set to high */
+  DIRECTION_OUT_INITIALLY_LOW,  /**<  Output mode, initially set to low */
 };
 
-// Possible active types.
+/// Possible active types.
 enum {
-  ACTIVE_LOW,
-  ACTIVE_HIGH,
+  ACTIVE_LOW,  /**<  Active Low */
+  ACTIVE_HIGH,  /**<  Active High */
 };
 
 typedef struct BGpio BGpio;
 
-// Sets the GPIO direction to output.
-//
-// The physical initial value may be different from the logical value based
-// on the active low status
-//
-// Arguments:
-//    gpio: Pointer to the BGpio struct.
-//    direction: One of DIRECTION_IN, DIRECTION_OUT_INITIALLY_HIGH,
-//        DIRECTION_OUT_INITIALLY_LOW.
-//
-// Returns:
-//    Error code (one of peripheral_error_t).
+
+
+/// Sets the GPIO direction to output.
+/// @param gpio Pointer to the BGpio struct
+/// @param direction One of DIRECTION_IN,
+/// DIRECTION_OUT_INITIALLY_HIGH, DIRECTION_OUT_INITIALLY_LOW.
+/// @return Error code
 int BGpio_setDirection(const BGpio* gpio, int direction);
 
-// Sets the interrupt edge trigger type.
-//
-// Arguments:
-//    gpio: Pointer to the BGpio struct.
-//    type: One of NONE_EDGE, RISING_EDGE, FALLING_EDGE or BOTH_EDGE.
-//
-// Returns:
-//    Error code (one of peripheral_error_t).
+/// Sets the interrupt edge trigger type.
+/// @param gpio Pointer to the BGpio struct
+/// @param type One of NONE_EDGE, RISING_EDGE, FALLING_EDGE or BOTH_EDGE.
+/// @return Error code
 int BGpio_setEdgeTriggerType(const BGpio* gpio, int type);
 
-// Sets the GPIO’s active low/high status.
-//
-// Arguments:
-//    gpio: Pointer to the BGpio struct.
-//    type: One of ACTIVE_HIGH, ACTIVE_LOW.
-//
-// Returns:
-//    Error code (one of peripheral_error_t).
+/// Sets the GPIO’s active low/high status.
+/// @param gpio Pointer to the BGpio struct.
+/// @param type One of ACTIVE_HIGH, ACTIVE_LOW.
+/// @return Error code
 int BGpio_setActiveType(const BGpio* gpio, int type);
 
-// Sets the GPIO value (for output GPIO only).
-//
-// Arguments:
-//    gpio: Pointer to the BGpio struct.
-//    value: Value to set.
-//
-// Returns:
-//    Error code (one of peripheral_error_t).
+/// Sets the GPIO value (for output GPIO only).
+/// @param gpio Pointer to the BGpio struct.
+/// @param value Value to set.
+/// return Error code
 int BGpio_setValue(const BGpio* gpio, int value);
 
-// Gets the GPIO value (for input GPIO only).
-//
-// Arguments:
-//    gpio: Pointer to the BGpio struct.
-//    value: Output pointer to the value of the GPIO.
-//
-// Returns:
-//    Error code (one of peripheral_error_t).
+/// Gets the GPIO value (for input GPIO only).
+/// @param gpio Pointer to the BGpio struct.
+/// @param value Output pointer to the value of the GPIO.
+/// @return Error code
 int BGpio_getValue(const BGpio* gpio, int* value);
 
-// Returns a file descriptor that can be used to poll on new data.
-//
-// Can be passed to select/epoll to wait for data to become available.
-//
-// Arguments:
-//    gpio: Pointer to the BGpio struct.
-//    fd: Output pointer to the file descriptor number.
-//
-// Returns:
-//    Error code (one of peripheral_error_t).
+/// Returns a file descriptor that can be used to poll on new data.
+/// Can be passed to select/epoll to wait for data to become available.
+/// @param gpio Pointer to the BGpio struct.
+/// @param fd Output pointer to the file descriptor number.
+/// @return Error code (one of peripheral_error_t).
 int BGpio_getPollingFd(const BGpio* gpio, int* fd);
 
-// Destroys a BGpio struct.
-//
-// Arguments:
-//    gpio: Pointer to the BGpio struct.
+/// Destroys a BGpio struct.
+/// @param gpio Pointer to the BGpio struct.
 void BGpio_delete(BGpio* gpio);
+
+/// @}
 
 __END_DECLS
 

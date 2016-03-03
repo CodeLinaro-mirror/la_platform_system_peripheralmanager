@@ -19,12 +19,19 @@
 
 #include <sys/cdefs.h>
 
+/// @defgroup Errors Peripheral IO Errors
+/// @brief Error Codes
+/// @{
+
+/// Peripherial IO common error codes
 enum peripheral_error_t {
-  PERIPHERAL_IO_OK,
-  PERIPHERAL_IO_UNKNOWN_DEVICE,
-  PERIPHERAL_IO_DEVICE_IN_USE,
-  PERIPHERAL_IO_FUNCTION_NOT_IMPLEMENTED,
-  PERIPHERAL_IO_UNKNOWN_ERROR,
+  PERIPHERAL_IO_OK,  /**<  Ok */
+  PERIPHERAL_IO_UNKNOWN_DEVICE,   /**<  Unknown device */
+  PERIPHERAL_IO_DEVICE_IN_USE,   /**<  Device in use */
+  PERIPHERAL_IO_FUNCTION_NOT_IMPLEMENTED,   /**<  Function not supported on device. */
+  PERIPHERAL_IO_UNKNOWN_ERROR,  /**<  Generic error */
 };
+
+/// @}
 
 #endif  // SYSTEM_PERIPHERALMANAGER_ERRORS_H_
