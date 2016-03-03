@@ -76,6 +76,7 @@ LOCAL_SRC_FILES := \
   peripheral_manager.cc \
   peripheral_manager_client.cc \
   pin_mux_manager.cc \
+  spi_driver_spidev.cc \
 
 include $(BUILD_STATIC_LIBRARY)
 
@@ -97,6 +98,7 @@ LOCAL_SRC_FILES := \
   gpio_driver_sysfs.cc \
   gpio_manager.cc \
   pin_mux_manager.cc \
+  spi_driver_spidev.cc \
 
 include $(BUILD_HOST_STATIC_LIBRARY)
 

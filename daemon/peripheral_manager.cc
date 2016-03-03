@@ -110,7 +110,7 @@ bool PeripheralManager::RegisterDrivers() {
 bool PeripheralManager::InitHal() {
   const hw_module_t* module = nullptr;
   if (hw_get_module(PERIPHERAL_IO_HARDWARE_MODULE_ID, &module) != 0) {
-    LOG(INFO) << "Failed to load HAL" << module;
+    LOG(ERROR) << "Failed to load HAL" << module;
     return false;
   }
 
