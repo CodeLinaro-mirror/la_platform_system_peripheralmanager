@@ -71,12 +71,14 @@ LOCAL_SHARED_LIBRARIES := \
   $(peripheralman_CommonSharedLibraries) \
 
 LOCAL_SRC_FILES := \
+  char_device.cc \
   gpio_driver_sysfs.cc \
   gpio_manager.cc \
   peripheral_manager.cc \
   peripheral_manager_client.cc \
   pin_mux_manager.cc \
   spi_driver_spidev.cc \
+  spi_manager.cc \
 
 include $(BUILD_STATIC_LIBRARY)
 
@@ -95,10 +97,12 @@ LOCAL_STATIC_LIBRARIES := \
   peripheral_manager_hal_headers \
 
 LOCAL_SRC_FILES := \
+  char_device.cc \
   gpio_driver_sysfs.cc \
   gpio_manager.cc \
   pin_mux_manager.cc \
   spi_driver_spidev.cc \
+  spi_manager.cc \
 
 include $(BUILD_HOST_STATIC_LIBRARY)
 
@@ -117,7 +121,9 @@ LOCAL_SHARED_LIBRARIES := \
   libchrome \
 
 LOCAL_SRC_FILES := \
+  fake_devices.cc \
   gpio_manager_unittest.cc \
   pin_mux_manager_unittest.cc \
+  spi_manager_unittest.cc \
 
 include $(BUILD_HOST_NATIVE_TEST)
