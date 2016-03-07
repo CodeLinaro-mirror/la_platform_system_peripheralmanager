@@ -37,6 +37,14 @@ enum GpioActiveType {
   kActiveHigh,
 };
 
+// The SPI modes are the same as the ones defined by the linux kernel.
+enum SpiMode {
+  kMode0,
+  kMode1,
+  kMode2,
+  kMode3,
+};
+
 }  // namespace android
 
 #endif  // SYSTEM_PERIPHERALMANAGER_PERIPHERALMANAGER_CONSTANTS_H_

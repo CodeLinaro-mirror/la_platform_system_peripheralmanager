@@ -26,6 +26,7 @@
 #include <android/os/BnPeripheralManagerClient.h>
 
 #include "gpio_manager.h"
+#include "spi_manager.h"
 
 using android::binder::Status;
 using android::os::BnPeripheralManagerClient;
@@ -56,8 +57,36 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
   virtual Status GetGpioPollingFd(const std::string& name,
                                   ScopedFd* fd) override;
 
+  virtual Status OpenSpiDevice(const std::string& name) override;
+
+  virtual Status ReleaseSpiDevice(const std::string& name) override;
+
+  virtual Status SpiDeviceWriteByte(const std::string& name,
+                                    int8_t byte) override;
+
+  virtual Status SpiDeviceWriteBuffer(
+      const std::string& name, const std::vector<uint8_t>& buffer) override;
+
+  virtual Status SpiDeviceTransfer(
+      const std::string& name,
+      const std::unique_ptr<std::vector<uint8_t>>& tx_data,
+      std::unique_ptr<std::vector<uint8_t>>* rx_data,
+      int len) override;
+
+  virtual Status SpiDeviceSetMode(const std::string& name, int mode) override;
+
+  virtual Status SpiDeviceSetFrequency(const std::string& name,
+                                       int frequency_hz) override;
+
+  virtual Status SpiDeviceSetBitJustification(const std::string& name,
+                                              bool lsb_first) override;
+
+  virtual Status SpiDeviceSetBitsPerWord(const std::string& name,
+                                         int nbits) override;
+
  private:
   std::map<std::string, std::unique_ptr<GpioPin>> gpios_;
+  std::map<std::string, std::unique_ptr<SpiDevice>> spi_devices_;
   DISALLOW_COPY_AND_ASSIGN(PeripheralManagerClient);
 };
 

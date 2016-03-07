@@ -32,4 +32,24 @@ interface IPeripheralManagerClient {
   boolean GetGpioValue(@utf8InCpp String name);
 
   FileDescriptor GetGpioPollingFd(@utf8InCpp String name);
+
+  void OpenSpiDevice(@utf8InCpp String name);
+
+  void ReleaseSpiDevice(@utf8InCpp String name);
+
+  void SpiDeviceWriteByte(@utf8InCpp String name, byte data);
+
+  void SpiDeviceWriteBuffer(@utf8InCpp String name, in byte[] buffer);
+
+  void SpiDeviceTransfer(@utf8InCpp String name, in @nullable byte[] tx_data,
+                         out @nullable byte[] rx_data, int len);
+
+  void SpiDeviceSetFrequency(@utf8InCpp String name, int frequency_hz);
+
+  void SpiDeviceSetBitJustification(@utf8InCpp String name,
+                                    boolean lsb_first);
+
+  void SpiDeviceSetMode(@utf8InCpp String name, int mode);
+
+  void SpiDeviceSetBitsPerWord(@utf8InCpp String name, int nbits);
 }

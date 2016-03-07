@@ -24,6 +24,8 @@
 
 #include <base/macros.h>
 
+#include "peripheralmanager/constants.h"
+
 namespace android {
 
 class SpiDriverInterface {
@@ -35,7 +37,7 @@ class SpiDriverInterface {
   virtual bool Init(uint32_t bus_id, uint32_t cs) = 0;
   virtual bool Transfer(const void* tx_data, void* rx_data, size_t len) = 0;
   virtual bool SetFrequency(uint32_t speed_hz) = 0;
-  virtual bool SetMode(int mode) = 0;
+  virtual bool SetMode(SpiMode mode) = 0;
   virtual bool SetBitJustification(bool lsb_first) = 0;
   virtual bool SetBitsPerWord(uint32_t bits_per_word) = 0;
 };

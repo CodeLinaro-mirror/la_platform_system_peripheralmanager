@@ -84,7 +84,7 @@ bool SpiDriverSpiDev::SetFrequency(uint32_t speed_hz) {
   return true;
 }
 
-bool SpiDriverSpiDev::SetMode(int mode) {
+bool SpiDriverSpiDev::SetMode(SpiMode mode) {
   return true;
 }
 

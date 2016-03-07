@@ -38,7 +38,7 @@ class SpiDriverSpiDev : public SpiDriverInterface {
   bool Init(uint32_t bus_id, uint32_t cs) override;
   bool Transfer(const void* tx_data, void* rx_data, size_t len) override;
   bool SetFrequency(uint32_t speed_hz) override;
-  bool SetMode(int mode) override;
+  bool SetMode(SpiMode mode) override;
   bool SetBitJustification(bool lsb_first) override;
   bool SetBitsPerWord(uint32_t bits_per_word) override;
 

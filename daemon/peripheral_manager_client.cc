@@ -95,4 +95,117 @@ Status PeripheralManagerClient::GetGpioPollingFd(const std::string& name,
   return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
 }
 
+Status PeripheralManagerClient::OpenSpiDevice(const std::string& name) {
+  std::unique_ptr<SpiDevice> device =
+      SpiManager::GetSpiManager()->OpenSpiDevice(name);
+
+  if (!device) {
+    LOG(WARNING) << "Failed to open device " << name;
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+  }
+
+  spi_devices_.emplace(name, std::move(device));
+  return Status::ok();
+}
+
+Status PeripheralManagerClient::ReleaseSpiDevice(const std::string& name) {
+  if (!spi_devices_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  spi_devices_.erase(name);
+  return Status::ok();
+}
+
+Status PeripheralManagerClient::SpiDeviceWriteByte(const std::string& name,
+                                                   int8_t byte) {
+  if (!spi_devices_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  if (spi_devices_.find(name)->second->WriteByte(byte))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+}
+
+Status PeripheralManagerClient::SpiDeviceWriteBuffer(
+    const std::string& name, const std::vector<uint8_t>& buffer) {
+  if (!spi_devices_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  if (spi_devices_.find(name)->second->WriteBuffer(buffer.data(),
+                                                   buffer.size()))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+}
+
+Status PeripheralManagerClient::SpiDeviceTransfer(
+    const std::string& name,
+    const std::unique_ptr<std::vector<uint8_t>>& tx_data,
+    std::unique_ptr<std::vector<uint8_t>>* rx_data,
+    int size) {
+  if (!spi_devices_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  uint8_t* data_sent = tx_data ? tx_data->data() : nullptr;
+  if (!rx_data) {
+    if (spi_devices_.find(name)->second->Transfer(data_sent, nullptr, size)) {
+      return Status::ok();
+    }
+  } else {
+    uint8_t rx_bytes[size];
+    if (spi_devices_.find(name)->second->Transfer(data_sent, &rx_bytes, size)) {
+      rx_data->get()->assign(rx_bytes, rx_bytes + size);
+      return Status::ok();
+    }
+  }
+
+  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+}
+
+Status PeripheralManagerClient::SpiDeviceSetMode(const std::string& name,
+                                                 int mode) {
+  if (!spi_devices_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  if (spi_devices_.find(name)->second->SetMode(SpiMode(mode)))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+}
+
+Status PeripheralManagerClient::SpiDeviceSetFrequency(const std::string& name,
+                                                      int frequency_hz) {
+  if (!spi_devices_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  if (frequency_hz > 0 &&
+      spi_devices_.find(name)->second->SetFrequency(frequency_hz))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+}
+
+Status PeripheralManagerClient::SpiDeviceSetBitJustification(
+    const std::string& name, bool lsb_first) {
+  if (!spi_devices_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  if (spi_devices_.find(name)->second->SetBitJustification(lsb_first))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+}
+
+Status PeripheralManagerClient::SpiDeviceSetBitsPerWord(const std::string& name,
+                                                        int nbits) {
+  if (!spi_devices_.count(name))
+    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+
+  if (spi_devices_.find(name)->second->SetBitsPerWord(nbits))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+}
+
 }  // namespace android

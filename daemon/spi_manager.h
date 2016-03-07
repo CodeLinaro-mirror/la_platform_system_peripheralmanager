@@ -26,6 +26,7 @@
 
 #include <base/macros.h>
 
+#include "peripheralmanager/constants.h"
 #include "pin_mux_manager.h"
 #include "spi_driver.h"
 
@@ -65,7 +66,7 @@ class SpiDevice {
     return bus_->driver_->SetFrequency(speed_hz);
   }
 
-  bool SetMode(int mode) { return bus_->driver_->SetMode(mode); }
+  bool SetMode(SpiMode mode) { return bus_->driver_->SetMode(mode); }
 
   bool SetBitJustification(bool lsb_first) {
     return bus_->driver_->SetBitJustification(lsb_first);
