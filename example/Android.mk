@@ -16,11 +16,11 @@
 
 LOCAL_PATH := $(call my-dir)
 
-# peripheralmanager_example executable
+# Flips a GPIO on and off.
 # ========================================================
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := peripheralmanager_example
+LOCAL_MODULE := peripheralman_gpio_flip
 LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := -Wall -Werror -Wno-unused-parameter
 LOCAL_CFLAGS += -Wno-sign-promo  # for libchrome
@@ -33,7 +33,28 @@ LOCAL_SHARED_LIBRARIES := \
   libutils \
 
 LOCAL_SRC_FILES := \
-  peripheralmanager_example.cc \
+  gpio_flip_example.cc \
+
+include $(BUILD_EXECUTABLE)
+
+# Watches the state of a gpio with interrupts.
+# ========================================================
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := peripheralman_gpio_interrupt
+LOCAL_CPP_EXTENSION := .cc
+LOCAL_CFLAGS := -Wall -Werror -Wno-unused-parameter
+LOCAL_CFLAGS += -Wno-sign-promo  # for libchrome
+LOCAL_SHARED_LIBRARIES := \
+  libbinder \
+  libbinderwrapper \
+  libbrillo \
+  libchrome \
+  libperipheralman \
+  libutils \
+
+LOCAL_SRC_FILES := \
+  gpio_interrupt_example.cc \
 
 include $(BUILD_EXECUTABLE)
 

@@ -108,6 +108,9 @@ int GpioImpl::GetPollingFd(int* fd) {
   ScopedFd scoped_fd;
   Status ret = client_->GetGpioPollingFd(name_, &scoped_fd);
   if (ret.isOk()) {
+    uint8_t buf[2];
+    read(scoped_fd.get(), buf, 2);
+    lseek(scoped_fd.get(), 0, SEEK_SET);
     *fd = scoped_fd.release();
   }
   return ret.serviceSpecificErrorCode();

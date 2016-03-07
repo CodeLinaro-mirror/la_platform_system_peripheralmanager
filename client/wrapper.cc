@@ -118,6 +118,13 @@ int BGpio_getPollingFd(const BGpio* gpio, int* fd) {
   return gpio->impl->GetPollingFd(fd);
 }
 
+int BGpio_ackInterruptEvent(int fd) {
+  uint8_t buf[2];
+  lseek(fd, 0, SEEK_SET);
+  read(fd, buf, 2);
+  return 0;
+}
+
 void BGpio_delete(BGpio* gpio) {
   delete gpio->impl;
   delete gpio;
