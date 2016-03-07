@@ -21,6 +21,7 @@
 
 #include "peripheralmanager/errors.h"
 #include "peripheralmanager/gpio.h"
+#include "peripheralmanager/spi_device.h"
 
 __BEGIN_DECLS
 
@@ -65,6 +66,9 @@ char** BPeripheralManagerClient_listAvailableGpio(
 int BPeripheralManagerClient_openGpio(const BPeripheralManagerClient* client,
                                       const char* name,
                                       BGpio** gpio);
+
+int BPeripheralManagerClient_openSpiDevice(
+    const BPeripheralManagerClient* client, const char* name, BSpiDevice** dev);
 
 // Creates a new client.
 //

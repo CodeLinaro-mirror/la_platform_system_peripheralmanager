@@ -29,6 +29,10 @@ struct BGpio {
   GpioImpl* impl;
 };
 
+struct BSpiDevice {
+  SpiDeviceImpl* impl;
+};
+
 BPeripheralManagerClient* BPeripheralManagerClient_new() {
   std::unique_ptr<PeripheralManagerClientImpl> impl(
       new PeripheralManagerClientImpl);
@@ -94,4 +98,57 @@ int BGpio_getPollingFd(const BGpio* gpio, int* fd) {
 void BGpio_delete(BGpio* gpio) {
   delete gpio->impl;
   delete gpio;
+}
+
+int BPeripheralManagerClient_openSpiDevice(
+    const BPeripheralManagerClient* client,
+    const char* name,
+    BSpiDevice** dev) {
+  std::unique_ptr<SpiDeviceImpl> impl;
+  client->impl->OpenSpiDevice(name, &impl);
+
+  *dev = new BSpiDevice{impl.release()};
+  return 0;
+}
+
+int BSpiDevice_writeByte(const BSpiDevice* device, uint8_t val) {
+  return device->impl->WriteByte(val);
+}
+
+int BSpiDevice_writeBuffer(const BSpiDevice* device,
+                           const void* data,
+                           size_t len) {
+  return device->impl->WriteBuffer(static_cast<const uint8_t*>(data), len);
+}
+
+int BSpiDevice_transfer(const BSpiDevice* device,
+                        const void* tx_data,
+                        void* rx_data,
+                        size_t len) {
+  return device->impl->Transfer(static_cast<const uint8_t*>(tx_data),
+                                static_cast<uint8_t*>(rx_data),
+                                len);
+}
+
+int BSpiDevice_setFrequency(const BSpiDevice* device, uint32_t freq_hz) {
+  return device->impl->SetFrequency(freq_hz);
+}
+
+int BSpiDevice_setMode(const BSpiDevice* device, int mode) {
+  return device->impl->SetMode(mode);
+}
+
+int BSpiDevice_setBitJustification(const BSpiDevice* device,
+                                   int bit_justification) {
+  return device->impl->SetBitJustification(bit_justification);
+}
+
+int BSpiDevice_setBitsPerWord(const BSpiDevice* device,
+                              uint32_t bits_per_word) {
+  return device->impl->SetBitsPerWord(bits_per_word);
+}
+
+void BSpiDevice_delete(BSpiDevice* device) {
+  delete device->impl;
+  delete device;
 }

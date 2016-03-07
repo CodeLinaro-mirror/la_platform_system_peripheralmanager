@@ -39,3 +39,12 @@ int PeripheralManagerClientImpl::OpenGpio(const std::string& name,
   }
   return status.serviceSpecificErrorCode();
 }
+
+int PeripheralManagerClientImpl::OpenSpiDevice(
+    const std::string& name, std::unique_ptr<SpiDeviceImpl>* device) {
+  Status status = client_->OpenSpiDevice(name);
+  if (status.serviceSpecificErrorCode() == PERIPHERAL_IO_OK) {
+    device->reset(new SpiDeviceImpl(name, client_));
+  }
+  return status.serviceSpecificErrorCode();
+}

@@ -21,6 +21,7 @@
 #include <utils/StrongPointer.h>
 
 #include "gpio_impl.h"
+#include "spi_device_impl.h"
 
 class PeripheralManagerClientImpl {
  public:
@@ -29,6 +30,9 @@ class PeripheralManagerClientImpl {
   bool Init();
 
   int OpenGpio(const std::string& name, std::unique_ptr<GpioImpl>* gpio);
+
+  int OpenSpiDevice(const std::string& name,
+                    std::unique_ptr<SpiDeviceImpl>* device);
 
  private:
   android::sp<android::os::IPeripheralManagerClient> client_;
