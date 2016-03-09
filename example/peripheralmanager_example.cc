@@ -50,16 +50,17 @@ int main(int argc, char* argv[]) {
 
   // Open GPIO pin.
   BGpio* my_gpio;
-  if (BPeripheralManagerClient_openGpio(client, pin_name.c_str(), &my_gpio) !=
-      PERIPHERAL_IO_OK) {
-    LOG(ERROR) << "Failed to open Gpio";
+  int ret =
+      BPeripheralManagerClient_openGpio(client, pin_name.c_str(), &my_gpio);
+  if (ret) {
+    LOG(ERROR) << "Failed to open Gpio: " << strerror(ret);
     return 1;
   }
 
   // Set the direction to out.
-  if (BGpio_setDirection(my_gpio, DIRECTION_OUT_INITIALLY_HIGH) !=
-      PERIPHERAL_IO_OK) {
-    LOG(ERROR) << "Failed to set gpio pin direction";
+  ret = BGpio_setDirection(my_gpio, DIRECTION_OUT_INITIALLY_HIGH);
+  if (ret) {
+    LOG(ERROR) << "Failed to set gpio pin direction: " << strerror(ret);
     return 1;
   }
 

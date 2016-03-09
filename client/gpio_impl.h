@@ -32,6 +32,8 @@ class GpioImpl {
   GpioImpl(const std::string name,
            android::sp<android::os::IPeripheralManagerClient> client);
 
+  ~GpioImpl();
+
   int SetDirection(android::GpioDirection direction);
 
   int SetEdgeTriggerType(android::GpioEdgeType type);

@@ -55,6 +55,10 @@ std::vector<std::string> GpioManager::GetGpioPins() {
   return pins;
 }
 
+bool GpioManager::HasGpio(const std::string& pin_name) {
+  return sysfs_pins_.count(pin_name);
+}
+
 bool GpioManager::RegisterDriver(
     std::unique_ptr<GpioDriverInfoBase> driver_info) {
   std::string key = driver_info->Compat();

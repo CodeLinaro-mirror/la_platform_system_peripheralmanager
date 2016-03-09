@@ -93,7 +93,10 @@ class GpioManager {
   // Used by the BSP to tell PMan of an GPIO Pin.
   bool RegisterGpioSysfs(const std::string& name, uint32_t index);
   bool SetPinMux(const std::string& name, const std::string& mux);
+
+  // Query for available pins.
   std::vector<std::string> GetGpioPins();
+  bool HasGpio(const std::string& pin_name);
 
   bool RegisterDriver(std::unique_ptr<GpioDriverInfoBase> driver_info);
 

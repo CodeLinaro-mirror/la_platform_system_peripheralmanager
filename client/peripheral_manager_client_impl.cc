@@ -18,7 +18,6 @@
 
 #include <android/os/IPeripheralManager.h>
 #include <binder/IServiceManager.h>
-#include <peripheralmanager/errors.h>
 
 using android::binder::Status;
 
@@ -34,7 +33,7 @@ bool PeripheralManagerClientImpl::Init() {
 int PeripheralManagerClientImpl::OpenGpio(const std::string& name,
                                           std::unique_ptr<GpioImpl>* gpio) {
   Status status = client_->OpenGpio(name);
-  if (status.serviceSpecificErrorCode() == PERIPHERAL_IO_OK) {
+  if (status.isOk()) {
     gpio->reset(new GpioImpl(name, client_));
   }
   return status.serviceSpecificErrorCode();
@@ -49,7 +48,7 @@ int PeripheralManagerClientImpl::OpenSpiDevice(
     const std::string& name,
     std::unique_ptr<SpiDeviceImpl>* device) {
   Status status = client_->OpenSpiDevice(name);
-  if (status.serviceSpecificErrorCode() == PERIPHERAL_IO_OK) {
+  if (status.isOk()) {
     device->reset(new SpiDeviceImpl(name, client_));
   }
   return status.serviceSpecificErrorCode();

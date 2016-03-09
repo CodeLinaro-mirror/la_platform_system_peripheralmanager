@@ -19,7 +19,6 @@
 
 #include <sys/cdefs.h>
 
-#include "peripheralmanager/errors.h"
 #include "peripheralmanager/gpio.h"
 #include "peripheralmanager/spi_device.h"
 

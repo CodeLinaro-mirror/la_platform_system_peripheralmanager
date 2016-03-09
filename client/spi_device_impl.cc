@@ -27,7 +27,9 @@ SpiDeviceImpl::SpiDeviceImpl(const std::string& name,
                              sp<IPeripheralManagerClient> client)
     : name_(name), client_(client) {}
 
-SpiDeviceImpl::~SpiDeviceImpl() {}
+SpiDeviceImpl::~SpiDeviceImpl() {
+  client_->ReleaseSpiDevice(name_);
+}
 
 int SpiDeviceImpl::WriteByte(uint8_t byte) {
   return client_->SpiDeviceWriteByte(name_, byte).serviceSpecificErrorCode();

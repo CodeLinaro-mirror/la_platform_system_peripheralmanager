@@ -17,7 +17,6 @@
 #include "peripheral_manager_client.h"
 
 #include <base/logging.h>
-#include <peripheralmanager/errors.h>
 
 namespace android {
 
@@ -30,10 +29,13 @@ Status PeripheralManagerClient::ListGpio(std::vector<std::string>* gpios) {
 }
 
 Status PeripheralManagerClient::OpenGpio(const std::string& name) {
+  if (!GpioManager::GetGpioManager()->HasGpio(name))
+    return Status::fromServiceSpecificError(ENODEV);
+
   auto gpio = GpioManager::GetGpioManager()->OpenGpioPin(name);
   if (!gpio) {
-    LOG(WARNING) << "Failed to open GPIO " << name;
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+    LOG(ERROR) << "Failed to open GPIO " << name;
+    return Status::fromServiceSpecificError(EBUSY);
   }
 
   gpios_.emplace(name, std::move(gpio));
@@ -47,57 +49,67 @@ Status PeripheralManagerClient::ReleaseGpio(const std::string& name) {
 
 Status PeripheralManagerClient::SetGpioEdge(const std::string& name, int type) {
   if (!gpios_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
-  gpios_.find(name)->second->SetEdgeType(GpioEdgeType(type));
-  return Status::ok();
+  if (gpios_.find(name)->second->SetEdgeType(GpioEdgeType(type)))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::SetGpioActiveType(const std::string& name,
                                                   int type) {
   if (!gpios_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
-  gpios_.find(name)->second->SetActiveType(GpioActiveType(type));
-  return Status::ok();
+  if (gpios_.find(name)->second->SetActiveType(GpioActiveType(type)))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::SetGpioDirection(const std::string& name,
                                                  int direction) {
   if (!gpios_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
-  gpios_.find(name)->second->SetDirection(GpioDirection(direction));
-  return Status::ok();
+  if (gpios_.find(name)->second->SetDirection(GpioDirection(direction)))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::SetGpioValue(const std::string& name,
                                              bool value) {
   if (!gpios_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
-  gpios_.find(name)->second->SetValue(value);
-  return Status::ok();
+  if (gpios_.find(name)->second->SetValue(value))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::GetGpioValue(const std::string& name,
                                              bool* value) {
   if (!gpios_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
-  gpios_.find(name)->second->GetValue(value);
-  return Status::ok();
+  if (gpios_.find(name)->second->GetValue(value))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::GetGpioPollingFd(const std::string& name,
                                                  ScopedFd* fd) {
   if (!gpios_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
   if (gpios_.find(name)->second->GetPollingFd(fd))
     return Status::ok();
 
-  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::ListSpiBuses(std::vector<std::string>* buses) {
@@ -106,12 +118,15 @@ Status PeripheralManagerClient::ListSpiBuses(std::vector<std::string>* buses) {
 }
 
 Status PeripheralManagerClient::OpenSpiDevice(const std::string& name) {
+  if (!SpiManager::GetSpiManager()->HasSpiDevBus(name))
+    return Status::fromServiceSpecificError(ENODEV);
+
   std::unique_ptr<SpiDevice> device =
       SpiManager::GetSpiManager()->OpenSpiDevice(name);
 
   if (!device) {
-    LOG(WARNING) << "Failed to open device " << name;
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+    LOG(ERROR) << "Failed to open device " << name;
+    return Status::fromServiceSpecificError(EBUSY);
   }
 
   spi_devices_.emplace(name, std::move(device));
@@ -120,7 +135,7 @@ Status PeripheralManagerClient::OpenSpiDevice(const std::string& name) {
 
 Status PeripheralManagerClient::ReleaseSpiDevice(const std::string& name) {
   if (!spi_devices_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
   spi_devices_.erase(name);
   return Status::ok();
@@ -129,25 +144,25 @@ Status PeripheralManagerClient::ReleaseSpiDevice(const std::string& name) {
 Status PeripheralManagerClient::SpiDeviceWriteByte(const std::string& name,
                                                    int8_t byte) {
   if (!spi_devices_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
   if (spi_devices_.find(name)->second->WriteByte(byte))
     return Status::ok();
 
-  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::SpiDeviceWriteBuffer(
     const std::string& name,
     const std::vector<uint8_t>& buffer) {
   if (!spi_devices_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
   if (spi_devices_.find(name)->second->WriteBuffer(buffer.data(),
                                                    buffer.size()))
     return Status::ok();
 
-  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::SpiDeviceTransfer(
@@ -156,7 +171,7 @@ Status PeripheralManagerClient::SpiDeviceTransfer(
     std::unique_ptr<std::vector<uint8_t>>* rx_data,
     int size) {
   if (!spi_devices_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
   uint8_t* data_sent = tx_data ? tx_data->data() : nullptr;
   if (!rx_data) {
@@ -171,53 +186,53 @@ Status PeripheralManagerClient::SpiDeviceTransfer(
     }
   }
 
-  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::SpiDeviceSetMode(const std::string& name,
                                                  int mode) {
   if (!spi_devices_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
   if (spi_devices_.find(name)->second->SetMode(SpiMode(mode)))
     return Status::ok();
 
-  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::SpiDeviceSetFrequency(const std::string& name,
                                                       int frequency_hz) {
   if (!spi_devices_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
   if (frequency_hz > 0 &&
       spi_devices_.find(name)->second->SetFrequency(frequency_hz))
     return Status::ok();
 
-  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::SpiDeviceSetBitJustification(
     const std::string& name,
     bool lsb_first) {
   if (!spi_devices_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
   if (spi_devices_.find(name)->second->SetBitJustification(lsb_first))
     return Status::ok();
 
-  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 Status PeripheralManagerClient::SpiDeviceSetBitsPerWord(const std::string& name,
                                                         int nbits) {
   if (!spi_devices_.count(name))
-    return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
+    return Status::fromServiceSpecificError(EPERM);
 
   if (spi_devices_.find(name)->second->SetBitsPerWord(nbits))
     return Status::ok();
 
-  return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
+  return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
 }  // namespace android

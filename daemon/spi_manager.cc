@@ -50,6 +50,10 @@ std::vector<std::string> SpiManager::GetSpiDevBuses() {
   return buses;
 }
 
+bool SpiManager::HasSpiDevBus(const std::string& name) {
+  return spidev_buses_.count(name);
+}
+
 bool SpiManager::RegisterDriver(
     std::unique_ptr<SpiDriverInfoBase> driver_info) {
   std::string key = driver_info->Compat();

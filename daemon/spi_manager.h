@@ -92,7 +92,9 @@ class SpiManager {
   // that can be used by a PMan client.
   // Will return false if the bus has already been registered.
   bool RegisterSpiDevBus(const std::string& name, uint32_t bus, uint32_t cs);
+
   std::vector<std::string> GetSpiDevBuses();
+  bool HasSpiDevBus(const std::string& name);
 
   bool SetPinMux(const std::string& name, const std::string& mux);
   bool SetPinMuxWithGroup(const std::string& name,

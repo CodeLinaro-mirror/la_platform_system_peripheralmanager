@@ -19,7 +19,6 @@
 #include <binder/Status.h>
 
 #include "peripheralmanager/constants.h"
-#include "peripheralmanager/errors.h"
 #include "peripheralmanager/gpio.h"
 
 using android::binder::Status;
@@ -76,30 +75,30 @@ GpioImpl::GpioImpl(const std::string name,
                    android::sp<IPeripheralManagerClient> client)
     : name_(name), client_(client) {}
 
+GpioImpl::~GpioImpl() {
+  client_->ReleaseGpio(name_);
+}
+
 int GpioImpl::SetDirection(GpioDirection direction) {
-  Status ret = client_->SetGpioDirection(name_, direction);
-  return ret.serviceSpecificErrorCode();
+  return client_->SetGpioDirection(name_, direction).serviceSpecificErrorCode();
 }
 
 int GpioImpl::SetEdgeTriggerType(GpioEdgeType type) {
-  Status ret = client_->SetGpioEdge(name_, type);
-  return ret.serviceSpecificErrorCode();
+  return client_->SetGpioEdge(name_, type).serviceSpecificErrorCode();
 }
 
 int GpioImpl::SetActiveType(GpioActiveType type) {
-  Status ret = client_->SetGpioActiveType(name_, type);
-  return ret.serviceSpecificErrorCode();
+  return client_->SetGpioActiveType(name_, type).serviceSpecificErrorCode();
 }
 
 int GpioImpl::SetValue(int value) {
-  Status ret = client_->SetGpioValue(name_, value != 0);
-  return ret.serviceSpecificErrorCode();
+  return client_->SetGpioValue(name_, value != 0).serviceSpecificErrorCode();
 }
 
 int GpioImpl::GetValue(int* value) {
   bool val = true;
   Status ret = client_->GetGpioValue(name_, &val);
-  if (ret.serviceSpecificErrorCode() == PERIPHERAL_IO_OK) {
+  if (ret.isOk()) {
     *value = val ? 1 : 0;
   }
   return ret.serviceSpecificErrorCode();
@@ -108,6 +107,8 @@ int GpioImpl::GetValue(int* value) {
 int GpioImpl::GetPollingFd(int* fd) {
   ScopedFd scoped_fd;
   Status ret = client_->GetGpioPollingFd(name_, &scoped_fd);
-  *fd = scoped_fd.release();
+  if (ret.isOk()) {
+    *fd = scoped_fd.release();
+  }
   return ret.serviceSpecificErrorCode();
 }

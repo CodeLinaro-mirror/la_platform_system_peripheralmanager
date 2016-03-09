@@ -57,9 +57,9 @@ int main(int argc, char* argv[]) {
 
   // Open SPI bus.
   BSpiDevice* my_spi;
-  if (BPeripheralManagerClient_openSpiDevice(client, "SPI2", &my_spi) !=
-      PERIPHERAL_IO_OK) {
-    LOG(ERROR) << "Failed to open Spi";
+  int ret = BPeripheralManagerClient_openSpiDevice(client, "SPI2", &my_spi);
+  if (ret) {
+    LOG(ERROR) << "Failed to open Spi: " << strerror(ret);
     return 1;
   }
 
