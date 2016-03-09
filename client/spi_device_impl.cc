@@ -67,7 +67,7 @@ int SpiDeviceImpl::SetBitJustification(int justification) {
       .serviceSpecificErrorCode();
 }
 
-int SpiDeviceImpl::SetBitsPerWord(size_t bits_per_word) {
+int SpiDeviceImpl::SetBitsPerWord(uint32_t bits_per_word) {
   return client_->SpiDeviceSetBitsPerWord(name_, bits_per_word)
       .serviceSpecificErrorCode();
 }
