@@ -72,7 +72,7 @@ class SpiDevice {
     return bus_->driver_->SetBitJustification(lsb_first);
   }
 
-  bool SetBitsPerWord(uint32_t bits_per_word) {
+  bool SetBitsPerWord(uint8_t bits_per_word) {
     return bus_->driver_->SetBitsPerWord(bits_per_word);
   }
 

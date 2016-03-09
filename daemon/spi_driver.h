@@ -39,7 +39,7 @@ class SpiDriverInterface {
   virtual bool SetFrequency(uint32_t speed_hz) = 0;
   virtual bool SetMode(SpiMode mode) = 0;
   virtual bool SetBitJustification(bool lsb_first) = 0;
-  virtual bool SetBitsPerWord(uint32_t bits_per_word) = 0;
+  virtual bool SetBitsPerWord(uint8_t bits_per_word) = 0;
 };
 
 class SpiDriverInfoBase {

@@ -54,11 +54,15 @@ typedef struct peripheral_registration_cb_t {
   int (*register_pin)(const char* name, int gpio, pin_mux_callbacks callbacks);
   int (*register_pin_group)(const char* name, char** pins, size_t nr_pins);
   int (*register_source)(const char* name, char** groups, size_t nr_groups);
-  int (*register_simple_source)(const char* name, char** pins, size_t nr_pins);
+  int (*register_simple_source)(const char* name, const char** pins, size_t nr_pins);
 
   // Gpio functions.
   int (*register_gpio_sysfs)(const char* name, uint32_t index);
   int (*set_gpio_pin_mux)(const char* name, const char* source);
+
+  // Spi functions.
+  int (*register_spi_dev_bus)(const char* name, uint32_t bus, uint32_t cs);
+  int (*set_spi_pin_mux)(const char* name, const char* source);
 
 } peripheral_registration_cb_t;
 

@@ -144,7 +144,7 @@ int BSpiDevice_setBitJustification(const BSpiDevice* device,
 }
 
 int BSpiDevice_setBitsPerWord(const BSpiDevice* device,
-                              uint32_t bits_per_word) {
+                              uint8_t bits_per_word) {
   return device->impl->SetBitsPerWord(bits_per_word);
 }
 

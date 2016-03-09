@@ -99,7 +99,7 @@ int BSpiDevice_setBitJustification(const BSpiDevice* device,
 /// @param device Pointer to the BSpiDevice struct.
 /// @param bits_per_word Number of bits per word.
 /// @return Error code.
-int BSpiDevice_setBitsPerWord(const BSpiDevice* device, uint32_t bits_per_word);
+int BSpiDevice_setBitsPerWord(const BSpiDevice* device, uint8_t bits_per_word);
 
 /// Destroys a BSpiDevice struct.
 /// @param device Pointer to the BSpiDevice struct.

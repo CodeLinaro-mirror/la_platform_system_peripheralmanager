@@ -40,9 +40,11 @@ class SpiDriverSpiDev : public SpiDriverInterface {
   bool SetFrequency(uint32_t speed_hz) override;
   bool SetMode(SpiMode mode) override;
   bool SetBitJustification(bool lsb_first) override;
-  bool SetBitsPerWord(uint32_t bits_per_word) override;
+  bool SetBitsPerWord(uint8_t bits_per_word) override;
 
  private:
+  bool GetMaxFrequency(uint32_t* max_freq);
+
   int fd_;
   uint32_t bits_per_word_;
   uint32_t speed_hz_;
