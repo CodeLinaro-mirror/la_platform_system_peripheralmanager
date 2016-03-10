@@ -173,15 +173,15 @@ Status PeripheralManagerClient::SpiDeviceTransfer(
   if (!spi_devices_.count(name))
     return Status::fromServiceSpecificError(EPERM);
 
-  uint8_t* data_sent = tx_data ? tx_data->data() : nullptr;
   if (!rx_data) {
-    if (spi_devices_.find(name)->second->Transfer(data_sent, nullptr, size)) {
+    if (spi_devices_.find(name)->second->Transfer(tx_data->data(), nullptr,
+                                                  size)) {
       return Status::ok();
     }
   } else {
     rx_data->reset(new std::vector<uint8_t>(size));
-    if (spi_devices_.find(name)->second->Transfer(data_sent, (*rx_data)->data(),
-                                                  size)) {
+    if (spi_devices_.find(name)->second->Transfer(tx_data->data(),
+                                                  (*rx_data)->data(), size)) {
       return Status::ok();
     }
   }

@@ -22,6 +22,7 @@
 
 using android::sp;
 using android::os::IPeripheralManagerClient;
+using android::binder::Status;
 
 SpiDeviceImpl::SpiDeviceImpl(const std::string& name,
                              sp<IPeripheralManagerClient> client)
@@ -43,15 +44,18 @@ int SpiDeviceImpl::WriteBuffer(const uint8_t* data, size_t len) {
 int SpiDeviceImpl::Transfer(const uint8_t* tx_data,
                             uint8_t* rx_data,
                             size_t len) {
-  std::unique_ptr<std::vector<uint8_t>> sent(nullptr);
-  std::unique_ptr<std::vector<uint8_t>> received(
-      rx_data ? new std::vector<uint8_t> : nullptr);
+  std::unique_ptr<std::vector<uint8_t>> sent;
+  std::unique_ptr<std::vector<uint8_t>> received;
 
-  if (tx_data != nullptr)
-    sent.reset(new std::vector<uint8_t>(tx_data, tx_data + len));
+  if (tx_data == nullptr)
+    return EINVAL;
 
-  return client_->SpiDeviceTransfer(name_, sent, &received, len)
-      .serviceSpecificErrorCode();
+  sent.reset(new std::vector<uint8_t>(tx_data, tx_data + len));
+
+  Status status = client_->SpiDeviceTransfer(name_, sent, &received, len);
+  if (status.isOk() && rx_data)
+    memcpy(rx_data, received->data(), len);
+  return status.serviceSpecificErrorCode();
 }
 
 int SpiDeviceImpl::SetFrequency(uint32_t freq_hz) {
