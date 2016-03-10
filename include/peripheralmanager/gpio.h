@@ -57,38 +57,38 @@ typedef struct BGpio BGpio;
 /// @param gpio Pointer to the BGpio struct
 /// @param direction One of DIRECTION_IN,
 /// DIRECTION_OUT_INITIALLY_HIGH, DIRECTION_OUT_INITIALLY_LOW.
-/// @return Error code
+/// @return 0 on success, errno on error.
 int BGpio_setDirection(const BGpio* gpio, int direction);
 
 /// Sets the interrupt edge trigger type.
 /// @param gpio Pointer to the BGpio struct
 /// @param type One of NONE_EDGE, RISING_EDGE, FALLING_EDGE or BOTH_EDGE.
-/// @return Error code
+/// @return 0 on success, errno on error.
 int BGpio_setEdgeTriggerType(const BGpio* gpio, int type);
 
 /// Sets the GPIO’s active low/high status.
 /// @param gpio Pointer to the BGpio struct.
 /// @param type One of ACTIVE_HIGH, ACTIVE_LOW.
-/// @return Error code
+/// @return 0 on success, errno on error.
 int BGpio_setActiveType(const BGpio* gpio, int type);
 
 /// Sets the GPIO value (for output GPIO only).
 /// @param gpio Pointer to the BGpio struct.
 /// @param value Value to set.
-/// return Error code
+/// @return 0 on success, errno on error.
 int BGpio_setValue(const BGpio* gpio, int value);
 
 /// Gets the GPIO value (for input GPIO only).
 /// @param gpio Pointer to the BGpio struct.
 /// @param value Output pointer to the value of the GPIO.
-/// @return Error code
+/// @return 0 on success, errno on error.
 int BGpio_getValue(const BGpio* gpio, int* value);
 
 /// Returns a file descriptor that can be used to poll on new data.
 /// Can be passed to select/epoll to wait for data to become available.
 /// @param gpio Pointer to the BGpio struct.
 /// @param fd Output pointer to the file descriptor number.
-/// @return Error code (one of peripheral_error_t).
+/// @return 0 on success, errno on error.
 int BGpio_getPollingFd(const BGpio* gpio, int* fd);
 
 /// Acknowledges the interrupt and resets the file descriptor.

@@ -53,14 +53,14 @@ typedef struct BSpiDevice BSpiDevice;
 /// Writes a byte to the device.
 /// @param device Pointer to the BSpiDevice struct.
 /// @param val Value to write.
-/// @return Error code.
+/// @return 0 on success, errno on error.
 int BSpiDevice_writeByte(const BSpiDevice* device, uint8_t val);
 
 /// Writes a buffer to the device.
 /// @param device Pointer to the BSpiDevice struct.
 /// @param data Buffer to write.
 /// @param len Length of the buffer.
-/// @return Error code.
+/// @return 0 on success, errno on error.
 int BSpiDevice_writeBuffer(const BSpiDevice* device,
                            const void* data,
                            size_t len);
@@ -70,7 +70,7 @@ int BSpiDevice_writeBuffer(const BSpiDevice* device,
 /// @param tx_data Buffer to write. If NULL, no data will be written.
 /// @param rx_data Buffer to read data in. If NULL, no data will be read.
 /// @param len Length of the buffers.
-/// @return Error code.
+/// @return 0 on success, errno on error.
 int BSpiDevice_transfer(const BSpiDevice* device,
                         const void* tx_data,
                         void* rx_data,
@@ -79,26 +79,26 @@ int BSpiDevice_transfer(const BSpiDevice* device,
 /// Sets the frequency in Hertz.
 /// @param device Pointer to the BSpiDevice struct.
 /// @param freq_hz Frequency to set.
-/// @return Error code.
+/// @return 0 on success, errno on error.
 int BSpiDevice_setFrequency(const BSpiDevice* device, uint32_t freq_hz);
 
 /// Sets the SPI mode.
 /// @param device Pointer to the BSpiDevice struct.
 /// @param mode Mode to use. One of SPI_MODE0, SPI_MODE1, SPI_MODE2, SPI_MODE3.
-/// @return Error code.
+/// @return 0 on success, errno on error.
 int BSpiDevice_setMode(const BSpiDevice* device, int mode);
 
 /// Sets the bit justification.
 /// @param device Pointer to the BSpiDevice struct.
 /// @param bit_justification One of SPI_LSB_FIRST OR SPI_MSB_FIRST.
-/// @return Error code.
+/// @return 0 on success, errno on error.
 int BSpiDevice_setBitJustification(const BSpiDevice* device,
                                    int bit_justification);
 
 /// Sets the number of bits per words.
 /// @param device Pointer to the BSpiDevice struct.
 /// @param bits_per_word Number of bits per word.
-/// @return Error code.
+/// @return 0 on success, errno on error.
 int BSpiDevice_setBitsPerWord(const BSpiDevice* device, uint8_t bits_per_word);
 
 /// Destroys a BSpiDevice struct.

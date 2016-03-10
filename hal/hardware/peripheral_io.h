@@ -79,7 +79,7 @@ struct peripheral_io_module_t {
      *    callbacks: Callbacks into peripheral manager to add specific devices.
      *
      * Returns:
-     *    Error code. One of peripheral_io_error_t.
+     *    0 on success, errno on error.
      */
     int (*register_devices)(const peripheral_io_module_t* dev,
                             const peripheral_registration_cb_t* callbacks);

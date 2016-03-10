@@ -52,7 +52,7 @@ char** BPeripheralManagerClient_listAvailableGpio(
 /// @param client Pointer to the BPeripheralManagerClient struct.
 /// @param name Name of the GPIO.
 /// @param gpio Output pointer to the BGpio struct. Empty on error.
-/// @return Error code (one of peripheral_error_t).
+/// @return 0 on success, errno on error.
 int BPeripheralManagerClient_openGpio(const BPeripheralManagerClient* client,
                                       const char* name,
                                       BGpio** gpio);
@@ -71,7 +71,7 @@ char** BPeripheralManagerClient_listSpiBuses(
 /// @oaram client Pointer to the BPeripheralManagerClient struct.
 /// @param name Name of the SPI device.
 /// @param dev Output pointer to the BSpiDevice struct. Empty on error.
-/// @return Error code (one of peripheral_error_t).
+/// @return 0 on success, errno on error.
 int BPeripheralManagerClient_openSpiDevice(
     const BPeripheralManagerClient* client,
     const char* name,
