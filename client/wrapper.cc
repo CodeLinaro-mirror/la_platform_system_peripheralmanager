@@ -21,6 +21,21 @@
 #include "peripheral_manager_client_impl.h"
 #include "peripheralmanager/peripheral_manager_client.h"
 
+namespace {
+
+// This is horrible. Get rid of it!!!
+static char** ConvertStringVectorToC(const std::vector<std::string>& strings) {
+  char** c_strings = (char**)malloc(strings.size() * sizeof(*c_strings));
+  for (size_t i = 0; i < strings.size(); i++) {
+    c_strings[i] = (char*)malloc(strings[i].size() + 1);
+    memset(c_strings[i], 0, strings[i].size() + 1);
+    strcpy(c_strings[i], strings[i].c_str());
+  }
+  return c_strings;
+}
+
+}  // namespace
+
 struct BPeripheralManagerClient {
   PeripheralManagerClientImpl* impl;
 };
@@ -46,6 +61,14 @@ BPeripheralManagerClient* BPeripheralManagerClient_new() {
 void BPeripheralManagerClient_delete(BPeripheralManagerClient* client) {
   delete client->impl;
   delete client;
+}
+
+char** BPeripheralManagerClient_listGpio(const BPeripheralManagerClient* client,
+                                         int* num_gpio) {
+  std::vector<std::string> gpios;
+  client->impl->ListGpio(&gpios);
+  *num_gpio = gpios.size();
+  return ConvertStringVectorToC(gpios);
 }
 
 int BPeripheralManagerClient_openGpio(const BPeripheralManagerClient* client,
@@ -100,15 +123,25 @@ void BGpio_delete(BGpio* gpio) {
   delete gpio;
 }
 
+char** BPeripheralManagerClient_listSpiBuses(
+    const BPeripheralManagerClient* client,
+    int* num_spi_buses) {
+  std::vector<std::string> list;
+  client->impl->ListSpiBuses(&list);
+  *num_spi_buses = list.size();
+  return ConvertStringVectorToC(list);
+}
+
 int BPeripheralManagerClient_openSpiDevice(
     const BPeripheralManagerClient* client,
     const char* name,
     BSpiDevice** dev) {
   std::unique_ptr<SpiDeviceImpl> impl;
-  client->impl->OpenSpiDevice(name, &impl);
-
-  *dev = new BSpiDevice{impl.release()};
-  return 0;
+  int ret = client->impl->OpenSpiDevice(name, &impl);
+  if (impl) {
+    *dev = new BSpiDevice{impl.release()};
+  }
+  return ret;
 }
 
 int BSpiDevice_writeByte(const BSpiDevice* device, uint8_t val) {
@@ -126,8 +159,7 @@ int BSpiDevice_transfer(const BSpiDevice* device,
                         void* rx_data,
                         size_t len) {
   return device->impl->Transfer(static_cast<const uint8_t*>(tx_data),
-                                static_cast<uint8_t*>(rx_data),
-                                len);
+                                static_cast<uint8_t*>(rx_data), len);
 }
 
 int BSpiDevice_setFrequency(const BSpiDevice* device, uint32_t freq_hz) {
@@ -143,8 +175,7 @@ int BSpiDevice_setBitJustification(const BSpiDevice* device,
   return device->impl->SetBitJustification(bit_justification);
 }
 
-int BSpiDevice_setBitsPerWord(const BSpiDevice* device,
-                              uint8_t bits_per_word) {
+int BSpiDevice_setBitsPerWord(const BSpiDevice* device, uint8_t bits_per_word) {
   return device->impl->SetBitsPerWord(bits_per_word);
 }
 

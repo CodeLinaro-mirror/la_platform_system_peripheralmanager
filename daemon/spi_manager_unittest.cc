@@ -50,7 +50,7 @@ class SpiManagerTest : public ::testing::Test {
 
 TEST_F(SpiManagerTest, SimpleRegister) {
   manager.RegisterSpiDevBus("SPI0_1", 0, 1);
-  std::vector<std::string> busses = manager.GetSpiDevBusses();
+  std::vector<std::string> busses = manager.GetSpiDevBuses();
   ASSERT_EQ(1U, busses.size());
   ASSERT_EQ("SPI0_1", busses[0]);
 }

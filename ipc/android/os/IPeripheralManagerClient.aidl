@@ -17,6 +17,8 @@
 package android.os;
 
 interface IPeripheralManagerClient {
+  void ListGpio(out @utf8InCpp List<String> gpios);
+
   void OpenGpio(@utf8InCpp String name);
 
   void ReleaseGpio(@utf8InCpp String name);
@@ -32,6 +34,8 @@ interface IPeripheralManagerClient {
   boolean GetGpioValue(@utf8InCpp String name);
 
   FileDescriptor GetGpioPollingFd(@utf8InCpp String name);
+
+  void ListSpiBuses(out @utf8InCpp List<String> buses);
 
   void OpenSpiDevice(@utf8InCpp String name);
 

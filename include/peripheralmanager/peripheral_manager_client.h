@@ -46,7 +46,8 @@ char** BPeripheralManagerClient_listGpio(const BPeripheralManagerClient* client,
 /// @param num_gpio Output pointer to the number of element in the list.
 /// @return The list of buses.
 char** BPeripheralManagerClient_listAvailableGpio(
-    const BPeripheralManagerClient* client, int* num_gpio);
+    const BPeripheralManagerClient* client,
+    int* num_gpio);
 
 /// Opens a GPIO and takes ownership of it.
 /// @param client Pointer to the BPeripheralManagerClient struct.
@@ -57,13 +58,25 @@ int BPeripheralManagerClient_openGpio(const BPeripheralManagerClient* client,
                                       const char* name,
                                       BGpio** gpio);
 
+/// Returns the list of SPI buses.
+/// This does not take ownership into account.
+/// The list must be freed by the caller.
+/// @param client Pointer to the BPeripheralManagerClient struct.
+/// @param num_spi_buses Output pointer to the number of element in the list.
+/// @return The list of spi buses.
+char** BPeripheralManagerClient_listSpiBuses(
+    const BPeripheralManagerClient* client,
+    int* num_spi_buses);
+
 /// Opens a SPI device and takes ownership of it.
 /// @oaram client Pointer to the BPeripheralManagerClient struct.
 /// @param name Name of the SPI device.
 /// @param dev Output pointer to the BSpiDevice struct. Empty on error.
 /// @return Error code (one of peripheral_error_t).
 int BPeripheralManagerClient_openSpiDevice(
-    const BPeripheralManagerClient* client, const char* name, BSpiDevice** dev);
+    const BPeripheralManagerClient* client,
+    const char* name,
+    BSpiDevice** dev);
 
 /// Creates a new client.
 /// @return A pointer to the created client. nullptr on errors.

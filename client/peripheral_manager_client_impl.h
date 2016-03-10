@@ -30,9 +30,11 @@ class PeripheralManagerClientImpl {
   bool Init();
 
   int OpenGpio(const std::string& name, std::unique_ptr<GpioImpl>* gpio);
+  int ListGpio(std::vector<std::string>* gpios);
 
   int OpenSpiDevice(const std::string& name,
                     std::unique_ptr<SpiDeviceImpl>* device);
+  int ListSpiBuses(std::vector<std::string>* buses);
 
  private:
   android::sp<android::os::IPeripheralManagerClient> client_;

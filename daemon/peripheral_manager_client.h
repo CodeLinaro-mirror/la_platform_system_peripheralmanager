@@ -39,6 +39,9 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
   ~PeripheralManagerClient();
 
   // Binder functions.
+
+  virtual Status ListGpio(std::vector<std::string>* gpios) override;
+
   virtual Status OpenGpio(const std::string& name) override;
 
   virtual Status ReleaseGpio(const std::string& name) override;
@@ -57,6 +60,8 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
   virtual Status GetGpioPollingFd(const std::string& name,
                                   ScopedFd* fd) override;
 
+  virtual Status ListSpiBuses(std::vector<std::string>* buses) override;
+
   virtual Status OpenSpiDevice(const std::string& name) override;
 
   virtual Status ReleaseSpiDevice(const std::string& name) override;
@@ -65,7 +70,8 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
                                     int8_t byte) override;
 
   virtual Status SpiDeviceWriteBuffer(
-      const std::string& name, const std::vector<uint8_t>& buffer) override;
+      const std::string& name,
+      const std::vector<uint8_t>& buffer) override;
 
   virtual Status SpiDeviceTransfer(
       const std::string& name,

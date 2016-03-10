@@ -98,6 +98,11 @@ bool GpioDriverSysfs::GetValue(bool* val) {
   std::string read_val;
   if (!ReadFromFile(kValue, &read_val))
     return false;
+  if (read_val.size() < 1) {
+    return false;
+  }
+  // Remove any whitespace.
+  read_val = read_val[0];
   if (read_val == kValueHigh)
     *val = true;
   else

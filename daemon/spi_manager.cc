@@ -43,7 +43,7 @@ bool SpiManager::RegisterSpiDevBus(const std::string& name,
   return true;
 }
 
-std::vector<std::string> SpiManager::GetSpiDevBusses() {
+std::vector<std::string> SpiManager::GetSpiDevBuses() {
   std::vector<std::string> buses;
   for (auto& i : spidev_buses_)
     buses.push_back(i.first);

@@ -24,6 +24,11 @@ namespace android {
 PeripheralManagerClient::PeripheralManagerClient() {}
 PeripheralManagerClient::~PeripheralManagerClient() {}
 
+Status PeripheralManagerClient::ListGpio(std::vector<std::string>* gpios) {
+  *gpios = GpioManager::GetGpioManager()->GetGpioPins();
+  return Status::ok();
+}
+
 Status PeripheralManagerClient::OpenGpio(const std::string& name) {
   auto gpio = GpioManager::GetGpioManager()->OpenGpioPin(name);
   if (!gpio) {
@@ -95,6 +100,11 @@ Status PeripheralManagerClient::GetGpioPollingFd(const std::string& name,
   return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_ERROR);
 }
 
+Status PeripheralManagerClient::ListSpiBuses(std::vector<std::string>* buses) {
+  *buses = SpiManager::GetSpiManager()->GetSpiDevBuses();
+  return Status::ok();
+}
+
 Status PeripheralManagerClient::OpenSpiDevice(const std::string& name) {
   std::unique_ptr<SpiDevice> device =
       SpiManager::GetSpiManager()->OpenSpiDevice(name);
@@ -128,7 +138,8 @@ Status PeripheralManagerClient::SpiDeviceWriteByte(const std::string& name,
 }
 
 Status PeripheralManagerClient::SpiDeviceWriteBuffer(
-    const std::string& name, const std::vector<uint8_t>& buffer) {
+    const std::string& name,
+    const std::vector<uint8_t>& buffer) {
   if (!spi_devices_.count(name))
     return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
 
@@ -153,9 +164,9 @@ Status PeripheralManagerClient::SpiDeviceTransfer(
       return Status::ok();
     }
   } else {
-    uint8_t rx_bytes[size];
-    if (spi_devices_.find(name)->second->Transfer(data_sent, &rx_bytes, size)) {
-      rx_data->get()->assign(rx_bytes, rx_bytes + size);
+    rx_data->reset(new std::vector<uint8_t>(size));
+    if (spi_devices_.find(name)->second->Transfer(data_sent, (*rx_data)->data(),
+                                                  size)) {
       return Status::ok();
     }
   }
@@ -187,7 +198,8 @@ Status PeripheralManagerClient::SpiDeviceSetFrequency(const std::string& name,
 }
 
 Status PeripheralManagerClient::SpiDeviceSetBitJustification(
-    const std::string& name, bool lsb_first) {
+    const std::string& name,
+    bool lsb_first) {
   if (!spi_devices_.count(name))
     return Status::fromServiceSpecificError(PERIPHERAL_IO_UNKNOWN_DEVICE);
 
