@@ -71,3 +71,14 @@ int PeripheralManagerClientImpl::OpenLed(const std::string& name,
   }
   return status.serviceSpecificErrorCode();
 }
+
+int PeripheralManagerClientImpl::OpenI2cDevice(
+    const std::string& name,
+    uint32_t address,
+    std::unique_ptr<I2cDeviceImpl>* device) {
+  Status status = client_->OpenI2cDevice(name, address);
+  if (status.isOk()) {
+    device->reset(new I2cDeviceImpl(name, address, client_));
+  }
+  return status.serviceSpecificErrorCode();
+}

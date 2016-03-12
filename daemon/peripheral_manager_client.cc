@@ -298,4 +298,60 @@ Status PeripheralManagerClient::LedSetBrightness(const std::string& name,
   return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
+Status PeripheralManagerClient::OpenI2cDevice(const std::string& name,
+                                              int32_t address) {
+  if (!I2cManager::GetI2cManager()->HasI2cDevBus(name))
+    return Status::fromServiceSpecificError(ENODEV);
+
+  std::unique_ptr<I2cDevice> device =
+      I2cManager::GetI2cManager()->OpenI2cDevice(name, address);
+
+  if (!device) {
+    LOG(ERROR) << "Failed to open device " << name;
+    return Status::fromServiceSpecificError(EBUSY);
+  }
+  std::pair<std::string, uint32_t> i2c_dev(name, address);
+  i2c_devices_.emplace(i2c_dev, std::move(device));
+  return Status::ok();
+}
+
+Status PeripheralManagerClient::ReleaseI2cDevice(const std::string& name,
+                                                 int32_t address) {
+  if (!i2c_devices_.count({name, address}))
+    return Status::fromServiceSpecificError(EPERM);
+
+  i2c_devices_.erase({name, address});
+  return Status::ok();
+}
+
+Status PeripheralManagerClient::I2cReadRegByte(const std::string& name,
+                                               int32_t address,
+                                               int32_t reg,
+                                               int32_t* val) {
+  if (!i2c_devices_.count({name, address}))
+    return Status::fromServiceSpecificError(EPERM);
+  uint8_t tmp_val = 0;
+  if (i2c_devices_.find({name, address})->second->ReadRegByte(reg, &tmp_val)) {
+    *val = tmp_val;
+    return Status::ok();
+  }
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
+}
+
+Status PeripheralManagerClient::I2cReadRegWord(const std::string& name,
+                                               int32_t address,
+                                               int32_t reg,
+                                               int32_t* val) {
+  if (!i2c_devices_.count({name, address}))
+    return Status::fromServiceSpecificError(EPERM);
+  uint16_t tmp_val = 0;
+  if (i2c_devices_.find({name, address})->second->ReadRegWord(reg, &tmp_val)) {
+    *val = tmp_val;
+    return Status::ok();
+  }
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
+}
+
 }  // namespace android

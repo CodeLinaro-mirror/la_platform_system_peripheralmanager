@@ -68,4 +68,12 @@ interface IPeripheralManagerClient {
   int LedGetMaxBrightness(@utf8InCpp String name);
 
   void LedSetBrightness(@utf8InCpp String name, int brightness);
+
+  void OpenI2cDevice(@utf8InCpp String name, int address);
+
+  void ReleaseI2cDevice(@utf8InCpp String name, int address);
+
+  int I2cReadRegByte(@utf8InCpp String name, int address, int reg);
+
+  int I2cReadRegWord(@utf8InCpp String name, int address, int reg);
 }

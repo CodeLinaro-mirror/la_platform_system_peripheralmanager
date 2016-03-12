@@ -20,6 +20,7 @@
 #include <sys/cdefs.h>
 
 #include "peripheralmanager/gpio.h"
+#include "peripheralmanager/i2c_device.h"
 #include "peripheralmanager/led.h"
 #include "peripheralmanager/spi_device.h"
 
@@ -93,6 +94,27 @@ char** BPeripheralManagerClient_listLeds(const BPeripheralManagerClient* client,
 int BPeripheralManagerClient_openLed(const BPeripheralManagerClient* client,
                                      const char* name,
                                      BLed** led);
+
+/// Returns the list of I2C buses.
+/// This does not take ownership into account.
+/// The list must be freed by the caller.
+/// @param client Pointer to the BPeripheralManagerClient struct.
+/// @param num_i2c_buses Output pointer to the number of element in the list.
+/// @return The list of i2c buses.
+char** BPeripheralManagerClient_listI2cBuses(
+    const BPeripheralManagerClient* client,
+    int* num_i2c_buses);
+
+/// Opens an I2C device and takes ownership of it.
+/// @oaram client Pointer to the BPeripheralManagerClient struct.
+/// @param name Name of the SPI device.
+/// @param dev Output pointer to the BI2cDevice struct. Empty on error.
+/// @return 0 on success, errno on error
+int BPeripheralManagerClient_openI2cDevice(
+    const BPeripheralManagerClient* client,
+    const char* name,
+    uint32_t address,
+    BI2cDevice** dev);
 
 /// Creates a new client.
 /// @return A pointer to the created client. nullptr on errors.

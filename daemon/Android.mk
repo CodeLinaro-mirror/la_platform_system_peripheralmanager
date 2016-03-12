@@ -74,6 +74,8 @@ LOCAL_SRC_FILES := \
   char_device.cc \
   gpio_driver_sysfs.cc \
   gpio_manager.cc \
+  i2c_driver_i2cdev.cc \
+  i2c_manager.cc \
   led_driver_sysfs.cc \
   led_manager.cc \
   peripheral_manager.cc \
@@ -102,6 +104,8 @@ LOCAL_SRC_FILES := \
   char_device.cc \
   gpio_driver_sysfs.cc \
   gpio_manager.cc \
+  i2c_driver_i2cdev.cc \
+  i2c_manager.cc \
   led_driver_sysfs.cc \
   led_manager.cc \
   pin_mux_manager.cc \

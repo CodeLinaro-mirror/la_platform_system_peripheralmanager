@@ -23,6 +23,8 @@
 
 #include "gpio_driver_sysfs.h"
 #include "gpio_manager.h"
+#include "i2c_driver_i2cdev.h"
+#include "i2c_manager.h"
 #include "led_driver_sysfs.h"
 #include "led_manager.h"
 #include "pin_mux_manager.h"
@@ -52,6 +54,15 @@ static int SetSpiPinMux(const char* name, const char* source) {
 // Led callbacks
 static int RegisterLedSysfs(const char* name, const char* sysfs_name) {
   return LedManager::GetLedManager()->RegisterLedSysfs(name, sysfs_name);
+}
+
+// I2c callbacks
+static int RegisterI2cDevBus(const char* name, uint32_t bus) {
+  return I2cManager::GetI2cManager()->RegisterI2cDevBus(name, bus);
+}
+
+static int SetI2cPinMux(const char* name, const char* source) {
+  return I2cManager::GetI2cManager()->SetPinMux(name, source);
 }
 
 // Pin Mux callbacks.
@@ -127,6 +138,13 @@ bool PeripheralManager::RegisterDrivers() {
     LOG(ERROR) << "Failed to load driver: SpiDriverSpiDev";
     return false;
   }
+  if (!I2cManager::GetI2cManager()->RegisterDriver(
+          std::unique_ptr<I2cDriverInfoBase>(
+              new I2cDriverInfo<I2cDriverI2cDev, CharDeviceFactory*>(
+                  nullptr)))) {
+    LOG(ERROR) << "Failed to load driver: I2cDriverI2cDev";
+    return false;
+  }
   if (!GpioManager::GetGpioManager()->RegisterDriver(
           std::unique_ptr<GpioDriverInfoBase>(
               new GpioDriverInfo<GpioDriverSysfs, void*>(nullptr)))) {
@@ -163,6 +181,10 @@ bool PeripheralManager::InitHal() {
 
       // Led
       .register_led_sysfs = RegisterLedSysfs,
+
+      // I2c
+      .register_i2c_dev_bus = RegisterI2cDevBus,
+      .set_i2c_pin_mux = SetI2cPinMux,
 
       // Pin Mux
       .register_pin = RegisterPin,

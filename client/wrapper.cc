@@ -54,6 +54,10 @@ struct BLed {
   LedImpl* impl;
 };
 
+struct BI2cDevice {
+  I2cDeviceImpl* impl;
+};
+
 BPeripheralManagerClient* BPeripheralManagerClient_new() {
   std::unique_ptr<PeripheralManagerClientImpl> impl(
       new PeripheralManagerClientImpl);
@@ -69,6 +73,7 @@ void BPeripheralManagerClient_delete(BPeripheralManagerClient* client) {
   delete client;
 }
 
+// GPIO API
 char** BPeripheralManagerClient_listGpio(const BPeripheralManagerClient* client,
                                          int* num_gpio) {
   std::vector<std::string> gpios;
@@ -136,6 +141,7 @@ void BGpio_delete(BGpio* gpio) {
   delete gpio;
 }
 
+// SPI API
 char** BPeripheralManagerClient_listSpiBuses(
     const BPeripheralManagerClient* client,
     int* num_spi_buses) {
@@ -232,4 +238,36 @@ int BLed_getMaxBrightness(const BLed* led, uint32_t* max_brightness) {
 void BLed_delete(BLed* led) {
   delete led->impl;
   delete led;
+}
+
+// I2C API
+int BPeripheralManagerClient_openI2cDevice(
+    const BPeripheralManagerClient* client,
+    const char* name,
+    uint32_t address,
+    BI2cDevice** dev) {
+  std::unique_ptr<I2cDeviceImpl> impl;
+  int ret = client->impl->OpenI2cDevice(name, address, &impl);
+  if (ret == 0) {
+    *dev = new BI2cDevice{impl.release()};
+  }
+
+  return ret;
+}
+
+int BI2cDevice_readRegByte(const BI2cDevice* device,
+                           uint8_t reg,
+                           uint8_t* val) {
+  return device->impl->ReadRegByte(reg, val);
+}
+
+int BI2cDevice_readRegWord(const BI2cDevice* device,
+                           uint8_t reg,
+                           uint16_t* val) {
+  return device->impl->ReadRegWord(reg, val);
+}
+
+void BI2cDevice_delete(BI2cDevice* device) {
+  delete device->impl;
+  delete device;
 }

@@ -26,6 +26,7 @@
 #include <android/os/BnPeripheralManagerClient.h>
 
 #include "gpio_manager.h"
+#include "i2c_manager.h"
 #include "led_manager.h"
 #include "spi_manager.h"
 
@@ -104,8 +105,26 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
   virtual Status LedSetBrightness(const std::string& name,
                                   int brightness) override;
 
+  virtual Status OpenI2cDevice(const std::string& name,
+                               int32_t address) override;
+
+  virtual Status ReleaseI2cDevice(const std::string& name,
+                                  int32_t address) override;
+
+  virtual Status I2cReadRegByte(const std::string& name,
+                                int32_t address,
+                                int32_t reg,
+                                int32_t* val) override;
+
+  virtual Status I2cReadRegWord(const std::string& name,
+                                int32_t address,
+                                int32_t reg,
+                                int32_t* val) override;
+
  private:
   std::map<std::string, std::unique_ptr<GpioPin>> gpios_;
+  std::map<std::pair<std::string, uint32_t>, std::unique_ptr<I2cDevice>>
+      i2c_devices_;
   std::map<std::string, std::unique_ptr<SpiDevice>> spi_devices_;
   std::map<std::string, std::unique_ptr<Led>> leds_;
   DISALLOW_COPY_AND_ASSIGN(PeripheralManagerClient);
