@@ -58,3 +58,16 @@ int PeripheralManagerClientImpl::ListSpiBuses(std::vector<std::string>* buses) {
   Status status = client_->ListSpiBuses(buses);
   return status.serviceSpecificErrorCode();
 }
+
+int PeripheralManagerClientImpl::ListLeds(std::vector<std::string>* leds) {
+  return client_->ListLeds(leds).serviceSpecificErrorCode();
+}
+
+int PeripheralManagerClientImpl::OpenLed(const std::string& name,
+                                         std::unique_ptr<LedImpl>* led) {
+  Status status = client_->OpenLed(name);
+  if (status.isOk()) {
+    led->reset(new LedImpl(name, client_));
+  }
+  return status.serviceSpecificErrorCode();
+}

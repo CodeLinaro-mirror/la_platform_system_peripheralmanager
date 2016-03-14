@@ -21,6 +21,7 @@
 #include <utils/StrongPointer.h>
 
 #include "gpio_impl.h"
+#include "led_impl.h"
 #include "spi_device_impl.h"
 
 class PeripheralManagerClientImpl {
@@ -35,6 +36,9 @@ class PeripheralManagerClientImpl {
   int OpenSpiDevice(const std::string& name,
                     std::unique_ptr<SpiDeviceImpl>* device);
   int ListSpiBuses(std::vector<std::string>* buses);
+
+  int OpenLed(const std::string& name, std::unique_ptr<LedImpl>* device);
+  int ListLeds(std::vector<std::string>* leds);
 
  private:
   android::sp<android::os::IPeripheralManagerClient> client_;

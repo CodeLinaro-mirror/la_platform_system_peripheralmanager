@@ -56,4 +56,16 @@ interface IPeripheralManagerClient {
   void SpiDeviceSetMode(@utf8InCpp String name, int mode);
 
   void SpiDeviceSetBitsPerWord(@utf8InCpp String name, int nbits);
+
+  void ListLeds(out @utf8InCpp List<String> leds);
+
+  void OpenLed(@utf8InCpp String name);
+
+  void ReleaseLed(@utf8InCpp String name);
+
+  int LedGetBrightness(@utf8InCpp String name);
+
+  int LedGetMaxBrightness(@utf8InCpp String name);
+
+  void LedSetBrightness(@utf8InCpp String name, int brightness);
 }

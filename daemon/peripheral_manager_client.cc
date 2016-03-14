@@ -235,4 +235,67 @@ Status PeripheralManagerClient::SpiDeviceSetBitsPerWord(const std::string& name,
   return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
+Status PeripheralManagerClient::ListLeds(std::vector<std::string>* leds) {
+  *leds = LedManager::GetLedManager()->GetLeds();
+  return Status::ok();
+}
+
+Status PeripheralManagerClient::OpenLed(const std::string& name) {
+  if (!LedManager::GetLedManager()->HasLed(name)) {
+    return Status::fromServiceSpecificError(ENODEV);
+  }
+  auto led = LedManager::GetLedManager()->OpenLed(name);
+  if (!led) {
+    LOG(ERROR) << "Failed to open LED" << name;
+    return Status::fromServiceSpecificError(EBUSY);
+  }
+
+  leds_.emplace(name, std::move(led));
+  return Status::ok();
+}
+
+Status PeripheralManagerClient::ReleaseLed(const std::string& name) {
+  leds_.erase(name);
+  return Status::ok();
+}
+
+Status PeripheralManagerClient::LedGetBrightness(const std::string& name,
+                                                 int* brightness) {
+  if (!leds_.count(name))
+    return Status::fromServiceSpecificError(EPERM);
+
+  uint32_t temp;
+  if (leds_.find(name)->second->GetBrightness(&temp)) {
+    *brightness = temp;
+    return Status::ok();
+  }
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
+}
+
+Status PeripheralManagerClient::LedGetMaxBrightness(const std::string& name,
+                                                    int* max_brightness) {
+  if (!leds_.count(name))
+    return Status::fromServiceSpecificError(EPERM);
+
+  uint32_t temp;
+  if (leds_.find(name)->second->GetMaxBrightness(&temp)) {
+    *max_brightness = temp;
+    return Status::ok();
+  }
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
+}
+
+Status PeripheralManagerClient::LedSetBrightness(const std::string& name,
+                                                 int brightness) {
+  if (!leds_.count(name))
+    return Status::fromServiceSpecificError(EPERM);
+
+  if (leds_.find(name)->second->SetBrightness(brightness))
+    return Status::ok();
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
+}
+
 }  // namespace android

@@ -18,8 +18,10 @@
 #include <memory>
 
 #include "gpio_impl.h"
+#include "led_impl.h"
 #include "peripheral_manager_client_impl.h"
 #include "peripheralmanager/peripheral_manager_client.h"
+#include "spi_device_impl.h"
 
 namespace {
 
@@ -46,6 +48,10 @@ struct BGpio {
 
 struct BSpiDevice {
   SpiDeviceImpl* impl;
+};
+
+struct BLed {
+  LedImpl* impl;
 };
 
 BPeripheralManagerClient* BPeripheralManagerClient_new() {
@@ -190,4 +196,40 @@ int BSpiDevice_setBitsPerWord(const BSpiDevice* device, uint8_t bits_per_word) {
 void BSpiDevice_delete(BSpiDevice* device) {
   delete device->impl;
   delete device;
+}
+
+char** BPeripheralManagerClient_listLed(const BPeripheralManagerClient* client,
+                                        int* num_leds) {
+  std::vector<std::string> list;
+  client->impl->ListLeds(&list);
+  *num_leds = list.size();
+  return ConvertStringVectorToC(list);
+}
+
+int BPeripheralManagerClient_openLed(const BPeripheralManagerClient* client,
+                                     const char* name,
+                                     BLed** led) {
+  std::unique_ptr<LedImpl> impl;
+  int ret = client->impl->OpenLed(name, &impl);
+  if (!ret)
+    *led = new BLed{impl.release()};
+
+  return ret;
+}
+
+int BLed_setBrightness(const BLed* led, uint32_t brightness) {
+  return led->impl->SetBrightness(brightness);
+}
+
+int BLed_getBrightness(const BLed* led, uint32_t* brightness) {
+  return led->impl->GetBrightness(brightness);
+}
+
+int BLed_getMaxBrightness(const BLed* led, uint32_t* max_brightness) {
+  return led->impl->GetMaxBrightness(max_brightness);
+}
+
+void BLed_delete(BLed* led) {
+  delete led->impl;
+  delete led;
 }

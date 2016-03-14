@@ -26,6 +26,7 @@
 #include <android/os/BnPeripheralManagerClient.h>
 
 #include "gpio_manager.h"
+#include "led_manager.h"
 #include "spi_manager.h"
 
 using android::binder::Status;
@@ -90,9 +91,23 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
   virtual Status SpiDeviceSetBitsPerWord(const std::string& name,
                                          int nbits) override;
 
+  virtual Status ListLeds(std::vector<std::string>* leds) override;
+
+  virtual Status OpenLed(const std::string& name) override;
+
+  virtual Status ReleaseLed(const std::string& name) override;
+
+  virtual Status LedGetBrightness(const std::string& name,
+                                  int* brightness) override;
+  virtual Status LedGetMaxBrightness(const std::string& name,
+                                     int* max_brightness) override;
+  virtual Status LedSetBrightness(const std::string& name,
+                                  int brightness) override;
+
  private:
   std::map<std::string, std::unique_ptr<GpioPin>> gpios_;
   std::map<std::string, std::unique_ptr<SpiDevice>> spi_devices_;
+  std::map<std::string, std::unique_ptr<Led>> leds_;
   DISALLOW_COPY_AND_ASSIGN(PeripheralManagerClient);
 };
 

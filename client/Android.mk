@@ -42,6 +42,7 @@ LOCAL_SHARED_LIBRARIES := $(libperipheralman_CommonSharedLibraries)
 LOCAL_STATIC_LIBRARIES := libperipheralman_binder
 LOCAL_SRC_FILES := \
   gpio_impl.cc \
+  led_impl.cc \
   peripheral_manager_client_impl.cc \
   spi_device_impl.cc \
   wrapper.cc \

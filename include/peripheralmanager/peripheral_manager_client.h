@@ -20,6 +20,7 @@
 #include <sys/cdefs.h>
 
 #include "peripheralmanager/gpio.h"
+#include "peripheralmanager/led.h"
 #include "peripheralmanager/spi_device.h"
 
 __BEGIN_DECLS
@@ -76,6 +77,22 @@ int BPeripheralManagerClient_openSpiDevice(
     const BPeripheralManagerClient* client,
     const char* name,
     BSpiDevice** dev);
+
+/// Returns the list of LEDs available.
+/// @param client Pointer to the BPeripheralManagerClient struct.
+/// @param num_leds Output pointer to the number of leds.
+/// @return The list of LEDs. The list must be freed by the caller.
+char** BPeripheralManagerClient_listLeds(const BPeripheralManagerClient* client,
+                                         int* num_leds);
+
+/// Opens an LED and takes ownership of it.
+/// @oaram client Pointer to the BPeripheralManagerClient struct.
+/// @param name Name of the LED.
+/// @param dev Output pointer to the BLed struct. Empty on error.
+/// @return 0 on success, errno on error.
+int BPeripheralManagerClient_openLed(const BPeripheralManagerClient* client,
+                                     const char* name,
+                                     BLed** led);
 
 /// Creates a new client.
 /// @return A pointer to the created client. nullptr on errors.
