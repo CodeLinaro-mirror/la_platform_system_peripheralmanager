@@ -25,8 +25,6 @@ LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := -Wall -Werror -Wno-unused-parameter
 LOCAL_CFLAGS += -Wno-sign-promo  # for libchrome
 LOCAL_SHARED_LIBRARIES := \
-  libbinder \
-  libbinderwrapper \
   libbrillo \
   libchrome \
   libperipheralman \
@@ -46,8 +44,6 @@ LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := -Wall -Werror -Wno-unused-parameter
 LOCAL_CFLAGS += -Wno-sign-promo  # for libchrome
 LOCAL_SHARED_LIBRARIES := \
-  libbinder \
-  libbinderwrapper \
   libbrillo \
   libchrome \
   libperipheralman \
@@ -64,8 +60,6 @@ LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := -Wall -Werror -Wno-unused-parameter
 LOCAL_CFLAGS += -Wno-sign-promo  # for libchrome
 LOCAL_SHARED_LIBRARIES := \
-  libbinder \
-  libbinderwrapper \
   libbrillo \
   libchrome \
   libperipheralman \

@@ -18,12 +18,7 @@
 
 #include <memory>
 
-#include <base/at_exit.h>
 #include <base/logging.h>
-#include <base/message_loop/message_loop.h>
-#include <base/sys_info.h>
-#include <base/time/time.h>
-#include <binderwrapper/binder_wrapper.h>
 #include <brillo/flag_helper.h>
 
 #include <peripheralmanager/peripheral_manager_client.h>
@@ -43,7 +38,6 @@ void SetLed(const BSpiDevice* my_spi, uint8_t r, uint8_t g, uint8_t b) {
 int main(int argc, char* argv[]) {
   brillo::FlagHelper::Init(argc, argv, "PeripheralManager client.");
   logging::InitLogging(logging::LoggingSettings());
-  android::BinderWrapper::Create();
 
   LOG(INFO) << "PeripheralManager Client";
 

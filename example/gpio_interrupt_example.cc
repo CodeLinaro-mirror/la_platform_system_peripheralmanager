@@ -20,12 +20,7 @@
 
 #include <memory>
 
-#include <base/at_exit.h>
 #include <base/logging.h>
-#include <base/message_loop/message_loop.h>
-#include <base/sys_info.h>
-#include <base/time/time.h>
-#include <binderwrapper/binder_wrapper.h>
 #include <brillo/flag_helper.h>
 
 #include <peripheralmanager/peripheral_manager_client.h>
@@ -35,7 +30,6 @@ int main(int argc, char* argv[]) {
   DEFINE_bool(select, false, "Use select instead of poll");
   brillo::FlagHelper::Init(argc, argv, "Watches a GPIO.");
   logging::InitLogging(logging::LoggingSettings());
-  android::BinderWrapper::Create();
 
   std::string pin_name = "IO1";
   if (!FLAGS_pin.empty())

@@ -18,12 +18,7 @@
 
 #include <memory>
 
-#include <base/at_exit.h>
 #include <base/logging.h>
-#include <base/message_loop/message_loop.h>
-#include <base/sys_info.h>
-#include <base/time/time.h>
-#include <binderwrapper/binder_wrapper.h>
 #include <brillo/flag_helper.h>
 
 #include <peripheralmanager/peripheral_manager_client.h>
@@ -32,7 +27,6 @@ int main(int argc, char* argv[]) {
   DEFINE_string(pin, "", "Pin to toggle");
   brillo::FlagHelper::Init(argc, argv, "Example PeripheralManager client.");
   logging::InitLogging(logging::LoggingSettings());
-  android::BinderWrapper::Create();
 
   std::string pin_name = "IO13";
   if (!FLAGS_pin.empty())
