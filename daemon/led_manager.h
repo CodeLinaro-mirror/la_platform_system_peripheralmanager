@@ -47,9 +47,7 @@ class Led {
     led_->driver_.reset();
   }
 
-  bool SetBrightness(uint32_t val) {
-    return led_->driver_->SetBrightness(val);
-  }
+  bool SetBrightness(uint32_t val) { return led_->driver_->SetBrightness(val); }
 
   bool GetBrightness(uint32_t* val) {
     return led_->driver_->GetBrightness(val);

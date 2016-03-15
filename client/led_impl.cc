@@ -30,7 +30,7 @@ LedImpl::~LedImpl() {
 int LedImpl::GetBrightness(uint32_t* brightness) {
   int val;
   Status status = client_->LedGetBrightness(name_, &val);
-  if (!status.isOk())
+  if (status.isOk())
     *brightness = static_cast<uint32_t>(val);
 
   return status.serviceSpecificErrorCode();
@@ -39,7 +39,7 @@ int LedImpl::GetBrightness(uint32_t* brightness) {
 int LedImpl::GetMaxBrightness(uint32_t* max_brightness) {
   int val;
   Status status = client_->LedGetMaxBrightness(name_, &val);
-  if (!status.isOk())
+  if (status.isOk())
     *max_brightness = static_cast<uint32_t>(val);
 
   return status.serviceSpecificErrorCode();

@@ -23,6 +23,8 @@
 
 #include "gpio_driver_sysfs.h"
 #include "gpio_manager.h"
+#include "led_driver_sysfs.h"
+#include "led_manager.h"
 #include "pin_mux_manager.h"
 #include "spi_driver_spidev.h"
 
@@ -45,6 +47,11 @@ static int RegisterSpiDevBus(const char* name, uint32_t bus, uint32_t cs) {
 
 static int SetSpiPinMux(const char* name, const char* source) {
   return SpiManager::GetSpiManager()->SetPinMux(name, source);
+}
+
+// Led callbacks
+static int RegisterLedSysfs(const char* name, const char* sysfs_name) {
+  return LedManager::GetLedManager()->RegisterLedSysfs(name, sysfs_name);
 }
 
 // Pin Mux callbacks.
@@ -126,6 +133,12 @@ bool PeripheralManager::RegisterDrivers() {
     LOG(ERROR) << "Failed to load driver: GpioDriverSysfs";
     return false;
   }
+  if (!LedManager::GetLedManager()->RegisterDriver(
+          std::unique_ptr<LedDriverInfoBase>(
+              new LedDriverInfo<LedDriverSysfs, void*>(nullptr)))) {
+    LOG(ERROR) << "Failed to load driver: LedDriverSysfs";
+    return false;
+  }
   return true;
 }
 
@@ -147,6 +160,9 @@ bool PeripheralManager::InitHal() {
       // Spi
       .register_spi_dev_bus = RegisterSpiDevBus,
       .set_spi_pin_mux = SetSpiPinMux,
+
+      // Led
+      .register_led_sysfs = RegisterLedSysfs,
 
       // Pin Mux
       .register_pin = RegisterPin,

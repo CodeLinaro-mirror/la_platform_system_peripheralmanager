@@ -80,7 +80,8 @@ int main(int argc, char* argv[]) {
   }
 
   if (brightness != 0) {
-    LOG(ERROR) << "Failed to turn the LED off, led is at: " << brightness;
+    LOG(ERROR) << "Failed to turn the LED off, led is at: "
+               << std::to_string(brightness);
   }
 
   // Release the LED

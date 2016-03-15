@@ -64,6 +64,9 @@ typedef struct peripheral_registration_cb_t {
   int (*register_spi_dev_bus)(const char* name, uint32_t bus, uint32_t cs);
   int (*set_spi_pin_mux)(const char* name, const char* source);
 
+  // Led functions
+  int (*register_led_sysfs)(const char* name, const char* sysfs_name);
+
 } peripheral_registration_cb_t;
 
 typedef struct peripheral_io_module_t peripheral_io_module_t;

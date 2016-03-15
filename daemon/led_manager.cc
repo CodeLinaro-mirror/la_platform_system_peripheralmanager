@@ -41,7 +41,8 @@ bool LedManager::RegisterDriver(
   return true;
 }
 
-bool LedManager::RegisterLedSysfs(const std::string& name, const std::string& led_name) {
+bool LedManager::RegisterLedSysfs(const std::string& name,
+                                  const std::string& led_name) {
   if (leds_.count(name))
     return false;
   leds_[name].name = led_name;
@@ -74,7 +75,7 @@ std::unique_ptr<Led> LedManager::OpenLed(const std::string& name) {
 
   // Set pin mux
   if (!led_it->second.mux.empty()) {
-    //TODO(leecam): Enable pin muxing
+    // TODO(leecam): Enable pin muxing
   }
 
   if (!driver->Init(led_it->second.name)) {

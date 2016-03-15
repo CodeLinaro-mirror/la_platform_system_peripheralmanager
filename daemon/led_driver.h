@@ -32,7 +32,7 @@ class LedDriverInterface {
   virtual ~LedDriverInterface() {}
 
   // TODO(leecam): Init should have generic params.
-  virtual bool Init(std::string name) = 0;
+  virtual bool Init(const std::string& name) = 0;
 
   virtual bool SetBrightness(uint32_t val) = 0;
 
