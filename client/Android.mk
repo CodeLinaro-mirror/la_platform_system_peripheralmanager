@@ -59,7 +59,7 @@ ifdef BRILLO
   LOCAL_MODULE_TAGS := debug
 endif
 LOCAL_CPP_EXTENSION := .cc
-LOCAL_CFLAGS := $(libperipheralman_CommonCFlags)
+LOCAL_CFLAGS := $(libperipheralman_CommonCFlags) -Wno-sign-compare
 LOCAL_C_INCLUDES := $(libperipheralman_CommonCIncludes)
 LOCAL_STATIC_LIBRARIES := libgtest libBionicGtestMain \
   libperipheralman_binder \
@@ -72,6 +72,7 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_SRC_FILES := \
   gpio_unittest.cc \
+  led_unittest.cc \
   peripheral_manager_client_unittest.cc \
 
 include $(BUILD_NATIVE_TEST)

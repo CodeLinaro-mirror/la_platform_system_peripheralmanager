@@ -204,8 +204,8 @@ void BSpiDevice_delete(BSpiDevice* device) {
   delete device;
 }
 
-char** BPeripheralManagerClient_listLed(const BPeripheralManagerClient* client,
-                                        int* num_leds) {
+char** BPeripheralManagerClient_listLeds(const BPeripheralManagerClient* client,
+                                         int* num_leds) {
   std::vector<std::string> list;
   client->impl->ListLeds(&list);
   *num_leds = list.size();

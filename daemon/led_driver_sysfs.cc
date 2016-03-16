@@ -33,7 +33,8 @@ const char kBrightnessFilename[] = "brightness";
 
 }  // namespace
 
-LedDriverSysfs::LedDriverSysfs(void* arg) : fd_(-1) {}
+LedDriverSysfs::LedDriverSysfs(std::string* prefix)
+    : fd_(-1), prefix_(prefix) {}
 
 LedDriverSysfs::~LedDriverSysfs() {
   if (fd_ >= 0) {
@@ -43,7 +44,9 @@ LedDriverSysfs::~LedDriverSysfs() {
 
 bool LedDriverSysfs::Init(const std::string& name) {
   LOG(INFO) << "Opening " << name;
-  std::string path = kSysfsLedPathPrefix + name;
+
+  // If a custom prefix was defined, use it.
+  std::string path = prefix_ ? *prefix_ + name : kSysfsLedPathPrefix + name;
 
   int fd = open(path.c_str(), O_RDONLY);
   if (fd < 0) {

@@ -34,6 +34,11 @@ LedManager* LedManager::GetLedManager() {
   return g_led_manager.get();
 }
 
+// static
+void LedManager::ResetLedManager() {
+  g_led_manager.reset();
+}
+
 bool LedManager::RegisterDriver(
     std::unique_ptr<LedDriverInfoBase> driver_info) {
   std::string key = driver_info->Compat();

@@ -246,7 +246,7 @@ Status PeripheralManagerClient::OpenLed(const std::string& name) {
   }
   auto led = LedManager::GetLedManager()->OpenLed(name);
   if (!led) {
-    LOG(ERROR) << "Failed to open LED" << name;
+    LOG(ERROR) << "Failed to open LED " << name;
     return Status::fromServiceSpecificError(EBUSY);
   }
 

@@ -159,7 +159,7 @@ bool PeripheralManager::RegisterDrivers() {
   }
   if (!LedManager::GetLedManager()->RegisterDriver(
           std::unique_ptr<LedDriverInfoBase>(
-              new LedDriverInfo<LedDriverSysfs, void*>(nullptr)))) {
+              new LedDriverInfo<LedDriverSysfs, std::string*>(nullptr)))) {
     LOG(ERROR) << "Failed to load driver: LedDriverSysfs";
     return false;
   }

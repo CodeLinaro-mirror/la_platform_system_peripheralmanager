@@ -27,7 +27,7 @@ namespace android {
 
 class LedDriverSysfs : public LedDriverInterface {
  public:
-  LedDriverSysfs(void* arg);
+  LedDriverSysfs(std::string* prefix);
   ~LedDriverSysfs();
 
   static std::string Compat() { return "LEDSYSFS"; }
@@ -42,6 +42,10 @@ class LedDriverSysfs : public LedDriverInterface {
   bool WriteToFile(const std::string& file, const std::string& value);
 
   int fd_;
+
+  // Used for unit test only.
+  // Ownership is in the test.
+  std::string* prefix_;
 
   DISALLOW_COPY_AND_ASSIGN(LedDriverSysfs);
 };

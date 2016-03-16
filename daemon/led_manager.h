@@ -68,6 +68,7 @@ class LedManager {
 
   // Get the singleton.
   static LedManager* GetLedManager();
+  static void ResetLedManager();
 
   // Used by the BSP to tell PMan of an sysfs led.
   bool RegisterLedSysfs(const std::string& name, const std::string& led_name);
