@@ -61,12 +61,17 @@ endif
 LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := $(libperipheralman_CommonCFlags)
 LOCAL_C_INCLUDES := $(libperipheralman_CommonCIncludes)
-LOCAL_STATIC_LIBRARIES := libgtest libBionicGtestMain
+LOCAL_STATIC_LIBRARIES := libgtest libBionicGtestMain \
+  libperipheralman_binder \
+  libperipheralman_internal_test \
+  libgmock \
+
 LOCAL_SHARED_LIBRARIES := \
   $(libperipheralman_CommonSharedLibraries) \
   libperipheralman \
 
 LOCAL_SRC_FILES := \
+  gpio_unittest.cc \
   peripheral_manager_client_unittest.cc \
 
 include $(BUILD_NATIVE_TEST)

@@ -34,6 +34,10 @@ GpioManager* GpioManager::GetGpioManager() {
   return g_gpio_manager.get();
 }
 
+void GpioManager::ResetGpioManager() {
+  g_gpio_manager.reset();
+}
+
 bool GpioManager::RegisterGpioSysfs(const std::string& name, uint32_t index) {
   if (sysfs_pins_.count(name))
     return false;

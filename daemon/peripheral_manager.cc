@@ -113,6 +113,12 @@ bool PeripheralManager::Init() {
   return BinderWrapper::Get()->RegisterService(interface_desc.string(), this);
 }
 
+bool PeripheralManager::InitForTest() {
+  BinderWrapper::Create();
+  String8 interface_desc(getInterfaceDescriptor());
+  return BinderWrapper::Get()->RegisterService(interface_desc.string(), this);
+}
+
 Status PeripheralManager::GetClient(const sp<IBinder>& lifeline,
                                     sp<os::IPeripheralManagerClient>* client) {
   sp<PeripheralManagerClient> c = new PeripheralManagerClient;

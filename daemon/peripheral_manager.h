@@ -38,6 +38,8 @@ class PeripheralManager : public BnPeripheralManager,
 
   bool Init();
 
+  bool InitForTest();
+
   // IPeripheralManager Interface
   Status GetClient(const sp<IBinder>& lifeline,
                    sp<os::IPeripheralManagerClient>* _aidl_return);
@@ -47,9 +49,9 @@ class PeripheralManager : public BnPeripheralManager,
  private:
   bool InitHal();
   bool RegisterDrivers();
-  
+
   std::map<IBinder*, sp<PeripheralManagerClient>> mapping_;
-  
+
   DISALLOW_COPY_AND_ASSIGN(PeripheralManager);
 };
 

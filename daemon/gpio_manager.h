@@ -90,6 +90,9 @@ class GpioManager {
   // Get the singleton.
   static GpioManager* GetGpioManager();
 
+  // Delete the GpioManager (used for test);
+  static void ResetGpioManager();
+
   // Used by the BSP to tell PMan of an GPIO Pin.
   bool RegisterGpioSysfs(const std::string& name, uint32_t index);
   bool SetPinMux(const std::string& name, const std::string& mux);

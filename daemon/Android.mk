@@ -30,6 +30,20 @@ peripheralman_CommonSharedLibraries := \
   libutils \
   libhardware \
 
+libperipheralman_internal_CommonSources := \
+  char_device.cc \
+  gpio_driver_sysfs.cc \
+  gpio_manager.cc \
+  i2c_driver_i2cdev.cc \
+  i2c_manager.cc \
+  led_driver_sysfs.cc \
+  led_manager.cc \
+  peripheral_manager.cc \
+  peripheral_manager_client.cc \
+  pin_mux_manager.cc \
+  spi_driver_spidev.cc \
+  spi_manager.cc \
+
 # peripheralman executable
 # ========================================================
 
@@ -70,20 +84,33 @@ LOCAL_STATIC_LIBRARIES := \
 LOCAL_SHARED_LIBRARIES := \
   $(peripheralman_CommonSharedLibraries) \
 
-LOCAL_SRC_FILES := \
-  char_device.cc \
-  gpio_driver_sysfs.cc \
-  gpio_manager.cc \
-  i2c_driver_i2cdev.cc \
-  i2c_manager.cc \
-  led_driver_sysfs.cc \
-  led_manager.cc \
-  peripheral_manager.cc \
-  peripheral_manager_client.cc \
-  pin_mux_manager.cc \
-  spi_driver_spidev.cc \
-  spi_manager.cc \
+LOCAL_SRC_FILES := $(libperipheralman_internal_CommonSources)
+include $(BUILD_STATIC_LIBRARY)
 
+# libperipheral_internal_test static lib used to test the client.
+# ===============================================================
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := libperipheralman_internal_test
+LOCAL_CPP_EXTENSION := .cc
+LOCAL_CFLAGS := $(peripheralman_CommonCFlags)
+LOCAL_C_INCLUDES := $(peripheralman_CommonCIncludes)
+LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/../include \
+  $(LOCAL_PATH) \
+  $(LOCAL_PATH)/../hal \
+
+LOCAL_STATIC_LIBRARIES := \
+  libperipheralman_binder \
+  peripheral_manager_hal_headers \
+
+LOCAL_SHARED_LIBRARIES := \
+  libbinder \
+  libbinderwrapper_test_support \
+  libchrome \
+  libutils \
+  libhardware \
+
+LOCAL_SRC_FILES := $(libperipheralman_internal_CommonSources)
 include $(BUILD_STATIC_LIBRARY)
 
 # peripheralman internals library for host tests
