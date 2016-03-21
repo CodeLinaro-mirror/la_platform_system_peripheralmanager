@@ -33,20 +33,20 @@ enum {
   NONE_EDGE,  /**<  None */
   RISING_EDGE,  /**<  Rising edge */
   FALLING_EDGE,  /**<  Falling edge */
-  BOTH_EDGE,  /**<  Both edges */
+  BOTH_EDGE  /**<  Both edges */
 };
 
 /// GPIO direction types.
 enum {
   DIRECTION_IN,  /**<  Input mode */
   DIRECTION_OUT_INITIALLY_HIGH,  /**<  Output mode, initially set to high */
-  DIRECTION_OUT_INITIALLY_LOW,  /**<  Output mode, initially set to low */
+  DIRECTION_OUT_INITIALLY_LOW  /**<  Output mode, initially set to low */
 };
 
 /// Possible active types.
 enum {
   ACTIVE_LOW,  /**<  Active Low */
-  ACTIVE_HIGH,  /**<  Active High */
+  ACTIVE_HIGH  /**<  Active High */
 };
 
 typedef struct BGpio BGpio;

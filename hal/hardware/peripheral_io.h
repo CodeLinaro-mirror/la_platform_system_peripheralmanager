@@ -36,16 +36,16 @@ __BEGIN_DECLS
 typedef enum {
   GPIO_DIRECTION_IN,
   GPIO_DIRECTION_OUT_LOW,
-  GPIO_DIRECTION_OUT_HIGH,
+  GPIO_DIRECTION_OUT_HIGH
 } gpio_direction_t;
 
 typedef int (*pin_mux_cb)(const char* pin, const char* source);
 typedef int (*pin_mux_directon_cb)(const char* pin, int dir);
 
-struct pin_mux_callbacks {
+typedef struct pin_mux_callbacks {
   pin_mux_cb mux_cb;
   pin_mux_directon_cb direction_cb;
-};
+} pin_mux_callbacks;
 
 typedef struct peripheral_registration_cb_t {
   // TODO(leecam): Fix up the comments.
