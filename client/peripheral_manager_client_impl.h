@@ -44,6 +44,7 @@ class PeripheralManagerClientImpl {
   int OpenI2cDevice(const std::string& name,
                     uint32_t address,
                     std::unique_ptr<I2cDeviceImpl>* device);
+  int ListI2cBuses(std::vector<std::string>* buses);
 
  private:
   android::sp<android::os::IPeripheralManagerClient> client_;

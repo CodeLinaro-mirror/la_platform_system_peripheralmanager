@@ -105,6 +105,8 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
   virtual Status LedSetBrightness(const std::string& name,
                                   int brightness) override;
 
+  virtual Status ListI2cBuses(std::vector<std::string>* buses) override;
+
   virtual Status OpenI2cDevice(const std::string& name,
                                int32_t address) override;
 

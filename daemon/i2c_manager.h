@@ -72,6 +72,9 @@ class I2cManager {
   // Get the singleton.
   static I2cManager* GetI2cManager();
 
+  // Resets the global I2c manager (used for testing).
+  static void ResetI2cManager();
+
   bool RegisterI2cDevBus(const std::string& name, uint32_t bus);
 
   std::vector<std::string> GetI2cDevBuses();

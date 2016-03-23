@@ -298,6 +298,12 @@ Status PeripheralManagerClient::LedSetBrightness(const std::string& name,
   return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
+Status PeripheralManagerClient::ListI2cBuses(std::vector<std::string>* buses) {
+  *buses = I2cManager::GetI2cManager()->GetI2cDevBuses();
+
+  return Status::ok();
+}
+
 Status PeripheralManagerClient::OpenI2cDevice(const std::string& name,
                                               int32_t address) {
   if (!I2cManager::GetI2cManager()->HasI2cDevBus(name))

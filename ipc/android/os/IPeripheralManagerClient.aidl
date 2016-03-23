@@ -69,6 +69,8 @@ interface IPeripheralManagerClient {
 
   void LedSetBrightness(@utf8InCpp String name, int brightness);
 
+  void ListI2cBuses(out @utf8InCpp List<String> buses);
+
   void OpenI2cDevice(@utf8InCpp String name, int address);
 
   void ReleaseI2cDevice(@utf8InCpp String name, int address);

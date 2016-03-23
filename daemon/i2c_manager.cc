@@ -36,6 +36,11 @@ I2cManager* I2cManager::GetI2cManager() {
   return g_i2c_manager.get();
 }
 
+// static
+void I2cManager::ResetI2cManager() {
+  g_i2c_manager.reset();
+}
+
 bool I2cManager::RegisterI2cDevBus(const std::string& name,
                                    uint32_t bus) {
   if (i2cdev_buses_.count(name))

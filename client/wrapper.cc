@@ -249,6 +249,14 @@ void BLed_delete(BLed* led) {
 }
 
 // I2C API
+char** BPeripheralManagerClient_listI2cBuses(
+    const BPeripheralManagerClient* client, int* num_i2c_buses) {
+  std::vector<std::string> list;
+  client->impl->ListI2cBuses(&list);
+  *num_i2c_buses = list.size();
+  return ConvertStringVectorToC(list);
+}
+
 int BPeripheralManagerClient_openI2cDevice(
     const BPeripheralManagerClient* client,
     const char* name,

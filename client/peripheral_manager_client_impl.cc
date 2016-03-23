@@ -82,3 +82,7 @@ int PeripheralManagerClientImpl::OpenI2cDevice(
   }
   return status.serviceSpecificErrorCode();
 }
+
+int PeripheralManagerClientImpl::ListI2cBuses(std::vector<std::string>* buses) {
+  return client_->ListI2cBuses(buses).serviceSpecificErrorCode();
+}

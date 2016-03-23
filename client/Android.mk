@@ -72,6 +72,7 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_SRC_FILES := \
   gpio_unittest.cc \
+  i2c_unittest.cc \
   led_unittest.cc \
   peripheral_manager_client_unittest.cc \
   spi_unittest.cc \
