@@ -24,16 +24,6 @@
 
 namespace android {
 
-class FakeDeviceFactory : public CharDeviceFactory {
- public:
-  FakeDeviceFactory() {}
-  ~FakeDeviceFactory(){};
-
-  std::unique_ptr<CharDeviceInterface> NewCharDevice() override {
-    return std::unique_ptr<CharDeviceInterface>(new FakeCharDevice());
-  }
-};
-
 class SpiManagerTest : public ::testing::Test {
  public:
   SpiManagerTest() {

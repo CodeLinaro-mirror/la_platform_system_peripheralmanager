@@ -74,5 +74,6 @@ LOCAL_SRC_FILES := \
   gpio_unittest.cc \
   led_unittest.cc \
   peripheral_manager_client_unittest.cc \
+  spi_unittest.cc \
 
 include $(BUILD_NATIVE_TEST)

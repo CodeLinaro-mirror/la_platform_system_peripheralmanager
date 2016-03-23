@@ -37,6 +37,14 @@ class FakeCharDevice : public CharDeviceInterface {
   int Poll(struct pollfd* fds, nfds_t nfds, int timeout) override;
 };
 
+class FakeDeviceFactory : public CharDeviceFactory {
+ public:
+  FakeDeviceFactory();
+  ~FakeDeviceFactory();
+
+  std::unique_ptr<CharDeviceInterface> NewCharDevice() override;
+};
+
 }  // namespace android
 
 #endif  // SYSTEM_PERIPHERALMANAGER_DAEMON_FAKE_DEVICES_H_

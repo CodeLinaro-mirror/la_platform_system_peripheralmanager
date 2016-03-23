@@ -48,4 +48,12 @@ int FakeCharDevice::Poll(struct pollfd* fds, nfds_t nfds, int timeout) {
   return 0;
 }
 
+FakeDeviceFactory::FakeDeviceFactory() {}
+
+FakeDeviceFactory::~FakeDeviceFactory() {}
+
+std::unique_ptr<CharDeviceInterface> FakeDeviceFactory::NewCharDevice() {
+  return std::unique_ptr<CharDeviceInterface>(new FakeCharDevice());
+}
+
 }  // namespace android

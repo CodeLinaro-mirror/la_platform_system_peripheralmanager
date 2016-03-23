@@ -110,7 +110,9 @@ LOCAL_SHARED_LIBRARIES := \
   libutils \
   libhardware \
 
-LOCAL_SRC_FILES := $(libperipheralman_internal_CommonSources)
+LOCAL_SRC_FILES := $(libperipheralman_internal_CommonSources) \
+  fake_devices.cc \
+
 include $(BUILD_STATIC_LIBRARY)
 
 # peripheralman internals library for host tests

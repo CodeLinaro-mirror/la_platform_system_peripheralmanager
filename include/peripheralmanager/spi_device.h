@@ -67,7 +67,7 @@ int BSpiDevice_writeBuffer(const BSpiDevice* device,
 
 /// Transfer data to the device.
 /// @param device Pointer to the BSpiDevice struct.
-/// @param tx_data Buffer to write. If NULL, no data will be written.
+/// @param tx_data Buffer to write.
 /// @param rx_data Buffer to read data in. If NULL, no data will be read.
 /// @param len Length of the buffers.
 /// @return 0 on success, errno on error.

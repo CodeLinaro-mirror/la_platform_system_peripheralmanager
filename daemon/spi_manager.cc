@@ -34,6 +34,11 @@ SpiManager* SpiManager::GetSpiManager() {
   return g_spi_manager.get();
 }
 
+// static
+void SpiManager::ResetSpiManager() {
+  g_spi_manager.reset();
+}
+
 bool SpiManager::RegisterSpiDevBus(const std::string& name,
                                    uint32_t bus,
                                    uint32_t cs) {

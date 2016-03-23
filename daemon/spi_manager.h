@@ -88,6 +88,9 @@ class SpiManager {
   // Get the singleton.
   static SpiManager* GetSpiManager();
 
+  // Reset the Spi manager.
+  static void ResetSpiManager();
+
   // Used by the BSP to tell PMan of an SPI bus
   // that can be used by a PMan client.
   // Will return false if the bus has already been registered.

@@ -187,12 +187,20 @@ int BSpiDevice_setFrequency(const BSpiDevice* device, uint32_t freq_hz) {
 }
 
 int BSpiDevice_setMode(const BSpiDevice* device, int mode) {
-  return device->impl->SetMode(mode);
+  if (mode == SPI_MODE0 || mode == SPI_MODE1 || mode == SPI_MODE2 ||
+      mode == SPI_MODE3) {
+    return device->impl->SetMode(mode);
+  }
+  return EINVAL;
 }
 
 int BSpiDevice_setBitJustification(const BSpiDevice* device,
                                    int bit_justification) {
-  return device->impl->SetBitJustification(bit_justification);
+  if (bit_justification == SPI_LSB_FIRST ||
+      bit_justification == SPI_MSB_FIRST) {
+    return device->impl->SetBitJustification(bit_justification);
+  }
+  return EINVAL;
 }
 
 int BSpiDevice_setBitsPerWord(const BSpiDevice* device, uint8_t bits_per_word) {

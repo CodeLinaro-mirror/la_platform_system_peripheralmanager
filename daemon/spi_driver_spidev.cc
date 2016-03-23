@@ -134,7 +134,7 @@ bool SpiDriverSpiDev::SetMode(SpiMode mode) {
       break;
   }
 
-  if (ioctl(fd_, SPI_IOC_WR_MODE, &k_mode) < 0) {
+  if (char_interface_->Ioctl(fd_, SPI_IOC_WR_MODE, &k_mode) < 0) {
     PLOG(ERROR) << "Failed to set mode";
     return false;
   }
@@ -144,7 +144,7 @@ bool SpiDriverSpiDev::SetMode(SpiMode mode) {
 
 bool SpiDriverSpiDev::SetBitJustification(bool lsb_first) {
   uint8_t k_lsb_first = lsb_first;
-  if (ioctl(fd_, SPI_IOC_WR_LSB_FIRST, &k_lsb_first) < 0) {
+  if (char_interface_->Ioctl(fd_, SPI_IOC_WR_LSB_FIRST, &k_lsb_first) < 0) {
     PLOG(ERROR) << "Failed to set bit justifcation";
     return false;
   }
@@ -152,7 +152,8 @@ bool SpiDriverSpiDev::SetBitJustification(bool lsb_first) {
 }
 
 bool SpiDriverSpiDev::SetBitsPerWord(uint8_t bits_per_word) {
-  if (ioctl(fd_, SPI_IOC_WR_BITS_PER_WORD, &bits_per_word) < 0) {
+  if (char_interface_->Ioctl(fd_, SPI_IOC_WR_BITS_PER_WORD, &bits_per_word) <
+      0) {
     PLOG(ERROR) << "Failed to set bits per word";
     return false;
   }
