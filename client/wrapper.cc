@@ -275,6 +275,13 @@ int BPeripheralManagerClient_openI2cDevice(
   return ret;
 }
 
+int BI2cDevice_read(const BI2cDevice* device,
+                    void* data,
+                    uint32_t len,
+                    uint32_t* bytes_read) {
+  return device->impl->Read(data, len, bytes_read);
+}
+
 int BI2cDevice_readRegByte(const BI2cDevice* device,
                            uint8_t reg,
                            uint8_t* val) {
@@ -285,6 +292,41 @@ int BI2cDevice_readRegWord(const BI2cDevice* device,
                            uint8_t reg,
                            uint16_t* val) {
   return device->impl->ReadRegWord(reg, val);
+}
+
+int BI2cDevice_readRegBuffer(const BI2cDevice* device,
+                             uint8_t reg,
+                             void* data,
+                             uint32_t len,
+                             uint32_t* bytes_read) {
+  return device->impl->ReadRegBuffer(reg, data, len, bytes_read);
+}
+
+int BI2cDevice_write(const BI2cDevice* device,
+                     const void* data,
+                     uint32_t len,
+                     uint32_t* bytes_written) {
+  return device->impl->Write(data, len, bytes_written);
+}
+
+int BI2cDevice_writeRegByte(const BI2cDevice* device,
+                            uint8_t reg,
+                            uint8_t val) {
+  return device->impl->WriteRegByte(reg, val);
+}
+
+int BI2cDevice_writeRegWord(const BI2cDevice* device,
+                            uint8_t reg,
+                            uint16_t val) {
+  return device->impl->WriteRegWord(reg, val);
+}
+
+int BI2cDevice_writeRegBuffer(const BI2cDevice* device,
+                              uint8_t reg,
+                              const void* data,
+                              uint32_t len,
+                              uint32_t* bytes_written) {
+  return device->impl->WriteRegBuffer(reg, data, len, bytes_written);
 }
 
 void BI2cDevice_delete(BI2cDevice* device) {

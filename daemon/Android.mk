@@ -112,6 +112,7 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_SRC_FILES := $(libperipheralman_internal_CommonSources) \
   fake_devices.cc \
+  fake_i2c_devices.cc \
 
 include $(BUILD_STATIC_LIBRARY)
 
@@ -159,6 +160,7 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_SRC_FILES := \
   fake_devices.cc \
+  fake_i2c_devices.cc \
   gpio_manager_unittest.cc \
   pin_mux_manager_unittest.cc \
   spi_manager_unittest.cc \

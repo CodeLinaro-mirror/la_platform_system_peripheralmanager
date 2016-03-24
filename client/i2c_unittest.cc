@@ -20,14 +20,14 @@
 #include <binderwrapper/stub_binder_wrapper.h>
 #include <gtest/gtest.h>
 
-#include "fake_devices.h"
+#include "fake_i2c_devices.h"
 #include "i2c_driver_i2cdev.h"
 #include "peripheral_manager.h"
 #include "peripheralmanager/i2c_device.h"
 #include "peripheralmanager/peripheral_manager_client.h"
 
 using android::CharDeviceFactory;
-using android::FakeDeviceFactory;
+using android::FakeI2cDeviceFactory;
 using android::I2cDriverI2cDev;
 using android::I2cDriverInfo;
 using android::I2cDriverInfoBase;
@@ -44,7 +44,7 @@ class I2cTest : public android::BinderTestBase {
     I2cManager* man = I2cManager::GetI2cManager();
     man->RegisterDriver(std::unique_ptr<I2cDriverInfoBase>(
         new I2cDriverInfo<I2cDriverI2cDev, CharDeviceFactory*>(
-            &char_device_factory_)));
+            &i2c_device_factory_)));
 
     man->RegisterI2cDevBus("I2C0", 0);
     man->RegisterI2cDevBus("I2C1", 1);
@@ -53,7 +53,7 @@ class I2cTest : public android::BinderTestBase {
   void TearDown() { I2cManager::ResetI2cManager(); }
 
  private:
-  FakeDeviceFactory char_device_factory_;
+  FakeI2cDeviceFactory i2c_device_factory_;
 };
 
 // Test that we can list the I2c buses correctly.
@@ -83,11 +83,48 @@ TEST_F(I2cTest, OpenDevice) {
   ASSERT_EQ(
       0, BPeripheralManagerClient_openI2cDevice(client, "I2C0", 0x10, &device));
 
-  uint8_t byte;
-  EXPECT_EQ(0, BI2cDevice_readRegByte(device, 8, &byte));
+  std::vector<uint8_t> buffer(40, 42);
 
+  uint32_t count = 0;
+
+  // Can write 20 bytes to the device.
+  EXPECT_EQ(0, BI2cDevice_write(device, buffer.data(), 20, &count));
+  EXPECT_EQ(20, count);
+
+  // Can write bytes and words to specific registers.
+  EXPECT_EQ(0, BI2cDevice_writeRegByte(device, 8, 60));
+  EXPECT_EQ(0, BI2cDevice_writeRegWord(device, 9, 2000));
+
+  // Can write 20 bytes to a specific register.
+  count = 0;
+  EXPECT_EQ(0,
+            BI2cDevice_writeRegBuffer(device, 10, buffer.data(), 20, &count));
+  EXPECT_EQ(20, count);
+
+  uint8_t byte;
   uint16_t word;
-  EXPECT_EQ(0, BI2cDevice_readRegWord(device, 8, &word));
+
+  // Can read 20 bytes from the device.
+  buffer.assign(40, 0);
+  count = 0;
+  EXPECT_EQ(0, BI2cDevice_read(device, buffer.data(), 20, &count));
+  EXPECT_EQ(20, count);
+
+  // Can read bytes and word from the device.
+  EXPECT_EQ(0, BI2cDevice_readRegByte(device, 8, &byte));
+  EXPECT_EQ(60, byte);
+
+  EXPECT_EQ(0, BI2cDevice_readRegWord(device, 9, &word));
+  EXPECT_EQ(2000, word);
+
+  // Can read 20 bytes from a specific register.
+  count = 0;
+  buffer.assign(40, 0);
+  EXPECT_EQ(0, BI2cDevice_readRegBuffer(device, 10, buffer.data(), 20, &count));
+  EXPECT_EQ(20, count);
+  for (int i = 0; i < 40; i++) {
+    EXPECT_EQ(i < 20 ? 42 : 0, buffer[i]);
+  }
 
   BI2cDevice_delete(device);
   BPeripheralManagerClient_delete(client);

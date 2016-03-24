@@ -28,8 +28,21 @@ class I2cDeviceImpl {
                 uint32_t address,
                 android::sp<android::os::IPeripheralManagerClient> client);
 
+  int Read(void* data, uint32_t len, uint32_t* bytes_read);
   int ReadRegByte(uint8_t reg, uint8_t* val);
   int ReadRegWord(uint8_t reg, uint16_t* val);
+  int ReadRegBuffer(uint8_t reg,
+                    void* data,
+                    uint32_t len,
+                    uint32_t* bytes_read);
+
+  int Write(const void* data, uint32_t len, uint32_t* bytes_written);
+  int WriteRegByte(uint8_t reg, uint8_t byte);
+  int WriteRegWord(uint8_t reg, uint16_t byte);
+  int WriteRegBuffer(uint8_t reg,
+                     const void* data,
+                     uint32_t len,
+                     uint32_t* bytes_written);
 
   ~I2cDeviceImpl();
 

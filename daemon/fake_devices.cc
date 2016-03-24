@@ -37,11 +37,11 @@ int FakeCharDevice::Ioctl(int fd, int request, void* argp) {
 }
 
 ssize_t FakeCharDevice::Read(int fd, void* buf, size_t count) {
-  return 0;
+  return count;
 }
 
 ssize_t FakeCharDevice::Write(int fd, const void* buf, size_t count) {
-  return 0;
+  return count;
 }
 
 int FakeCharDevice::Poll(struct pollfd* fds, nfds_t nfds, int timeout) {

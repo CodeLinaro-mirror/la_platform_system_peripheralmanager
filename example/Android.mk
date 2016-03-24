@@ -102,6 +102,22 @@ LOCAL_SRC_FILES := \
 
 include $(BUILD_EXECUTABLE)
 
+include $(CLEAR_VARS)
+LOCAL_MODULE := pio_gy521
+LOCAL_CPP_EXTENSION := .cc
+LOCAL_CFLAGS := -Wall -Werror -Wno-unused-parameter
+LOCAL_CFLAGS += -Wno-sign-promo  # for libchrome
+LOCAL_SHARED_LIBRARIES := \
+  libbrillo \
+  libchrome \
+  libperipheralman \
+  libutils \
+
+LOCAL_SRC_FILES := \
+  pio_gy521.cc \
+
+include $(BUILD_EXECUTABLE)
+
 # Check that headers are C89 compatible.
 include $(CLEAR_VARS)
 LOCAL_MODULE := compatibility_test

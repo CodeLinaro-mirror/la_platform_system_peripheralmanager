@@ -30,18 +30,85 @@ __BEGIN_DECLS
 
 typedef struct BI2cDevice BI2cDevice;
 
-
-/// Reads an I2C register.
+/// Reads from the device.
 /// @param device Pointer to the BI2cDevice struct.
+/// @param data Output buffer to write the data to.
+/// @param len Number of bytes to read.
+/// @param bytes_read Output pointer to the number of bytes actually read.
+/// @return 0 on success, errno on error
+int BI2cDevice_read(const BI2cDevice* device,
+                    void* data,
+                    uint32_t len,
+                    uint32_t* bytes_read);
+
+/// Reads a byte from an I2C register.
+/// @param device Pointer to the BI2cDevice struct.
+/// @param reg Register to read from.
 /// @param val Output pointer to value to read.
 /// @return 0 on success, errno on error
 int BI2cDevice_readRegByte(const BI2cDevice* device, uint8_t reg, uint8_t* val);
 
-/// Reads an I2C register.
+/// Reads a word from an I2C register.
 /// @param device Pointer to the BI2cDevice struct.
+/// @param reg Register to read from.
 /// @param val Output pointer to value to read.
 /// @return 0 on success, errno on error
-int BI2cDevice_readRegWord(const BI2cDevice* device, uint8_t reg, uint16_t* val);
+int BI2cDevice_readRegWord(const BI2cDevice* device,
+                           uint8_t reg,
+                           uint16_t* val);
+
+/// Reads from an I2C register.
+/// @param device Pointer to the BI2cDevice struct.
+/// @param reg Register to read from.
+/// @param data Output buffer to write the data to.
+/// @param len Number of bytes to read.
+/// @param bytes_read Output pointer to the number of bytes read.
+/// @return 0 on success, errno on error
+int BI2cDevice_readRegBuffer(const BI2cDevice* device,
+                             uint8_t reg,
+                             void* data,
+                             uint32_t len,
+                             uint32_t* bytes_read);
+
+/// Writes to the device.
+/// @param device Pointer to the BI2cDevice struct.
+/// @param data Buffer to write.
+/// @param len Number of bytes to write.
+/// @param bytes_written Output pointer to the number of bytes written.
+/// @return 0 on success, errno on error
+int BI2cDevice_write(const BI2cDevice* device,
+                     const void* data,
+                     uint32_t len,
+                     uint32_t* bytes_written);
+
+/// Writes a byte to an I2C register.
+/// @param device Pointer to the BI2cDevice struct.
+/// @param reg Register to write to.
+/// @param val Value to write.
+/// @return 0 on success, errno on error
+int BI2cDevice_writeRegByte(const BI2cDevice* device, uint8_t reg, uint8_t val);
+
+/// Writes a word to an I2C register.
+/// @param device Pointer to the BI2cDevice struct.
+/// @param reg Register to write to.
+/// @param val Value to write.
+/// @return 0 on success, errno on error
+int BI2cDevice_writeRegWord(const BI2cDevice* device,
+                            uint8_t reg,
+                            uint16_t val);
+
+/// Writes to an I2C register.
+/// @param device Pointer to the BI2cDevice struct.
+/// @param reg Register to write to.
+/// @param data Data to write.
+/// @param len Number of bytes to write.
+/// @param bytes_written Output pointer to the number of bytes written.
+/// @return 0 on success, errno on error
+int BI2cDevice_writeRegBuffer(const BI2cDevice* device,
+                              uint8_t reg,
+                              const void* data,
+                              uint32_t len,
+                              uint32_t* bytes_written);
 
 /// Destroys a BI2cDevice struct.
 /// @param device Pointer to the BI2cDevice struct.
