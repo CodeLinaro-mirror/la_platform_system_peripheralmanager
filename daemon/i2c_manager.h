@@ -51,12 +51,43 @@ class I2cDevice {
     bus_->driver_.erase(address_);
   }
 
-  bool ReadRegByte(uint8_t reg, uint8_t* val) {
+  int32_t Read(void* data, uint32_t size, uint32_t* bytes_read) {
+    return bus_->driver_[address_]->Read(data, size, bytes_read);
+  }
+
+  int32_t ReadRegByte(uint8_t reg, uint8_t* val) {
     return bus_->driver_[address_]->ReadRegByte(reg, val);
   }
 
-  bool ReadRegWord(uint8_t reg, uint16_t* val) {
+  int32_t ReadRegWord(uint8_t reg, uint16_t* val) {
     return bus_->driver_[address_]->ReadRegWord(reg, val);
+  }
+
+  int32_t ReadRegBuffer(uint8_t reg,
+                        uint8_t* data,
+                        uint32_t size,
+                        uint32_t* bytes_read) {
+    return bus_->driver_[address_]->ReadRegBuffer(reg, data, size, bytes_read);
+  }
+
+  int32_t Write(const void* data, uint32_t size, uint32_t* bytes_written) {
+    return bus_->driver_[address_]->Write(data, size, bytes_written);
+  }
+
+  int32_t WriteRegByte(uint8_t reg, uint8_t val) {
+    return bus_->driver_[address_]->WriteRegByte(reg, val);
+  }
+
+  int32_t WriteRegWord(uint8_t reg, uint16_t val) {
+    return bus_->driver_[address_]->WriteRegWord(reg, val);
+  }
+
+  int32_t WriteRegBuffer(uint8_t reg,
+                         const uint8_t* data,
+                         uint32_t size,
+                         uint32_t* bytes_written) {
+    return bus_->driver_[address_]->WriteRegBuffer(
+        reg, data, size, bytes_written);
   }
 
  private:

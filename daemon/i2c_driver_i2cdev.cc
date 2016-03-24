@@ -70,42 +70,138 @@ bool I2cDriverI2cDev::Init(uint32_t bus_id, uint32_t address) {
   return true;
 }
 
-bool I2cDriverI2cDev::ReadRegByte(uint8_t reg, uint8_t* val) {
-  union i2c_smbus_data data;
-
-  struct i2c_smbus_ioctl_data smbus_args;
-  smbus_args.command = reg;
-  smbus_args.read_write = I2C_SMBUS_READ;
-  smbus_args.size = I2C_SMBUS_BYTE_DATA;
-  smbus_args.data = &data;
-
-  if (char_interface_->Ioctl(fd_, I2C_SMBUS, &smbus_args) < 0) {
-    LOG(ERROR) << "Failed I2C_SMBUS";
-    return false;
-  }
-
-  *val = data.byte;
-
-  return true;
+int32_t I2cDriverI2cDev::Read(void* data, uint32_t size, uint32_t* bytes_read) {
+  *bytes_read = char_interface_->Read(fd_, data, size);
+  return *bytes_read == size ? 0 : EIO;
 }
 
-bool I2cDriverI2cDev::ReadRegWord(uint8_t reg, uint16_t* val) {
-  union i2c_smbus_data data;
+int32_t I2cDriverI2cDev::ReadRegByte(uint8_t reg, uint8_t* val) {
+  union i2c_smbus_data read_data;
+  struct i2c_smbus_ioctl_data smbus_args {
+    .command = reg, .read_write = I2C_SMBUS_READ, .size = I2C_SMBUS_BYTE_DATA,
+    .data = &read_data,
+  };
+
+  if (char_interface_->Ioctl(fd_, I2C_SMBUS, &smbus_args) < 0) {
+    LOG(INFO) << "Failed I2C_SMBUS";
+    return EIO;
+  }
+
+  *val = read_data.byte;
+  return 0;
+}
+
+int32_t I2cDriverI2cDev::ReadRegWord(uint8_t reg, uint16_t* val) {
+  union i2c_smbus_data read_data;
+  struct i2c_smbus_ioctl_data smbus_args {
+    .command = reg, .read_write = I2C_SMBUS_READ, .size = I2C_SMBUS_WORD_DATA,
+    .data = &read_data,
+  };
+
+  if (char_interface_->Ioctl(fd_, I2C_SMBUS, &smbus_args) < 0) {
+    LOG(INFO) << "Failed I2C_SMBUS";
+    return EIO;
+  }
+
+  *val = read_data.word;
+  return 0;
+}
+
+int32_t I2cDriverI2cDev::ReadRegBuffer(uint8_t reg,
+                                       uint8_t* data,
+                                       uint32_t size,
+                                       uint32_t* bytes_read) {
+  *bytes_read = 0;
+  if (size > I2C_SMBUS_BLOCK_MAX) {
+    LOG(WARNING) << "Can't read more than 32 bytes at a time.";
+    return EINVAL;
+  }
+
+  union i2c_smbus_data read_data;
+  read_data.block[0] = size;
 
   struct i2c_smbus_ioctl_data smbus_args;
   smbus_args.command = reg;
   smbus_args.read_write = I2C_SMBUS_READ;
-  smbus_args.size = I2C_SMBUS_WORD_DATA;
-  smbus_args.data = &data;
+  smbus_args.size = I2C_SMBUS_I2C_BLOCK_DATA;
+  smbus_args.data = &read_data;
 
   if (char_interface_->Ioctl(fd_, I2C_SMBUS, &smbus_args) < 0) {
     LOG(ERROR) << "Failed I2C_SMBUS";
-    return false;
+    return EIO;
   }
 
-  *val = data.word;
+  memcpy(data, &read_data.block[1], size);
+  *bytes_read = size;
 
-  return true;
+  return 0;
+}
+
+int32_t I2cDriverI2cDev::Write(const void* data,
+                               uint32_t size,
+                               uint32_t* bytes_written) {
+  *bytes_written = char_interface_->Write(fd_, data, size);
+  return *bytes_written == size ? 0 : EIO;
+}
+
+int32_t I2cDriverI2cDev::WriteRegByte(uint8_t reg, uint8_t val) {
+  union i2c_smbus_data write_data;
+  write_data.byte = val;
+  struct i2c_smbus_ioctl_data smbus_args;
+  smbus_args.command = reg;
+  smbus_args.read_write = I2C_SMBUS_WRITE;
+  smbus_args.size = I2C_SMBUS_BYTE_DATA;
+  smbus_args.data = &write_data;
+
+  if (char_interface_->Ioctl(fd_, I2C_SMBUS, &smbus_args) < 0) {
+    return EIO;
+  }
+  return 0;
+}
+
+int32_t I2cDriverI2cDev::WriteRegWord(uint8_t reg, uint16_t val) {
+  union i2c_smbus_data write_data;
+  write_data.word = val;
+  struct i2c_smbus_ioctl_data smbus_args;
+  smbus_args.command = reg;
+  smbus_args.read_write = I2C_SMBUS_WRITE;
+  smbus_args.size = I2C_SMBUS_WORD_DATA;
+  smbus_args.data = &write_data;
+
+  if (char_interface_->Ioctl(fd_, I2C_SMBUS, &smbus_args) < 0) {
+    return EIO;
+  }
+  return 0;
+}
+
+int32_t I2cDriverI2cDev::WriteRegBuffer(uint8_t reg,
+                                        const uint8_t* data,
+                                        uint32_t size,
+                                        uint32_t* bytes_written) {
+  *bytes_written = 0;
+  if (size > I2C_SMBUS_BLOCK_MAX) {
+    LOG(WARNING) << "Can't write more than 32 bytes at a time.";
+    return EINVAL;
+  }
+
+  union i2c_smbus_data write_data;
+  write_data.block[0] = size;
+  memcpy(&write_data.block[1], data, size);
+
+  struct i2c_smbus_ioctl_data smbus_args;
+  smbus_args.command = reg;
+  smbus_args.read_write = I2C_SMBUS_WRITE;
+  smbus_args.size = I2C_SMBUS_I2C_BLOCK_DATA;
+  smbus_args.data = &write_data;
+
+  if (char_interface_->Ioctl(fd_, I2C_SMBUS, &smbus_args) < 0) {
+    LOG(ERROR) << "Failed I2C_SMBUS";
+    return EIO;
+  }
+
+  *bytes_written = size;
+
+  return 0;
 }
 
 }  // namespace

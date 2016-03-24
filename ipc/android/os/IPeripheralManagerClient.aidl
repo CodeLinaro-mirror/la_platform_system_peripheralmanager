@@ -17,6 +17,7 @@
 package android.os;
 
 interface IPeripheralManagerClient {
+  // Gpio functions.
   void ListGpio(out @utf8InCpp List<String> gpios);
 
   void OpenGpio(@utf8InCpp String name);
@@ -35,6 +36,8 @@ interface IPeripheralManagerClient {
 
   FileDescriptor GetGpioPollingFd(@utf8InCpp String name);
 
+
+  // Spi functions.
   void ListSpiBuses(out @utf8InCpp List<String> buses);
 
   void OpenSpiDevice(@utf8InCpp String name);
@@ -59,6 +62,8 @@ interface IPeripheralManagerClient {
 
   void SpiDeviceSetDelay(@utf8InCpp String name, int delay_usecs);
 
+
+  // Leds functions.
   void ListLeds(out @utf8InCpp List<String> leds);
 
   void OpenLed(@utf8InCpp String name);
@@ -71,13 +76,29 @@ interface IPeripheralManagerClient {
 
   void LedSetBrightness(@utf8InCpp String name, int brightness);
 
+
+  // I2c functions.
   void ListI2cBuses(out @utf8InCpp List<String> buses);
 
   void OpenI2cDevice(@utf8InCpp String name, int address);
 
   void ReleaseI2cDevice(@utf8InCpp String name, int address);
 
+  int I2cRead(@utf8InCpp String name, int address, out byte[] data, int size);
+
   int I2cReadRegByte(@utf8InCpp String name, int address, int reg);
 
   int I2cReadRegWord(@utf8InCpp String name, int address, int reg);
+
+  int I2cReadRegBuffer(@utf8InCpp String name, int address, int reg,
+                       out byte[] data, int size);
+
+  int I2cWrite(@utf8InCpp String name, int address, in byte[] data);
+
+  void I2cWriteRegByte(@utf8InCpp String name, int address, int reg, byte val);
+
+  void I2cWriteRegWord(@utf8InCpp String name, int address, int reg, int val);
+
+  int I2cWriteRegBuffer(@utf8InCpp String name, int address, int reg,
+                        in byte[] data);
 }

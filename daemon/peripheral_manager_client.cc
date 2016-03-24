@@ -346,14 +346,37 @@ Status PeripheralManagerClient::ReleaseI2cDevice(const std::string& name,
   return Status::ok();
 }
 
+Status PeripheralManagerClient::I2cRead(const std::string& name,
+                                        int32_t address,
+                                        std::vector<uint8_t>* data,
+                                        int32_t size,
+                                        int32_t* bytes_read) {
+  if (!i2c_devices_.count({name, address}))
+    return Status::fromServiceSpecificError(EPERM);
+
+  if (size < 0) {
+    return Status::fromServiceSpecificError(EINVAL);
+  }
+  data->resize(size);
+
+  uint32_t* nread = reinterpret_cast<uint32_t*>(bytes_read);
+  int32_t ret = i2c_devices_.find({name, address})
+                    ->second->Read(data->data(), data->size(), nread);
+  data->resize(*nread);
+
+  return ret == 0 ? Status::ok() : Status::fromServiceSpecificError(ret);
+}
+
 Status PeripheralManagerClient::I2cReadRegByte(const std::string& name,
                                                int32_t address,
                                                int32_t reg,
                                                int32_t* val) {
   if (!i2c_devices_.count({name, address}))
     return Status::fromServiceSpecificError(EPERM);
+
   uint8_t tmp_val = 0;
-  if (i2c_devices_.find({name, address})->second->ReadRegByte(reg, &tmp_val)) {
+  if (i2c_devices_.find({name, address})->second->ReadRegByte(reg, &tmp_val) ==
+      0) {
     *val = tmp_val;
     return Status::ok();
   }
@@ -367,13 +390,100 @@ Status PeripheralManagerClient::I2cReadRegWord(const std::string& name,
                                                int32_t* val) {
   if (!i2c_devices_.count({name, address}))
     return Status::fromServiceSpecificError(EPERM);
+
   uint16_t tmp_val = 0;
-  if (i2c_devices_.find({name, address})->second->ReadRegWord(reg, &tmp_val)) {
+  if (i2c_devices_.find({name, address})->second->ReadRegWord(reg, &tmp_val) ==
+      0) {
     *val = tmp_val;
     return Status::ok();
   }
 
   return Status::fromServiceSpecificError(EREMOTEIO);
+}
+
+Status PeripheralManagerClient::I2cReadRegBuffer(const std::string& name,
+                                                 int32_t address,
+                                                 int32_t reg,
+                                                 std::vector<uint8_t>* data,
+                                                 int32_t size,
+                                                 int32_t* bytes_read) {
+  if (!i2c_devices_.count({name, address}))
+    return Status::fromServiceSpecificError(EPERM);
+
+  if (size < 0) {
+    return Status::fromServiceSpecificError(EINVAL);
+  }
+  data->resize(size);
+
+  uint32_t* nread = reinterpret_cast<uint32_t*>(bytes_read);
+  int32_t ret =
+      i2c_devices_.find({name, address})
+          ->second->ReadRegBuffer(reg, data->data(), data->size(), nread);
+
+  data->resize(*nread);
+  return ret == 0 ? Status::ok() : Status::fromServiceSpecificError(ret);
+}
+
+Status PeripheralManagerClient::I2cWrite(const std::string& name,
+                                         int32_t address,
+                                         const std::vector<uint8_t>& data,
+                                         int32_t* bytes_written) {
+  if (!i2c_devices_.count({name, address}))
+    return Status::fromServiceSpecificError(EPERM);
+
+  int ret = i2c_devices_.find({name, address})
+                ->second->Write(data.data(),
+                                data.size(),
+                                reinterpret_cast<uint32_t*>(bytes_written));
+
+  return ret == 0 ? Status::ok() : Status::fromServiceSpecificError(ret);
+}
+
+Status PeripheralManagerClient::I2cWriteRegByte(const std::string& name,
+                                                int32_t address,
+                                                int32_t reg,
+                                                int8_t val) {
+  if (!i2c_devices_.count({name, address}))
+    return Status::fromServiceSpecificError(EPERM);
+
+  if (i2c_devices_.find({name, address})->second->WriteRegByte(reg, val) == 0) {
+    return Status::ok();
+  }
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
+}
+
+Status PeripheralManagerClient::I2cWriteRegWord(const std::string& name,
+                                                int32_t address,
+                                                int32_t reg,
+                                                int32_t val) {
+  if (!i2c_devices_.count({name, address}))
+    return Status::fromServiceSpecificError(EPERM);
+
+  if (i2c_devices_.find({name, address})->second->WriteRegWord(reg, val) == 0) {
+    return Status::ok();
+  }
+
+  return Status::fromServiceSpecificError(EREMOTEIO);
+}
+
+Status PeripheralManagerClient::I2cWriteRegBuffer(
+    const std::string& name,
+    int32_t address,
+    int32_t reg,
+    const std::vector<uint8_t>& data,
+    int32_t* bytes_written) {
+  if (!i2c_devices_.count({name, address}))
+    return Status::fromServiceSpecificError(EPERM);
+
+  int32_t ret =
+      i2c_devices_.find({name, address})
+          ->second->WriteRegBuffer(reg,
+                                   data.data(),
+                                   data.size(),
+                                   reinterpret_cast<uint32_t*>(bytes_written));
+
+  return ret == 0 ? Status::ok() : Status::fromServiceSpecificError(ret);
 }
 
 }  // namespace android

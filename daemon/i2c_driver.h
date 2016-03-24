@@ -36,9 +36,24 @@ class I2cDriverInterface {
   // TODO(leecam): Init should have generic params.
   virtual bool Init(uint32_t bus_id, uint32_t address) = 0;
 
-  virtual bool ReadRegByte(uint8_t reg, uint8_t* val) = 0;
-  virtual bool ReadRegWord(uint8_t reg, uint16_t* val) = 0;
+  // Returns 0 on success, errno on errors.
+  virtual int32_t Read(void* data, uint32_t size, uint32_t* bytes_read) = 0;
+  virtual int32_t ReadRegByte(uint8_t reg, uint8_t* val) = 0;
+  virtual int32_t ReadRegWord(uint8_t reg, uint16_t* val) = 0;
+  virtual int32_t ReadRegBuffer(uint8_t reg,
+                                uint8_t* data,
+                                uint32_t size,
+                                uint32_t* bytes_read) = 0;
 
+  virtual int32_t Write(const void* data,
+                        uint32_t size,
+                        uint32_t* bytes_written) = 0;
+  virtual int32_t WriteRegByte(uint8_t reg, uint8_t val) = 0;
+  virtual int32_t WriteRegWord(uint8_t reg, uint16_t val) = 0;
+  virtual int32_t WriteRegBuffer(uint8_t reg,
+                                 const uint8_t* data,
+                                 uint32_t size,
+                                 uint32_t* bytes_written) = 0;
 };
 
 class I2cDriverInfoBase {

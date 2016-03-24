@@ -37,8 +37,23 @@ class I2cDriverI2cDev : public I2cDriverInterface {
 
   bool Init(uint32_t bus_id, uint32_t address) override;
 
-  bool ReadRegByte(uint8_t reg, uint8_t* val) override;
-  bool ReadRegWord(uint8_t reg, uint16_t* val) override;
+  int32_t Read(void* data, uint32_t size, uint32_t* bytes_read) override;
+  int32_t ReadRegByte(uint8_t reg, uint8_t* val) override;
+  int32_t ReadRegWord(uint8_t reg, uint16_t* val) override;
+  int32_t ReadRegBuffer(uint8_t reg,
+                        uint8_t* data,
+                        uint32_t size,
+                        uint32_t* bytes_read) override;
+
+  int32_t Write(const void* data,
+                uint32_t size,
+                uint32_t* bytes_written) override;
+  int32_t WriteRegByte(uint8_t reg, uint8_t val) override;
+  int32_t WriteRegWord(uint8_t reg, uint16_t val) override;
+  int32_t WriteRegBuffer(uint8_t reg,
+                         const uint8_t* data,
+                         uint32_t size,
+                         uint32_t* bytes_written) override;
 
  private:
   int fd_;
