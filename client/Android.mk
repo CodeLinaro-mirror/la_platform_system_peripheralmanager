@@ -69,6 +69,7 @@ LOCAL_STATIC_LIBRARIES := libgtest libBionicGtestMain \
 LOCAL_SHARED_LIBRARIES := \
   $(libperipheralman_CommonSharedLibraries) \
   libperipheralman \
+  libbinderwrapper_test_support \
 
 LOCAL_SRC_FILES := \
   gpio_unittest.cc \

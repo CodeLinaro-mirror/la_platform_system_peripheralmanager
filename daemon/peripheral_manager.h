@@ -38,8 +38,6 @@ class PeripheralManager : public BnPeripheralManager,
 
   bool Init();
 
-  bool InitForTest();
-
   // IPeripheralManager Interface
   Status GetClient(const sp<IBinder>& lifeline,
                    sp<os::IPeripheralManagerClient>* _aidl_return);

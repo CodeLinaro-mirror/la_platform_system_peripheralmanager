@@ -16,6 +16,8 @@
 
 #include <memory>
 
+#include <binderwrapper/binder_test_base.h>
+#include <binderwrapper/stub_binder_wrapper.h>
 #include <gtest/gtest.h>
 
 #include "gpio_driver_mock.h"
@@ -32,10 +34,13 @@ using android::PeripheralManager;
 // Base class used to test the Gpio C API.
 // As we rely on static, global managers, we cannot run this tests in parallel.
 // Please use -j1 when running theses tests or you may see false negatives.
-class GpioTest : public ::testing::Test {
+class GpioTest : public android::BinderTestBase {
  public:
   void SetUp() {
-    pman_.InitForTest();
+    android::sp<PeripheralManager> pman(new PeripheralManager);
+    android::String8 interface_desc(pman->getInterfaceDescriptor());
+    binder_wrapper()->SetBinderForService(interface_desc.string(), pman);
+
     GpioManager* man = GpioManager::GetGpioManager();
     man->RegisterDriver(std::unique_ptr<GpioDriverInfoBase>(
         new GpioDriverInfo<GpioDriverMock, void*>(nullptr)));
@@ -48,9 +53,6 @@ class GpioTest : public ::testing::Test {
   }
 
   void TearDown() { GpioManager::ResetGpioManager(); }
-
- private:
-  PeripheralManager pman_;
 };
 
 // Test that we list the Gpios available correctly.

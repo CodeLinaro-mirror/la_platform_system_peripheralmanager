@@ -18,6 +18,7 @@
 
 #include <base/logging.h>
 #include <binderwrapper/binder_wrapper.h>
+#include <binderwrapper/stub_binder_wrapper.h>
 #include <hardware/hardware.h>
 #include <hardware/peripheral_io.h>
 
@@ -109,12 +110,6 @@ bool PeripheralManager::Init() {
   if (!InitHal())
     return false;
 
-  String8 interface_desc(getInterfaceDescriptor());
-  return BinderWrapper::Get()->RegisterService(interface_desc.string(), this);
-}
-
-bool PeripheralManager::InitForTest() {
-  BinderWrapper::Create();
   String8 interface_desc(getInterfaceDescriptor());
   return BinderWrapper::Get()->RegisterService(interface_desc.string(), this);
 }

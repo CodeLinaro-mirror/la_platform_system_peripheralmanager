@@ -18,6 +18,8 @@
 
 #include <base/files/file_util.h>
 #include <base/files/scoped_temp_dir.h>
+#include <binderwrapper/binder_test_base.h>
+#include <binderwrapper/stub_binder_wrapper.h>
 #include <gtest/gtest.h>
 
 #include "led_driver_sysfs.h"
@@ -32,7 +34,7 @@ using android::LedDriverSysfs;
 using android::LedManager;
 using android::PeripheralManager;
 
-class LedTest : public ::testing::Test {
+class LedTest : public android::BinderTestBase {
  public:
   void SetUp() {
     CHECK(dir_.CreateUniqueTempDir());
@@ -43,7 +45,10 @@ class LedTest : public ::testing::Test {
     led_path_prefix_ = dir_.path().value() + "/";
 
     // Initialize the peripheral manager with the stub binder wrapper.
-    pman_.InitForTest();
+    android::sp<PeripheralManager> pman(new PeripheralManager);
+    android::String8 interface_desc(pman->getInterfaceDescriptor());
+    binder_wrapper()->SetBinderForService(interface_desc.string(), pman);
+
     LedManager* man = LedManager::GetLedManager();
 
     // Register the testing version of the LED driver and the fake LEDs.
@@ -72,7 +77,6 @@ class LedTest : public ::testing::Test {
   void TearDown() { LedManager::ResetLedManager(); }
 
  private:
-  PeripheralManager pman_;
   base::ScopedTempDir dir_;
   std::string led_path_prefix_;
 };

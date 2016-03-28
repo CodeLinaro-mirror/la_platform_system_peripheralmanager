@@ -17,17 +17,17 @@
 #include "peripheral_manager_client_impl.h"
 
 #include <android/os/IPeripheralManager.h>
-#include <binder/IServiceManager.h>
+#include <binderwrapper/binder_wrapper.h>
 
 using android::binder::Status;
 
 bool PeripheralManagerClientImpl::Init() {
-  auto manager = android::interface_cast<android::os::IPeripheralManager>(
-      android::defaultServiceManager()->getService(
-          android::String16("android.os.IPeripheralManager")));
+  auto wrapper = android::interface_cast<android::os::IPeripheralManager>(
+      android::BinderWrapper::GetOrCreateInstance()->GetService(
+          "android.os.IPeripheralManager"));
   lifeline_ = new android::BBinder;
 
-  return manager->GetClient(lifeline_, &client_).isOk();
+  return wrapper->GetClient(lifeline_, &client_).isOk();
 }
 
 int PeripheralManagerClientImpl::OpenGpio(const std::string& name,
