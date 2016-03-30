@@ -71,6 +71,9 @@ bool SpiDriverSpiDev::Init(uint32_t bus_id, uint32_t cs) {
   }
   speed_hz_ = max_freq;
 
+  // Default to 0 microseconds delay between transfers.
+  delay_usecs_ = 0;
+
   // Default to 8 bits per word.
   bits_per_word_ = 8;
 
@@ -85,7 +88,7 @@ bool SpiDriverSpiDev::Transfer(const void* tx_data, void* rx_data, size_t len) {
   msg.rx_buf = (unsigned long)rx_data;
   msg.speed_hz = speed_hz_;
   msg.bits_per_word = bits_per_word_;
-  msg.delay_usecs = 0;
+  msg.delay_usecs = delay_usecs_;
   msg.len = len;
 
   if (char_interface_->Ioctl(fd_, SPI_IOC_MESSAGE(1), &msg) < 0) {
@@ -158,6 +161,11 @@ bool SpiDriverSpiDev::SetBitsPerWord(uint8_t bits_per_word) {
     return false;
   }
   bits_per_word_ = bits_per_word;
+  return true;
+}
+
+bool SpiDriverSpiDev::SetDelay(uint16_t delay_usecs) {
+  delay_usecs_ = delay_usecs;
   return true;
 }
 

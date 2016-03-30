@@ -77,3 +77,8 @@ int SpiDeviceImpl::SetBitsPerWord(uint32_t bits_per_word) {
   return client_->SpiDeviceSetBitsPerWord(name_, bits_per_word)
       .serviceSpecificErrorCode();
 }
+
+int SpiDeviceImpl::SetDelay(uint16_t delay_usecs) {
+  return client_->SpiDeviceSetDelay(name_, delay_usecs)
+      .serviceSpecificErrorCode();
+}

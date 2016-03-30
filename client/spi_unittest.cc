@@ -143,6 +143,9 @@ TEST_F(SpiTest, SetConfiguration) {
   // We can set the number of bits per word.
   EXPECT_EQ(0, BSpiDevice_setBitsPerWord(device, 16));
 
+  // We can set the delay between transfers.
+  EXPECT_EQ(0, BSpiDevice_setDelay(device, 100));
+
   BSpiDevice_delete(device);
   BPeripheralManagerClient_delete(client);
 }

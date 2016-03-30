@@ -92,6 +92,9 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
   virtual Status SpiDeviceSetBitsPerWord(const std::string& name,
                                          int nbits) override;
 
+  virtual Status SpiDeviceSetDelay(const std::string& name,
+                                   int delay_usecs) override;
+
   virtual Status ListLeds(std::vector<std::string>* leds) override;
 
   virtual Status OpenLed(const std::string& name) override;

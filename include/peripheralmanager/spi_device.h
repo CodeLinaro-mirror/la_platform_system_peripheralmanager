@@ -101,6 +101,12 @@ int BSpiDevice_setBitJustification(const BSpiDevice* device,
 /// @return 0 on success, errno on error.
 int BSpiDevice_setBitsPerWord(const BSpiDevice* device, uint8_t bits_per_word);
 
+/// Sets the delay to wait after each transfer.
+/// @param device Pointer to the BSpiDevice struct.
+/// @param delay_usecs Delay in microseconds.
+/// @return 0 on success, errno on error.
+int BSpiDevice_setDelay(const BSpiDevice* device, uint16_t delay_usecs);
+
 /// Destroys a BSpiDevice struct.
 /// @param device Pointer to the BSpiDevice struct.
 void BSpiDevice_delete(BSpiDevice* device);

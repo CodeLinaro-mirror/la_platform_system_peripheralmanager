@@ -42,6 +42,8 @@ class SpiDeviceImpl {
 
   int SetBitsPerWord(uint32_t bits_per_word);
 
+  int SetDelay(uint16_t delay_usecs);
+
  private:
   std::string name_;
   android::sp<android::os::IPeripheralManagerClient> client_;

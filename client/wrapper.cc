@@ -207,6 +207,10 @@ int BSpiDevice_setBitsPerWord(const BSpiDevice* device, uint8_t bits_per_word) {
   return device->impl->SetBitsPerWord(bits_per_word);
 }
 
+int BSpiDevice_setDelay(const BSpiDevice* device, uint16_t delay_usecs) {
+  return device->impl->SetDelay(delay_usecs);
+}
+
 void BSpiDevice_delete(BSpiDevice* device) {
   delete device->impl;
   delete device;

@@ -57,6 +57,8 @@ interface IPeripheralManagerClient {
 
   void SpiDeviceSetBitsPerWord(@utf8InCpp String name, int nbits);
 
+  void SpiDeviceSetDelay(@utf8InCpp String name, int delay_usecs);
+
   void ListLeds(out @utf8InCpp List<String> leds);
 
   void OpenLed(@utf8InCpp String name);

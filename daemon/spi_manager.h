@@ -76,6 +76,10 @@ class SpiDevice {
     return bus_->driver_->SetBitsPerWord(bits_per_word);
   }
 
+  bool SetDelay(uint16_t delay_usecs) {
+    return bus_->driver_->SetDelay(delay_usecs);
+  }
+
  private:
   SpiDevBus* bus_;
 };

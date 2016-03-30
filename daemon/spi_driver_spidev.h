@@ -41,6 +41,7 @@ class SpiDriverSpiDev : public SpiDriverInterface {
   bool SetMode(SpiMode mode) override;
   bool SetBitJustification(bool lsb_first) override;
   bool SetBitsPerWord(uint8_t bits_per_word) override;
+  bool SetDelay(uint16_t delay_usecs) override;
 
  private:
   bool GetMaxFrequency(uint32_t* max_freq);
@@ -48,6 +49,7 @@ class SpiDriverSpiDev : public SpiDriverInterface {
   int fd_;
   uint32_t bits_per_word_;
   uint32_t speed_hz_;
+  uint16_t delay_usecs_;
   std::unique_ptr<CharDeviceInterface> char_interface_;
 
   // Used for unit testing and is null in production.
