@@ -41,15 +41,6 @@ typedef struct BPeripheralManagerClient BPeripheralManagerClient;
 char** BPeripheralManagerClient_listGpio(const BPeripheralManagerClient* client,
                                          int* num_gpio);
 
-/// Returns the list of available GPIOs.
-/// The list must be freed by the caller.
-/// @param client Pointer to the BPeripheralManagerClient struct.
-/// @param num_gpio Output pointer to the number of element in the list.
-/// @return The list of buses.
-char** BPeripheralManagerClient_listAvailableGpio(
-    const BPeripheralManagerClient* client,
-    int* num_gpio);
-
 /// Opens a GPIO and takes ownership of it.
 /// @param client Pointer to the BPeripheralManagerClient struct.
 /// @param name Name of the GPIO.
