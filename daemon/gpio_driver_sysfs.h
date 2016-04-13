@@ -49,7 +49,6 @@ class GpioDriverSysfs : public GpioDriverInterface {
   bool WriteToFile(const std::string& file, const std::string& value);
   bool ReadFromFile(const std::string& file, std::string* value);
 
-  uint32_t index_;
   int fd_;
 
   DISALLOW_COPY_AND_ASSIGN(GpioDriverSysfs);
