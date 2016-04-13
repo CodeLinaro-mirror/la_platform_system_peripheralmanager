@@ -101,8 +101,9 @@ Status PeripheralManagerClient::GetGpioValue(const std::string& name,
   return Status::fromServiceSpecificError(EREMOTEIO);
 }
 
-Status PeripheralManagerClient::GetGpioPollingFd(const std::string& name,
-                                                 ScopedFd* fd) {
+Status PeripheralManagerClient::GetGpioPollingFd(
+    const std::string& name,
+    ::android::base::unique_fd* fd) {
   if (!gpios_.count(name))
     return Status::fromServiceSpecificError(EPERM);
 
