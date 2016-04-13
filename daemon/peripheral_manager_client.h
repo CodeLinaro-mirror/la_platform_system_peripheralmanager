@@ -60,7 +60,7 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
   virtual Status GetGpioValue(const std::string& name, bool* value) override;
 
   virtual Status GetGpioPollingFd(const std::string& name,
-                                  ScopedFd* fd) override;
+                                  ::android::base::unique_fd* fd) override;
 
   virtual Status ListSpiBuses(std::vector<std::string>* buses) override;
 

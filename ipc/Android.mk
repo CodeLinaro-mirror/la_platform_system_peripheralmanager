@@ -23,6 +23,8 @@ LOCAL_SRC_FILES := \
   android/os/IPeripheralManagerClient.aidl \
   android/os/IPeripheralManager.aidl \
 
+LOCAL_SHARED_LIBRARIES := libbinder
+
 LOCAL_AIDL_INCLUDES := $(LOCAL_PATH)
 
 include $(BUILD_STATIC_LIBRARY)

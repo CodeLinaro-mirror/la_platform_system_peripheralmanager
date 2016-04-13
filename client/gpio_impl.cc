@@ -16,6 +16,7 @@
 
 #include "gpio_impl.h"
 
+#include <android-base/unique_fd.h>
 #include <binder/Status.h>
 
 #include "peripheralmanager/constants.h"
@@ -105,7 +106,7 @@ int GpioImpl::GetValue(int* value) {
 }
 
 int GpioImpl::GetPollingFd(int* fd) {
-  ScopedFd scoped_fd;
+  android::base::unique_fd scoped_fd;
   Status ret = client_->GetGpioPollingFd(name_, &scoped_fd);
   if (ret.isOk()) {
     uint8_t buf[2];

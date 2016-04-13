@@ -40,7 +40,7 @@ class GpioDriverSysfs : public GpioDriverInterface {
   bool SetActiveType(GpioActiveType type) override;
   bool SetDirection(GpioDirection direction) override;
   bool SetEdgeType(GpioEdgeType type) override;
-  bool GetPollingFd(ScopedFd* fd) override;
+  bool GetPollingFd(::android::base::unique_fd* fd) override;
 
  private:
   bool Enable();
