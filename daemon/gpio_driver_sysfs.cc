@@ -145,7 +145,7 @@ bool GpioDriverSysfs::SetEdgeType(GpioEdgeType type) {
   return false;
 }
 
-bool GpioDriverSysfs::GetPollingFd(::android::base::unique_fd* fd) {
+bool GpioDriverSysfs::GetPollingFd(ScopedFd* fd) {
   int f = openat(fd_, kValue, O_RDWR);
   if (f < 0)
     return false;

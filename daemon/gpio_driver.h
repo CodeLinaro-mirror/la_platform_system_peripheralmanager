@@ -22,8 +22,8 @@
 #include <memory>
 #include <string>
 
-#include <android-base/unique_fd.h>
 #include <base/macros.h>
+#include <nativehelper/ScopedFd.h>
 #include <peripheralmanager/constants.h>
 
 namespace android {
@@ -43,7 +43,7 @@ class GpioDriverInterface {
   virtual bool SetActiveType(GpioActiveType type) = 0;
   virtual bool SetDirection(GpioDirection direction) = 0;
   virtual bool SetEdgeType(GpioEdgeType type) = 0;
-  virtual bool GetPollingFd(::android::base::unique_fd* fd) = 0;
+  virtual bool GetPollingFd(ScopedFd* fd) = 0;
 };
 
 // The following is driver boilerplate.

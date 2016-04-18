@@ -40,7 +40,7 @@ class GpioDriverMock : public GpioDriverInterface {
   bool SetActiveType(GpioActiveType type) { return true; };
   bool SetDirection(GpioDirection direction) { return true; };
   bool SetEdgeType(GpioEdgeType type) { return true; };
-  bool GetPollingFd(::android::base::unique_fd* fd) { return true; };
+  bool GetPollingFd(ScopedFd* fd) { return true; };
 
  private:
   DISALLOW_COPY_AND_ASSIGN(GpioDriverMock);

@@ -74,7 +74,7 @@ class GpioPin {
     return pin_->driver_->SetEdgeType(type);
   }
 
-  bool GetPollingFd(::android::base::unique_fd* fd) {
+  bool GetPollingFd(ScopedFd* fd) {
     return pin_->driver_->GetPollingFd(fd);
   }
 
