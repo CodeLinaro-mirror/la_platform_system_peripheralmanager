@@ -19,6 +19,9 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 LOCAL_MODULE := libperipheralman_binder
 
+LOCAL_SHARED_LIBRARIES := libbinder
+LOCAL_EXPORT_SHARED_LIBRARY_HEADERS := libbinder
+
 LOCAL_SRC_FILES := \
   android/os/IPeripheralManagerClient.aidl \
   android/os/IPeripheralManager.aidl \
