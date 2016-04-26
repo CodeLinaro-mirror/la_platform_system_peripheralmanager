@@ -122,7 +122,7 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
                          int32_t address,
                          std::vector<uint8_t>* data,
                          int32_t size,
-                         ssize_t* bytes_read) override;
+                         int32_t* bytes_read) override;
 
   virtual Status I2cReadRegByte(const std::string& name,
                                 int32_t address,
@@ -139,12 +139,12 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
                                   int32_t reg,
                                   std::vector<uint8_t>* data,
                                   int32_t size,
-                                  ssize_t* bytes_read) override;
+                                  int32_t* bytes_read) override;
 
   virtual Status I2cWrite(const std::string& name,
                           int32_t address,
                           const std::vector<uint8_t>& data,
-                          ssize_t* bytes_written) override;
+                          int32_t* bytes_written) override;
 
   virtual Status I2cWriteRegByte(const std::string& name,
                                  int32_t address,
@@ -160,7 +160,7 @@ class PeripheralManagerClient : public BnPeripheralManagerClient {
                                    int32_t address,
                                    int32_t reg,
                                    const std::vector<uint8_t>& data,
-                                   ssize_t* bytes_written) override;
+                                   int32_t* bytes_written) override;
 
  private:
   std::map<std::string, std::unique_ptr<GpioPin>> gpios_;
