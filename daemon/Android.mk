@@ -43,6 +43,8 @@ libperipheralman_internal_CommonSources := \
   pin_mux_manager.cc \
   spi_driver_spidev.cc \
   spi_manager.cc \
+  uart_driver_sysfs.cc \
+  uart_manager.cc \
 
 # peripheralman executable
 # ========================================================
