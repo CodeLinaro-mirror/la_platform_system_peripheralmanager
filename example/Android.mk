@@ -129,3 +129,19 @@ LOCAL_STATIC_LIBRARIES := peripheral_manager_hal_headers
 
 LOCAL_SRC_FILES := headers_are_c89.c
 include $(BUILD_STATIC_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := pio_uart
+LOCAL_CPP_EXTENSION := .cc
+LOCAL_CFLAGS := -Wall -Werror -Wno-unused-parameter
+LOCAL_CFLAGS += -Wno-sign-promo  # for libchrome
+LOCAL_SHARED_LIBRARIES := \
+  libbrillo \
+  libchrome \
+  libperipheralman \
+  libutils \
+
+LOCAL_SRC_FILES := \
+  pio_uart.cc \
+
+include $(BUILD_EXECUTABLE)

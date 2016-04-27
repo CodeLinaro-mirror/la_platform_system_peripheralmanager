@@ -24,6 +24,7 @@
 #include "i2c_device_impl.h"
 #include "led_impl.h"
 #include "spi_device_impl.h"
+#include "uart_device_impl.h"
 
 class PeripheralManagerClientImpl {
  public:
@@ -45,6 +46,10 @@ class PeripheralManagerClientImpl {
                     uint32_t address,
                     std::unique_ptr<I2cDeviceImpl>* device);
   int ListI2cBuses(std::vector<std::string>* buses);
+
+  int OpenUartDevice(const std::string& name,
+                     std::unique_ptr<UartDeviceImpl>* device);
+  int ListUartDevices(std::vector<std::string>* buses);
 
  private:
   android::sp<android::os::IPeripheralManagerClient> client_;

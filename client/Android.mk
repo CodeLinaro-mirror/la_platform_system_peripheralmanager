@@ -46,6 +46,7 @@ LOCAL_SRC_FILES := \
   led_impl.cc \
   peripheral_manager_client_impl.cc \
   spi_device_impl.cc \
+  uart_device_impl.cc \
   wrapper.cc \
 
 include $(BUILD_SHARED_LIBRARY)
@@ -77,5 +78,6 @@ LOCAL_SRC_FILES := \
   led_unittest.cc \
   peripheral_manager_client_unittest.cc \
   spi_unittest.cc \
+  uart_unittest.cc \
 
 include $(BUILD_NATIVE_TEST)

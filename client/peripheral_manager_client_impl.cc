@@ -86,3 +86,17 @@ int PeripheralManagerClientImpl::OpenI2cDevice(
 int PeripheralManagerClientImpl::ListI2cBuses(std::vector<std::string>* buses) {
   return client_->ListI2cBuses(buses).serviceSpecificErrorCode();
 }
+
+int PeripheralManagerClientImpl::OpenUartDevice(
+    const std::string& name, std::unique_ptr<UartDeviceImpl>* device) {
+  Status status = client_->OpenUartDevice(name);
+  if (status.isOk()) {
+    device->reset(new UartDeviceImpl(name, client_));
+  }
+  return status.serviceSpecificErrorCode();
+}
+
+int PeripheralManagerClientImpl::ListUartDevices(
+    std::vector<std::string>* list) {
+  return client_->ListUartDevices(list).serviceSpecificErrorCode();
+}
