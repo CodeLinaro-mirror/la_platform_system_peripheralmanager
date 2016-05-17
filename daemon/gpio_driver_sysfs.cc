@@ -88,10 +88,12 @@ bool GpioDriverSysfs::Init(uint32_t index) {
 }
 
 bool GpioDriverSysfs::SetValue(bool val) {
-  if (val)
-    return Enable();
-  else
-    return Disable();
+  bool success = val ? Enable() : Disable();
+  if (!success) {
+    LOG(WARNING) << "Failed to set the value of the GPIO. Is it configured as "
+                 << "output?";
+  }
+  return success;
 }
 
 bool GpioDriverSysfs::GetValue(bool* val) {

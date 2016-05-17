@@ -103,6 +103,9 @@ TEST_F(GpioTest, CanOpenGpio) {
   int value;
   EXPECT_EQ(0, BGpio_getValue(gpio, &value));
 
+  // Setting the value returns an error.
+  EXPECT_EQ(EREMOTEIO, BGpio_setValue(gpio, 1));
+
   // Can set the edge type. If the type is unknown, we fail.
   EXPECT_EQ(0, BGpio_setEdgeTriggerType(gpio, RISING_EDGE));
   EXPECT_EQ(EINVAL, BGpio_setEdgeTriggerType(gpio, -1));

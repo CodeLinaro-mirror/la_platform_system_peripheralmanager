@@ -28,21 +28,28 @@ namespace android {
 
 class GpioDriverMock : public GpioDriverInterface {
  public:
-  GpioDriverMock(void* arg) {}
+  GpioDriverMock(void* arg) : is_input(true) {}
   ~GpioDriverMock() {}
 
   static std::string Compat() { return "GPIOSYSFS"; }
 
   bool Init(uint32_t index) { return true; }
 
-  bool SetValue(bool val) { return true; };
+  bool SetValue(bool val) { return !is_input; };
+
   bool GetValue(bool* val) { return true; };
   bool SetActiveType(GpioActiveType type) { return true; };
-  bool SetDirection(GpioDirection direction) { return true; };
+
+  bool SetDirection(GpioDirection direction) {
+    is_input = direction == kDirectionIn;
+    return true;
+  };
+
   bool SetEdgeType(GpioEdgeType type) { return true; };
   bool GetPollingFd(::android::base::unique_fd* fd) { return true; };
 
  private:
+  bool is_input;
   DISALLOW_COPY_AND_ASSIGN(GpioDriverMock);
 };
 
