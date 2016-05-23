@@ -116,37 +116,8 @@ LOCAL_SRC_FILES := $(libperipheralman_internal_CommonSources) \
 
 include $(BUILD_STATIC_LIBRARY)
 
-# peripheralman internals library for host tests
+# peripheralman unit tests
 # ========================================================
-
-include $(CLEAR_VARS)
-LOCAL_MODULE := libperipheralman_internal
-LOCAL_CPP_EXTENSION := .cc
-LOCAL_CFLAGS := $(peripheralman_CommonCFlags)
-LOCAL_C_INCLUDES := $(peripheralman_CommonCIncludes)
-LOCAL_SHARED_LIBRARIES := \
-  libchrome \
-
-LOCAL_STATIC_LIBRARIES := \
-  peripheral_manager_hal_headers \
-
-LOCAL_SRC_FILES := \
-  char_device.cc \
-  gpio_driver_sysfs.cc \
-  gpio_manager.cc \
-  i2c_driver_i2cdev.cc \
-  i2c_manager.cc \
-  led_driver_sysfs.cc \
-  led_manager.cc \
-  pin_mux_manager.cc \
-  spi_driver_spidev.cc \
-  spi_manager.cc \
-
-include $(BUILD_HOST_STATIC_LIBRARY)
-
-# peripheralman host unit tests
-# ========================================================
-
 include $(CLEAR_VARS)
 LOCAL_MODULE := peripheralman_unittests
 LOCAL_CPP_EXTENSION := .cc
@@ -165,4 +136,4 @@ LOCAL_SRC_FILES := \
   pin_mux_manager_unittest.cc \
   spi_manager_unittest.cc \
 
-include $(BUILD_HOST_NATIVE_TEST)
+include $(BUILD_NATIVE_TEST)
