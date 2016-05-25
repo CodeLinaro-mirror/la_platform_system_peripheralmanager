@@ -23,7 +23,6 @@
 #include <string>
 #include <vector>
 
-#include <android-base/unique_fd.h>
 #include <base/macros.h>
 
 namespace android {

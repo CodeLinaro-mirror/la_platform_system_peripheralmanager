@@ -16,7 +16,6 @@
 
 #include "uart_device_impl.h"
 
-#include <android-base/unique_fd.h>
 #include <binder/Status.h>
 
 using android::binder::Status;

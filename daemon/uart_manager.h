@@ -24,7 +24,6 @@
 #include <string>
 #include <vector>
 
-#include <android-base/unique_fd.h>
 #include <base/macros.h>
 
 #include "pin_mux_manager.h"

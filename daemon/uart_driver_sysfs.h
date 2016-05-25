@@ -19,7 +19,6 @@
 
 #include <stdint.h>
 
-#include <android-base/unique_fd.h>
 #include <base/macros.h>
 
 #include "char_device.h"
