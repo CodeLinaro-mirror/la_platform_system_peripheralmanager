@@ -56,9 +56,6 @@ include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := libperipheralman_tests
-ifdef BRILLO
-  LOCAL_MODULE_TAGS := debug
-endif
 LOCAL_CPP_EXTENSION := .cc
 LOCAL_CFLAGS := $(libperipheralman_CommonCFlags) -Wno-sign-compare
 LOCAL_C_INCLUDES := $(libperipheralman_CommonCIncludes)
