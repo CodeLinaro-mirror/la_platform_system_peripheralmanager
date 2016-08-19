@@ -42,7 +42,7 @@ class PeripheralManager : public BnPeripheralManager,
   Status GetClient(const sp<IBinder>& lifeline,
                    sp<os::IPeripheralManagerClient>* _aidl_return);
 
-  virtual void binderDied(const wp<IBinder>& who) override;
+  void binderDied(const wp<IBinder>& who) override;
 
  private:
   bool InitHal();
