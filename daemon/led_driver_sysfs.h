@@ -27,7 +27,7 @@ namespace android {
 
 class LedDriverSysfs : public LedDriverInterface {
  public:
-  LedDriverSysfs(std::string* prefix);
+  explicit LedDriverSysfs(std::string* prefix);
   ~LedDriverSysfs();
 
   static std::string Compat() { return "LEDSYSFS"; }

@@ -33,7 +33,7 @@
 namespace android {
 
 struct I2cDevBus {
-  I2cDevBus(uint32_t b) : bus(b) {}
+  explicit I2cDevBus(uint32_t b) : bus(b) {}
   uint32_t bus;
   std::string mux;
   std::string mux_group;

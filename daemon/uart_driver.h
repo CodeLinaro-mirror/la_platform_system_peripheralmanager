@@ -55,7 +55,7 @@ class UartDriverInfoBase {
 template <class T, class PARAM>
 class UartDriverInfo : public UartDriverInfoBase {
  public:
-  UartDriverInfo(PARAM param) : param_(param) {}
+  explicit UartDriverInfo(PARAM param) : param_(param) {}
   ~UartDriverInfo() override {}
 
   std::string Compat() override { return T::Compat(); }

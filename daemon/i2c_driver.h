@@ -68,7 +68,7 @@ class I2cDriverInfoBase {
 template <class T, class PARAM>
 class I2cDriverInfo : public I2cDriverInfoBase {
  public:
-  I2cDriverInfo(PARAM param) : param_(param) {}
+  explicit I2cDriverInfo(PARAM param) : param_(param) {}
   ~I2cDriverInfo() override {}
 
   std::string Compat() override { return T::Compat(); }

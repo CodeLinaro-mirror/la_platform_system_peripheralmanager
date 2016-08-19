@@ -40,7 +40,7 @@ struct UartSysfs {
 
 class UartDevice {
  public:
-  UartDevice(UartSysfs* uart_device) : uart_device_(uart_device) {}
+  explicit UartDevice(UartSysfs* uart_device) : uart_device_(uart_device) {}
   ~UartDevice() { uart_device_->driver_.reset(); }
 
   int SetBaudrate(uint32_t baudrate) {

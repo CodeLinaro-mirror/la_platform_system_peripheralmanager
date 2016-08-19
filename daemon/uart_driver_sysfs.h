@@ -28,7 +28,7 @@ namespace android {
 
 class UartDriverSysfs : public UartDriverInterface {
  public:
-  UartDriverSysfs(CharDeviceFactory* factory);
+  explicit UartDriverSysfs(CharDeviceFactory* factory);
   ~UartDriverSysfs();
 
   static std::string Compat() { return "UARTSYSFS"; }

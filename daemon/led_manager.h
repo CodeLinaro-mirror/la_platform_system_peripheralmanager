@@ -39,7 +39,7 @@ struct LedSysfs {
 
 class Led {
  public:
-  Led(LedSysfs* led) : led_(led) {}
+  explicit Led(LedSysfs* led) : led_(led) {}
   ~Led() {
     if (!led_->mux.empty()) {
       // TODO(leecam): Set up pin muxing

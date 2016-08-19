@@ -53,7 +53,7 @@ class LedDriverInfoBase {
 template <class T, class PARAM>
 class LedDriverInfo : public LedDriverInfoBase {
  public:
-  LedDriverInfo(PARAM param) : param_(param) {}
+  explicit LedDriverInfo(PARAM param) : param_(param) {}
   ~LedDriverInfo() override {}
 
   std::string Compat() override { return T::Compat(); }

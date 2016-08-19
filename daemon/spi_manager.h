@@ -43,7 +43,7 @@ struct SpiDevBus {
 
 class SpiDevice {
  public:
-  SpiDevice(SpiDevBus* bus) : bus_(bus) {}
+  explicit SpiDevice(SpiDevBus* bus) : bus_(bus) {}
   ~SpiDevice() {
     if (!bus_->mux.empty()) {
       PinMuxManager::GetPinMuxManager()->ReleaseSource(bus_->mux,

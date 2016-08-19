@@ -55,7 +55,7 @@ class SpiDriverInfoBase {
 template <class T, class PARAM>
 class SpiDriverInfo : public SpiDriverInfoBase {
  public:
-  SpiDriverInfo(PARAM param) : param_(param) {}
+  explicit SpiDriverInfo(PARAM param) : param_(param) {}
   ~SpiDriverInfo() override {}
 
   std::string Compat() override { return T::Compat(); }

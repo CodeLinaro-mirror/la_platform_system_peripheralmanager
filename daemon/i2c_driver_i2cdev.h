@@ -30,7 +30,7 @@ namespace android {
 
 class I2cDriverI2cDev : public I2cDriverInterface {
  public:
-  I2cDriverI2cDev(CharDeviceFactory* char_device_factory);
+  explicit I2cDriverI2cDev(CharDeviceFactory* char_device_factory);
   ~I2cDriverI2cDev();
 
   static std::string Compat() { return "I2CDEV"; }

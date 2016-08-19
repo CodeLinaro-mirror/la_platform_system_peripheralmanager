@@ -60,7 +60,7 @@ class GpioDriverInfoBase {
 template <class T, class PARAM>
 class GpioDriverInfo : public GpioDriverInfoBase {
  public:
-  GpioDriverInfo(PARAM param) : param_(param) {}
+  explicit GpioDriverInfo(PARAM param) : param_(param) {}
   ~GpioDriverInfo() override {}
 
   std::string Compat() override { return T::Compat(); }

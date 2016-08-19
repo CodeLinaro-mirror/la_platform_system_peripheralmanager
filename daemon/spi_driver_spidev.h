@@ -30,7 +30,7 @@ namespace android {
 
 class SpiDriverSpiDev : public SpiDriverInterface {
  public:
-  SpiDriverSpiDev(CharDeviceFactory* char_device_factory);
+  explicit SpiDriverSpiDev(CharDeviceFactory* char_device_factory);
   ~SpiDriverSpiDev();
 
   static std::string Compat() { return "SPIDEV"; }

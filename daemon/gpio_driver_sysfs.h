@@ -27,7 +27,7 @@ namespace android {
 
 class GpioDriverSysfs : public GpioDriverInterface {
  public:
-  GpioDriverSysfs(void* arg);
+  explicit GpioDriverSysfs(void* arg);
   ~GpioDriverSysfs();
 
   static std::string Compat() { return "GPIOSYSFS"; }

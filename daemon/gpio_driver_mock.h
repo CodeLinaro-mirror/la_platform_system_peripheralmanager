@@ -28,7 +28,7 @@ namespace android {
 
 class GpioDriverMock : public GpioDriverInterface {
  public:
-  GpioDriverMock(void* arg) : is_input(true) {}
+  explicit GpioDriverMock(void* arg) : is_input(true) {}
   ~GpioDriverMock() {}
 
   static std::string Compat() { return "GPIOSYSFS"; }
