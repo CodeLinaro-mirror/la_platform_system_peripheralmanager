@@ -50,7 +50,7 @@ int main(int argc, char* argv[]) {
 
   val = ntohs(val);
   float temp = (val >> 4) & 0xFF;
-  temp += (float)(val & 0xF) / 16;
+  temp += static_cast<float>(val & 0xF) / 16;
   printf("Temp: %f\n", temp);
 
   BI2cDevice_delete(i2c_device);

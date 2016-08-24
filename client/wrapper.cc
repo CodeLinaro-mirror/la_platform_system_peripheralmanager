@@ -28,9 +28,10 @@ namespace {
 
 // This is horrible. Get rid of it!!!
 static char** ConvertStringVectorToC(const std::vector<std::string>& strings) {
-  char** c_strings = (char**)malloc(strings.size() * sizeof(*c_strings));
+  char** c_strings =
+      static_cast<char**>(malloc(strings.size() * sizeof(*c_strings)));
   for (size_t i = 0; i < strings.size(); i++) {
-    c_strings[i] = (char*)malloc(strings[i].size() + 1);
+    c_strings[i] = static_cast<char*>(malloc(strings[i].size() + 1));
     memset(c_strings[i], 0, strings[i].size() + 1);
     strcpy(c_strings[i], strings[i].c_str());
   }
